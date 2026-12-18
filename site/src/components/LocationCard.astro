@@ -1,105 +1,131 @@
 ---
-import { DAYS } from '../lib/data.mjs';
-import { T, appointmentText } from '../lib/i18n.mjs';
+import { DAYS, wasteUrl, kreisByCode, kreisUrl, WASTE } from '../lib/data.mjs';
+import { DAY_NAMES, appointmentText, ruleText, spansText } from '../lib/i18n.mjs';
 import { CONTACT_EMAIL } from '../config.mjs';
-import Linked from './Linked.astro';
-const { l, c = null, lang = 'nl' } = Astro.props;
-const t = T[lang];
-const appt = appointmentText(l, lang);
-const locale = lang === 'fr' ? 'fr-BE' : 'nl-NL';
-const checked = new Date(l.checked_at).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Correctie: ' + l.name)}`;
-const fmt = (spans) => (spans || []).length ? spans.join(t.and).replaceAll('-', ' – ') : t.closed;
+// l = Hof; note = optional line under the address (e.g. "liegt in X").
+const { l, note = '' } = Astro.props;
+const appt = appointmentText(l);
+const checked = new Date(l.checked_at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Korrektur: ' + l.name)}`;
+const fmt = (spans) => (spans || []).length ? spansText(spans) : 'geschlossen';
 const closed = l.status === 'closed_temporarily' || l.status === 'closed_permanently';
-const route = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`;
+const route = l.lat
+  ? `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`;
 const tel = l.phone ? `tel:${l.phone.replace(/[^\d+]/g, '')}` : null;
-// Main schedule first, then seasonal alternatives. The page script shows "geldt nu" on the one whose period
-// covers today (Brussels time) and uses it for the open/closed badge; the main schedule is the fallback.
 const schedules = closed ? [] : [
-  { label: l.country === 'nl' ? 'Openingstijden' : t.hoursHeading, hours: l.hours, period: null },
+  { label: 'Öffnungszeiten', hours: l.hours, period: null },
   ...(l.alt_hours || []).map((a) => ({ label: a.label, hours: a.hours, period: a.period || null })),
 ];
-// Holiday closures and early closing ({date, closed} / {date, closes}); only dates from a week ago onwards are shown.
+const rules = closed ? [] : (l.rules || []);
+const noWeekly = !closed && DAYS.every((d) => !(l.hours[d] || []).length) && !(l.alt_hours || []).length;
 const fromDate = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
 const upcoming = (l.exceptions || []).filter((e) => e.date >= fromDate);
-const exDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const exText = (e) => (e.closed ? t.closed.toLowerCase() : e.closes ? t.closesAt(e.closes) : (e.hours || ''));
+const exDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const exText = (e) => (e.closed ? 'geschlossen' : e.closes ? `geöffnet bis ${e.closes}` : (e.hours || ''));
+const servesK = (l.serves || []).map(kreisByCode).filter(Boolean);
+const accepts = [...(l.accepts || [])].sort((a, b) => a.label.localeCompare(b.label, 'de'));
+const notAccepted = l.not_accepted || [];
+const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
 ---
-<article class="loc" id={l.id} data-exceptions={upcoming.length ? JSON.stringify(upcoming) : undefined}>
+<article class="loc" id={l.id} data-exceptions={upcoming.length ? JSON.stringify(upcoming) : undefined} data-rules={rules.length ? JSON.stringify(rules) : undefined}>
   <header class="loc-head">
-    <h2>{l.name} {!closed && <span class="status" hidden data-open={t.openNow} data-closed={t.closedNow}></span>}</h2>
+    <h2>{l.name} {!closed && <span class="status" hidden data-open="Jetzt geöffnet" data-closed="Jetzt geschlossen"></span>}</h2>
     <ul class="loc-meta">
       <li>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        {l.address}
+        {l.address}{l.district && !l.address.includes(l.district) ? ` (${l.district})` : ''}
       </li>
-      <li>{t.managedBy} {l.operator}</li>
-      {l.phone && <li><a href={tel} data-track="Phone click" data-track-park={l.id} data-track-lang={lang}>{l.phone}</a></li>}
+      <li>betrieben von {l.operator}</li>
+      {l.phone && <li><a href={tel} data-track="Phone click" data-track-park={l.id}>{l.phone}</a></li>}
     </ul>
-    {closed && <p class="banner">{l.status === 'closed_permanently' ? t.permClosed : t.tempClosed}</p>}
+    {l.location_hint && <p class="muted shared-note">{l.location_hint}</p>}
+    {note && <p class="muted shared-note" set:html={note} />}
+    {servesK.length > 0 && <p class="muted shared-note">Auch für Einwohner von {servesK.map((k, i) => <>{i > 0 && (i === servesK.length - 1 ? ' und ' : ', ')}<a href={kreisUrl(k)}>{k.label}</a></>)}.</p>}
+    {closed && <p class="banner">{l.status === 'closed_permanently' ? 'Dauerhaft geschlossen' : 'Vorübergehend geschlossen'}</p>}
   </header>
 
   <div class={closed && !l.hours_note ? 'loc-body single' : 'loc-body'}>
     {!closed ? (
       <div>
-        {schedules.map((s, i) => (
+        {!noWeekly && schedules.map((s, i) => (
           <div class="sched" data-period={s.period ? JSON.stringify(s.period) : ''} data-hours={JSON.stringify(s.hours)}>
-            <h3>{s.label}{schedules.length > 1 && <span class="now-tag" hidden>{' '}{t.validNow}</span>}</h3>
+            <h3>{s.label}{schedules.length > 1 && <span class="now-tag" hidden>{' '}gilt jetzt</span>}</h3>
             <div class="board">
               <table>
-                {DAYS.map((d) => <tr data-day={d}><th data-today={t.today}>{t.days[d]}</th><td class={(s.hours[d] || []).length ? '' : 'shut'}>{fmt(s.hours[d])}</td></tr>)}
+                {DAYS.map((d) => <tr data-day={d}><th data-today="heute">{DAY_NAMES[d]}</th><td class={(s.hours[d] || []).length ? '' : 'shut'}>{fmt(s.hours[d])}</td></tr>)}
               </table>
               {i === 0 && l.seasonal && <p class="board-caption">{l.seasonal}</p>}
             </div>
           </div>
         ))}
-        {l.hours_note && <p class="muted"><Linked text={l.hours_note} c={c} lang={lang} /></p>}
-        {upcoming.length > 0 && (
-          <div class="exceptions">
-            <h3>{t.exceptions}</h3>
-            <ul>{upcoming.map((e) => <li data-date={e.date}><span>{exDay(e.date)}</span><strong>{exText(e)}</strong></li>)}</ul>
-            {l.exceptions_source_url && <p class="muted"><a href={l.exceptions_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="holidays">{t.source}</a></p>}
+        {noWeekly && <div class="sched" data-period="" data-hours={JSON.stringify(l.hours)} hidden></div>}
+        {rules.length > 0 && (
+          <div class="rules">
+            <h3>{noWeekly ? 'Öffnungstage' : 'Zusätzliche Öffnungstage'}</h3>
+            <ul>{rules.map((r) => <li><span>{ruleText(r)}</span><strong>{spansText(r.spans)}</strong></li>)}</ul>
+            <p class="next-dates muted" hidden>Nächste Termine (ohne Feiertage): <span></span></p>
           </div>
         )}
+        {l.hours_note && <p class="muted">{l.hours_note}</p>}
+        {upcoming.length > 0 ? (
+          <div class="exceptions">
+            <h3>Feiertage und abweichende Zeiten</h3>
+            <ul>{upcoming.map((e) => <li data-date={e.date}><span>{exDay(e.date)}</span><strong>{exText(e)}</strong></li>)}</ul>
+            {l.exceptions_source_url && <p class="muted"><a href={l.exceptions_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="holidays">Quelle</a></p>}
+          </div>
+        ) : l.holidays === 'closed' && <p class="muted">An gesetzlichen Feiertagen geschlossen.</p>}
       </div>
-    ) : l.hours_note && <div><p class="muted"><Linked text={l.hours_note} c={c} lang={lang} /></p></div>}
+    ) : l.hours_note && <div><p class="muted">{l.hours_note}</p></div>}
 
     <div>
-      <h3>{t.practical}</h3>
+      <h3>Gut zu wissen</h3>
       <dl class="facts">
-        {appt && <div><dt>{t.apptQ}</dt><dd class={l.appointment === 'required' ? 'appt-yes' : ''}>{appt}</dd></div>}
-        {l.access && <div><dt>{t.bring}</dt><dd><Linked text={l.access} c={c} lang={lang} /></dd></div>}
-        {l.payment && <div><dt>{t.pay}</dt><dd>{l.payment}</dd></div>}
-        {l.limits && <div><dt>{t.limits}</dt><dd><Linked text={l.limits} c={c} lang={lang} /></dd></div>}
+        {appt && <div><dt>Termin nötig?</dt><dd class={l.appointment === 'required' ? 'appt-yes' : ''}>{appt}</dd></div>}
+        {l.access && <div><dt>Wer darf anliefern?</dt><dd>{l.access}</dd></div>}
+        {l.payment && <div><dt>Bezahlen</dt><dd>{l.payment}</dd></div>}
+        {l.limits && <div><dt>Mengen</dt><dd>{l.limits}</dd></div>}
+        {l.hazardous && <div><dt>Schadstoffe</dt><dd>Annahme von Schadstoffen (Problemabfällen) an diesem Hof</dd></div>}
       </dl>
       {l.status !== 'closed_permanently' && (
         <div class="actions">
-          {!closed && l.appointment_url && <a class="btn" href={l.appointment_url} rel="nofollow" target="_blank" data-track="Appointment click" data-track-park={l.id} data-track-lang={lang}>{t.apptButton} →</a>}
-          <a class="btn ghost" href={route} rel="nofollow" target="_blank" data-track="Route click" data-track-park={l.id} data-track-lang={lang}>{t.route}</a>
+          {!closed && l.appointment_url && <a class="btn" href={l.appointment_url} rel="nofollow" target="_blank" data-track="Appointment click" data-track-park={l.id}>Termin buchen →</a>}
+          <a class="btn ghost" href={route} rel="nofollow" target="_blank" data-track="Route click" data-track-park={l.id}>Route planen</a>
         </div>
       )}
 
       {l.fees.length > 0 && (
         <>
-          <h3>{t.costs}</h3>
+          <h3>Gebühren{l.fees_year ? ` ${l.fees_year}` : ''}</h3>
           <table class="fees">{l.fees.map((f) => <tr><th>{f.item}</th><td>{f.price}</td></tr>)}</table>
+          {pending2027 && <p class="muted">Die Gebühren für 2027 sind noch nicht veröffentlicht. Gebühren ändern sich meist zum 1. Januar.</p>}
         </>
       )}
 
-      {l.notes && l.notes.length > 0 && <ul class="notes">{l.notes.map((n) => <li><Linked text={n} c={c} lang={lang} /></li>)}</ul>}
+      {l.notes && l.notes.length > 0 && <ul class="notes">{l.notes.map((n) => <li>{n}</li>)}</ul>}
     </div>
   </div>
+
+  {accepts.length > 0 && (
+    <div class="accepts">
+      <h3>Was wird hier angenommen?</h3>
+      <ul class="waste">
+        {accepts.map((a) => <li><a href={wasteUrl(a.type)}>{WASTE[a.type] || a.label}</a>{a.price && <span>{a.price}</span>}</li>)}
+      </ul>
+      {notAccepted.length > 0 && <p class="muted"><strong>Nicht angenommen:</strong> {notAccepted.map((t) => WASTE[t] || t).join(', ')}.</p>}
+      {l.accepts_source_url && <p class="muted"><a href={l.accepts_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="accepts">Quelle Abfallarten</a></p>}
+    </div>
+  )}
 
   <footer class="loc-foot">
     <span class="verified">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
       <span>
-        {t.source}: <a href={l.source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="official">{t.officialPage}</a>
-        {l.hours_source_url && <>, <a href={l.hours_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="hours">{lang === 'fr' ? 'horaires' : 'uren'}</a></>}
-        {l.fees_source_url && <>, <a href={l.fees_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="fees">{t.fees}</a></>}
-        {' · '}{t.checkedOn} {checked}
+        Quelle: <a href={l.source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="official">offizielle Seite</a>
+        {l.fees_source_url && <>, <a href={l.fees_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="fees">Gebühren</a></>}
+        {' · '}geprüft am {checked}
       </span>
     </span>
-    <a href={mail} data-track="Error report click" data-track-park={l.id} data-track-lang={lang}>{t.reportError}</a>
+    <a href={mail} data-track="Error report click" data-track-park={l.id}>Fehler gefunden?</a>
   </footer>
 </article>

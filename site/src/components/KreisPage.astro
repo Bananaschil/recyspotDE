@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import LocationCard from './LocationCard.astro';
+import { ortOf, ortUrl, kreisUrl, landOf, landUrl, isOpenLoc, termFor, plural, blocking, inK } from '../lib/data.mjs';
+const { k } = Astro.props;
+const land = landOf(k);
+const locs = k.locations.filter(isOpenLoc);
+const term = termFor(locs);
+const span = (l, d) => (l.hours[d] || []).length ? `${l.hours[d][0].split('-')[0]}–${l.hours[d].at(-1).split('-')[1]}` : (l.rules || []).some((r) => r.day === d) ? 'teilweise' : 'zu';
+const APPT = { required: 'ja', required_except: 'teilweise', none: 'nein', unknown: '–' };
+const rows = locs.map((l) => ({ l, o: ortOf(l) })).sort((a, b) => a.o.city.localeCompare(b.o.city, 'de') || a.l.name.localeCompare(b.l.name, 'de'));
+const full = `${plural(term)} ${inK(k)}: Öffnungszeiten aller Höfe`;
+const title = full.length <= 65 ? full : `${plural(term)} ${k.name}: Öffnungszeiten`;
+const appt = locs.filter((l) => l.appointment === 'required').length;
+const sat = locs.filter((l) => (l.hours.sat || []).length).length;
+const lede = locs.length
+  ? [`${inK(k).replace(/^i/, "I")} gibt es ${locs.length === 1 ? `einen ${term}` : `${locs.length} ${plural(term)}`} in ${new Set(rows.map((r) => r.o.city)).size === 1 ? rows[0].o.city : `${new Set(rows.map((r) => r.o.city)).size} Orten`}.`,
+     sat ? `${sat === locs.length ? (locs.length > 1 ? 'Alle haben' : 'Er hat') : `${sat} davon haben`} auch samstags geöffnet.` : '',
+     appt ? `${appt === locs.length ? 'Anlieferung überall nur mit Termin.' : `Bei ${appt} brauchst du einen Termin.`}` : '',
+     'Die Tabelle zeigt die Samstagszeiten; alle Zeiten, Gebühren und angenommenen Abfälle stehen auf der Seite des Ortes.'].filter(Boolean).join(' ')
+  : `${k.isCity ? `Für ${k.name}` : `Für den ${k.label}`} haben wir noch keine Wertstoffhöfe erfasst. Informationen findest du beim Abfallwirtschaftsbetrieb des Kreises.`;
+const description = locs.length
+  ? `${locs.length} ${locs.length === 1 ? term : plural(term)} ${inK(k)}: Öffnungszeiten, Gebühren, Termine und angenommene Abfälle, von der offiziellen Quelle.`
+  : `Wertstoffhöfe ${inK(k)}.`;
+const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: land.name, item: new URL(landUrl(land), Astro.site).href },
+  { '@type': 'ListItem', position: 3, name: k.label },
+] };
+---
+<Base title={title} description={description} schema={schema} noindex={!locs.length || locs.every(blocking)}>
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span><a href={landUrl(land)}>{land.name}</a><span aria-hidden="true">›</span>{k.label}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  {rows.length > 0 && (
+    <table class="list">
+      <thead><tr><th scope="col">Hof</th><th scope="col">Ort</th><th scope="col">Samstag</th><th scope="col">Termin</th></tr></thead>
+      <tbody>
+        {rows.map(({ l, o }) => (
+          <tr>
+            <th scope="row"><a href={`${ortUrl(o)}#${l.id}`}>{l.name}</a></th>
+            <td>{o.city}</td>
+            <td class="time">{span(l, 'sat')}</td>
+            <td>{APPT[l.appointment] || '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  {k.shared.length > 0 && (
+    <section>
+      <h2>Auch für Einwohner {k.isCity ? `von ${k.name}` : `des ${k.label}`}</h2>
+      {k.shared.map((l) => <LocationCard l={l} note={`Liegt im <a href="${kreisUrl(ortOf(l).kreis)}">${ortOf(l).kreis.label}</a>.`} />)}
+    </section>
+  )}
+</Base>

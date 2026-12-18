@@ -39,6 +39,9 @@ for (const r of locations) {
   ids.add(r.id);
   delete r.site; delete r._file; delete r.none;
 }
+// The site also needs the Kreis list and the waste vocabulary.
+fs.copyFileSync('raw/de/kreise.json', 'site/src/data/kreise.json');
+fs.writeFileSync('site/src/data/waste-de.json', JSON.stringify((await import('./lib.mjs')).WASTE, null, 1) + '\n');
 fs.writeFileSync('site/src/data/locations-de.json', JSON.stringify({ version: '0.1', rule: 'Official sources only (Kreis, Stadt or public waste operator). Every record has source_url and checked_at.', locations }, null, 1) + '\n');
 
 // Coverage per Kreis. A Kreis is done when it has records and no 'partial'/'todo'/'blocked' status, or a 'none' status.

@@ -1,131 +1,124 @@
-import raw from '../data/locations.json';
-import { FR_NAMES, NL_NAMES } from './placenames.mjs';
+// Data access for recyspot.de: one page per Ort (town), grouped by Kreis and Land, plus waste-stream pages.
+import raw from '../data/locations-de.json';
+import KREISE from '../data/kreise.json';
+import WASTE_JSON from '../data/waste-de.json';
 
 export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-
 export const locations = raw.locations;
+// Waste vocabulary (slug -> German label), written by raw/de/build.mjs from raw/de/lib.mjs.
+export const WASTE = WASTE_JSON;
 
 export const slug = (s) =>
-  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  s.replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue')
+    .toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-// Page "markets": NL (Dutch only) and BE (both Dutch and French versions of every city page).
-export const MARKET = {
-  nl: { nl: { path: 'milieustraat', Term: 'Milieustraat', term: 'milieustraat' } },
-  be: {
-    nl: { path: 'recyclagepark', Term: 'Recyclagepark', term: 'recyclagepark' },
-    fr: { path: 'fr/recyparc', Term: 'Recyparc', term: 'recyparc' },
-  },
-};
+export const isOpenLoc = (l) => !String(l.status || '').startsWith('closed');
+// A record blocks indexing when it has an open question about its data. "[2027]" only means next year's fees
+// are not published yet; the 2026 values are correct, so that tag does not block.
+export const blocking = (l) => !!l.verify && !l.verify.startsWith('[2027]');
 
-// City name as shown in a given language (Gent -> Gand, Liège -> Luik).
-export function cityName(city, lang) {
-  if (lang === 'fr') return FR_NAMES[city] || city;
-  return NL_NAMES[city] || city;
+// "Recyclinghof" in the west, "Wertstoffhof" elsewhere: use the word most of the town's own Höfe are called.
+export function termFor(locs) {
+  const r = locs.filter((l) => /recyclinghof/i.test(l.name)).length;
+  const w = locs.filter((l) => /wertstoffhof/i.test(l.name)).length;
+  return r > w ? 'Recyclinghof' : 'Wertstoffhof';
 }
+export const plural = (term) => (term === 'Recyclinghof' ? 'Recyclinghöfe' : 'Wertstoffhöfe');
 
-export function cities(country) {
+// Kreise. Display name without the ", Stadt" suffix of Destatis; kreisfreie Städte have no Kreis page (their Ort page covers it).
+const CITY_TYPES = new Set(['Kreisfreie Stadt', 'Stadtkreis']);
+const cleanKreis = (n) => n.replace(/,\s*(Stadt|Landeshauptstadt|Hansestadt|Freie und Hansestadt|Freie Hansestadt|Universitätsstadt|kreisfreie Stadt|Wissenschaftsstadt|documenta-Stadt|Klingenstadt).*$/, '').trim();
+let _kreise = null;
+export function kreise() {
+  if (_kreise) return _kreise;
+  const names = new Map();
+  _kreise = KREISE.map((k) => {
+    const name = cleanKreis(k.name);
+    const isCity = CITY_TYPES.has(k.type);
+    const label = isCity ? name : k.type === 'Regionalverband' ? `Regionalverband ${name.replace(/^Regionalverband\s*/, '')}` : `${k.type === 'Kreis' ? 'Kreis' : 'Landkreis'} ${name}`;
+    const locs = locations.filter((l) => l.kreis === k.code);
+    const shared = locations.filter((l) => l.kreis !== k.code && (l.serves || []).includes(k.code));
+    return { code: k.code, name, label, type: k.type, isCity, land: k.land, pop: k.pop, locations: locs, shared };
+  });
+  // Slugs: Landkreis names can repeat (Landkreis Kassel and Kassel, Stadt): add "-stadt"/"-landkreis" when needed.
+  for (const k of _kreise) { const s = slug(k.name); names.set(s, (names.get(s) || 0) + 1); }
+  for (const k of _kreise) k.slug = names.get(slug(k.name)) > 1 ? `${slug(k.name)}-${k.isCity ? 'stadt' : 'landkreis'}` : slug(k.name);
+  _kreise.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  return _kreise;
+}
+let _kByCode = null;
+// "im Landkreis X" / "in München"
+export const inK = (k) => (k.isCity ? `in ${k.name}` : `im ${k.label}`);
+export const kreisByCode = (code) => (_kByCode ||= new Map(kreise().map((k) => [k.code, k]))).get(code);
+
+// Orte (towns). One page per town name within a Kreis; a name used in several Kreise gets the Kreis in its slug.
+let _orte = null;
+export function orte() {
+  if (_orte) return _orte;
   const map = new Map();
-  for (const l of locations.filter((l) => l.country === country)) {
-    const key = slug(l.city);
-    if (!map.has(key)) map.set(key, { slug: key, city: l.city, country, region: l.region, locations: [] });
+  for (const l of locations) {
+    const key = `${l.kreis}|${l.city}`;
+    if (!map.has(key)) map.set(key, { city: l.city, kreis: kreisByCode(l.kreis), locations: [] });
     map.get(key).locations.push(l);
   }
-  return [...map.values()].sort((a, b) => a.city.localeCompare(b.city));
+  const all = [...map.values()];
+  const count = new Map();
+  for (const o of all) count.set(slug(o.city), (count.get(slug(o.city)) || 0) + 1);
+  for (const o of all) {
+    o.slug = count.get(slug(o.city)) > 1 ? `${slug(o.city)}-${o.kreis.slug}` : slug(o.city);
+    o.term = termFor(o.locations);
+    // Name shown in titles: "Neustadt (Landkreis Coburg)" when the town name is ambiguous.
+    o.name = count.get(slug(o.city)) > 1 ? `${o.city} (${o.kreis.label})` : o.city;
+  }
+  _orte = all.sort((a, b) => a.city.localeCompare(b.city, 'de'));
+  return _orte;
 }
+export const ortUrl = (o) => `/wertstoffhof/${o.slug}/`;
+let _ortByKey = null;
+export const ortOf = (l) => (_ortByKey ||= new Map(orte().map((o) => [`${o.kreis.code}|${o.city}`, o]))).get(`${l.kreis}|${l.city}`);
+let _ortsByKreis = null;
+export const orteInKreis = (k) => (_ortsByKreis ||= orte().reduce((m, o) => m.set(o.kreis.code, [...(m.get(o.kreis.code) || []), o]), new Map())).get(k.code) || [];
+export const needsVerification = (o) => o.locations.some(blocking);
 
-export function cityUrl(c, lang = 'nl') {
-  const m = MARKET[c.country][lang] || MARKET[c.country].nl;
-  return `/${m.path}/${c.slug}/`;
+// Kreis page; a kreisfreie Stadt links to its Ort page instead (the town with the most Höfe).
+export function kreisUrl(k) {
+  if (!k.isCity) return `/kreis/${k.slug}/`;
+  const os = [...orteInKreis(k)].sort((a, b) => b.locations.length - a.locations.length);
+  return os.length ? ortUrl(os[0]) : `/kreis/${k.slug}/`;
 }
+export const kreisHasPage = (k) => !k.isCity || !orteInKreis(k).length;
 
-// A city is only indexable when none of its locations has an open verification item.
-export function needsVerification(c) {
-  return c.locations.some((l) => l.verify);
-}
-
-export function openNow(l, now) {
-  const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  const d = days[now.getDay()];
-  const m = now.getHours() * 60 + now.getMinutes();
-  const toMin = (s) => { const [h, mi] = s.split(':').map(Number); return h * 60 + mi; };
-  return (l.hours[d] || []).some((span) => { const [a, b] = span.split('-'); return m >= toMin(a) && m < toMin(b); });
-}
-
-// Province from the Belgian postcode in the address.
-const PROV = [
-  [1000, 1299, 'brussel', 'Brussel', 'Bruxelles'], [1300, 1499, 'waals-brabant', 'Waals-Brabant', 'Brabant wallon'],
-  [1500, 1999, 'vlaams-brabant', 'Vlaams-Brabant', 'Brabant flamand'], [2000, 2999, 'antwerpen', 'Antwerpen', 'Anvers'],
-  [3000, 3499, 'vlaams-brabant', 'Vlaams-Brabant', 'Brabant flamand'], [3500, 3999, 'limburg', 'Limburg', 'Limbourg'],
-  [4000, 4999, 'luik', 'Luik', 'Liège'], [5000, 5999, 'namen', 'Namen', 'Namur'], [6000, 6599, 'henegouwen', 'Henegouwen', 'Hainaut'],
-  [6600, 6999, 'luxemburg', 'Luxemburg', 'Luxembourg'], [7000, 7999, 'henegouwen', 'Henegouwen', 'Hainaut'],
-  [8000, 8999, 'west-vlaanderen', 'West-Vlaanderen', 'Flandre-Occidentale'], [9000, 9999, 'oost-vlaanderen', 'Oost-Vlaanderen', 'Flandre-Orientale'],
-];
-export function provinceOf(l) {
-  if (l.province_slug) { const q = PROV.find((x) => x[2] === l.province_slug); return { slug: q[2], nl: q[3], fr: q[4] }; }
-  const all = [...(l.address || '').matchAll(/(?:^|,\s*)(\d{4})\s+(?![A-Z]{2}\b)[A-Z\u00C0-\u017F']/g)];
-  if (!all.length) return null;
-  const pc = Number(all[all.length - 1][1]);
-  const p = PROV.find(([a, b]) => pc >= a && pc <= b);
-  return p ? { slug: p[2], nl: p[3], fr: p[4] } : null;
-}
-export function provinces() {
+let _laender = null;
+export function laender() {
+  if (_laender) return _laender;
   const map = new Map();
-  for (const c of cities('be')) {
-    const p = provinceOf(c.locations[0]);
-    if (!p) continue;
-    if (!map.has(p.slug)) map.set(p.slug, { ...p, cities: [] });
-    map.get(p.slug).cities.push(c);
+  for (const k of kreise()) {
+    const s = slug(k.land);
+    if (!map.has(s)) map.set(s, { slug: s, name: k.land, kreise: [] });
+    map.get(s).kreise.push(k);
   }
-  return [...map.values()];
+  _laender = [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  for (const L of _laender) L.locations = L.kreise.flatMap((k) => k.locations);
+  return _laender;
 }
-export const provinceUrl = (p, lang) => (lang === 'fr' ? `/fr/recyparcs/${p.slug}/` : `/recyclageparken/${p.slug}/`);
+export const landUrl = (L) => `/bundesland/${L.slug}/`;
+export const landOf = (k) => laender().find((L) => L.name === k.land);
+export const HOME_TERM = 'Wertstoffhof';
 
-// Topic pages generated from the data.
-export const sundayUrl = (lang) => (lang === 'fr' ? '/fr/recyparc-ouvert-le-dimanche/' : '/recyclagepark-open-op-zondag/');
-export const isOpenLoc = (l) => !String(l.status || '').startsWith('closed');
-// Belgian parks open on Sunday, only from cities without an open verify item (same rule as indexing).
-export function sundayParks() {
-  return cities('be')
-    .filter((c) => !needsVerification(c))
-    .flatMap((c) => c.locations.filter((l) => isOpenLoc(l) && (l.hours.sun || []).length).map((l) => ({ l, c, p: provinceOf(l) })))
-    .filter((x) => x.p);
+// Waste streams.
+let _waste = null;
+export function wasteTypes() {
+  if (_waste) return _waste;
+  const map = new Map();
+  for (const l of locations) for (const a of l.accepts || []) {
+    if (!map.has(a.type)) map.set(a.type, { type: a.type, label: WASTE[a.type] || a.label, locations: [] });
+    map.get(a.type).locations.push({ l, price: a.price || '' });
+  }
+  _waste = [...map.values()].sort((a, b) => b.locations.length - a.locations.length);
+  return _waste;
 }
+export const wasteUrl = (type) => `/annahme/${type}/`;
+export const WASTE_INDEX_URL = '/annahme/';
 
-// Split free text into plain parts and links to our own city pages, for every other municipality
-// in the same country that the text mentions by name (any of its NL/FR names). Case-sensitive, whole
-// words only (no match inside "Sint-Truiden" or "Sporthalle"), longest names first.
-const linkCache = new Map();
-function linkTargets(c, lang) {
-  const key = `${c.country}|${c.slug}|${lang}`;
-  if (linkCache.has(key)) return linkCache.get(key);
-  const names = [];
-  for (const o of cities(c.country)) {
-    if (o.slug === c.slug) continue;
-    const url = cityUrl(o, lang);
-    for (const n of new Set([o.city, cityName(o.city, 'nl'), cityName(o.city, 'fr')])) names.push([n, url]);
-  }
-  names.sort((a, b) => b[0].length - a[0].length);
-  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const alt = names.map(([n]) => esc(n)).join('|');
-  // Skip province mentions ("province de Namur", "provincie Antwerpen"): those mean the province, not the city.
-  const notProvince = String.raw`(?<![Pp]rovince de |[Pp]rovince du |[Pp]rovince d'|[Pp]rovince d’|[Pp]rovincie |[Pp]rov\. )`;
-  const re = names.length ? new RegExp(notProvince + String.raw`(?<![\p{L}\p{N}-])(` + alt + String.raw`)(?![\p{L}\p{N}-])`, 'gu') : null;
-  const out = { re, url: new Map(names) };
-  linkCache.set(key, out);
-  return out;
-}
-export function linkCityNames(text, c, lang) {
-  if (!text) return [];
-  const { re, url } = linkTargets(c, lang);
-  if (!re) return [text];
-  const parts = [];
-  let last = 0;
-  for (const m of text.matchAll(re)) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
-    parts.push({ text: m[0], href: url.get(m[0]) });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-}
-export const holidayUrl = (lang) => (lang === 'fr' ? '/fr/recyparc-ouvert-fetes-fin-annee/' : '/recyclagepark-open-kerstvakantie/');
+// German list: "a, b und c".
+export const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' und ' + xs[xs.length - 1]);

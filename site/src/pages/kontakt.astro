@@ -1,0 +1,22 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../config.mjs';
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Recyspot: Korrektur')}`;
+---
+<InfoPage page="contact" title="Kontakt: einen Fehler an Recyspot melden" h1="Kontakt"
+  description="Stimmt eine Öffnungszeit, Gebühr oder Terminregel nicht? Schreib uns. Für Termine und Fragen zu einem Hof wende dich bitte an den Betreiber."
+  updated="2026-12-18">
+  <p class="lede">Stimmt eine Öffnungszeit, Gebühr oder Terminregel nicht (mehr)? Sag uns Bescheid. Korrekturen haben Vorrang.</p>
+  <p><a class="mailbox" href={mail}>✉ {CONTACT_EMAIL}</a></p>
+
+  <h2>Was bei einer Korrektur hilft</h2>
+  <ul>
+    <li>Der Name des Hofes oder des Ortes.</li>
+    <li>Was nicht stimmt und was richtig ist.</li>
+    <li>Ein Link zur offiziellen Seite des Kreises, der Stadt oder des Entsorgers, die es bestätigt. Ohne offizielle Quelle können wir nichts ändern.</li>
+  </ul>
+  <p>Unter jedem Hof steht auch ein Link „Fehler gefunden?“, der den Hof schon in den Betreff schreibt.</p>
+
+  <h2>Wofür wir nicht zuständig sind</h2>
+  <p>Wir sind keine Kommune und kein Entsorger. Für Termine, deine Abfallgebühren, Sperrmüllkarten oder eine Beschwerde über einen Hof wende dich an den Betreiber, der beim Hof steht.</p>
+</InfoPage>

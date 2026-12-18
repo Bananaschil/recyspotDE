@@ -1,9 +1,0 @@
----
-import ProvincePage from '../../../components/ProvincePage.astro';
-import { provinces } from '../../../lib/data.mjs';
-export function getStaticPaths() {
-  return provinces().map((p) => ({ params: { province: p.slug }, props: { p } }));
-}
-const { p } = Astro.props;
----
-<ProvincePage p={p} lang="fr" />

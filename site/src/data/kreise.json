@@ -1,0 +1,2802 @@
+[
+ {
+  "code": "11000",
+  "name": "Berlin, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Berlin",
+  "pop": 3685265
+ },
+ {
+  "code": "02000",
+  "name": "Hamburg, Freie und Hansestadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hamburg",
+  "pop": 1862565
+ },
+ {
+  "code": "09162",
+  "name": "München, Landeshauptstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 1505005
+ },
+ {
+  "code": "03241",
+  "name": "Region Hannover",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 1140888
+ },
+ {
+  "code": "05315",
+  "name": "Köln, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 1024621
+ },
+ {
+  "code": "06412",
+  "name": "Frankfurt am Main, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hessen",
+  "pop": 756021
+ },
+ {
+  "code": "05562",
+  "name": "Recklinghausen",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 621305
+ },
+ {
+  "code": "05111",
+  "name": "Düsseldorf, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 618685
+ },
+ {
+  "code": "08111",
+  "name": "Stuttgart, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 612663
+ },
+ {
+  "code": "14713",
+  "name": "Leipzig, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen",
+  "pop": 611850
+ },
+ {
+  "code": "05382",
+  "name": "Rhein-Sieg-Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 605441
+ },
+ {
+  "code": "05913",
+  "name": "Dortmund, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 603462
+ },
+ {
+  "code": "04011",
+  "name": "Bremen, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Bremen",
+  "pop": 586271
+ },
+ {
+  "code": "05334",
+  "name": "Städteregion Aachen",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 582410
+ },
+ {
+  "code": "05113",
+  "name": "Essen, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 574682
+ },
+ {
+  "code": "14612",
+  "name": "Dresden, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen",
+  "pop": 564904
+ },
+ {
+  "code": "08226",
+  "name": "Rhein-Neckar-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 558561
+ },
+ {
+  "code": "08116",
+  "name": "Esslingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 536601
+ },
+ {
+  "code": "08118",
+  "name": "Ludwigsburg",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 535374
+ },
+ {
+  "code": "09564",
+  "name": "Nürnberg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 529508
+ },
+ {
+  "code": "05112",
+  "name": "Duisburg, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 502270
+ },
+ {
+  "code": "05158",
+  "name": "Mettmann",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 490910
+ },
+ {
+  "code": "05362",
+  "name": "Rhein-Erft-Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 477988
+ },
+ {
+  "code": "05170",
+  "name": "Wesel",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 457918
+ },
+ {
+  "code": "05162",
+  "name": "Rhein-Kreis Neuss",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 457077
+ },
+ {
+  "code": "08215",
+  "name": "Karlsruhe",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 456264
+ },
+ {
+  "code": "05566",
+  "name": "Steinfurt",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 451712
+ },
+ {
+  "code": "08317",
+  "name": "Ortenaukreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 444858
+ },
+ {
+  "code": "08119",
+  "name": "Rems-Murr-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 440696
+ },
+ {
+  "code": "06435",
+  "name": "Main-Kinzig-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 420914
+ },
+ {
+  "code": "05962",
+  "name": "Märkischer Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 408046
+ },
+ {
+  "code": "08115",
+  "name": "Böblingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 395167
+ },
+ {
+  "code": "05978",
+  "name": "Unna",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 393784
+ },
+ {
+  "code": "05554",
+  "name": "Borken",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 380796
+ },
+ {
+  "code": "05754",
+  "name": "Gütersloh",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 363982
+ },
+ {
+  "code": "05911",
+  "name": "Bochum, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 358676
+ },
+ {
+  "code": "05124",
+  "name": "Wuppertal, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 358193
+ },
+ {
+  "code": "06438",
+  "name": "Offenbach",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 358022
+ },
+ {
+  "code": "03459",
+  "name": "Osnabrück",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 354821
+ },
+ {
+  "code": "09184",
+  "name": "München",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 354396
+ },
+ {
+  "code": "08125",
+  "name": "Heilbronn",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 353877
+ },
+ {
+  "code": "05766",
+  "name": "Lippe",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 347149
+ },
+ {
+  "code": "03454",
+  "name": "Emsland",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 334539
+ },
+ {
+  "code": "10041",
+  "name": "Regionalverband Saarbrücken",
+  "type": "Regionalverband",
+  "land": "Saarland",
+  "pop": 333149
+ },
+ {
+  "code": "05711",
+  "name": "Bielefeld, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 331605
+ },
+ {
+  "code": "03159",
+  "name": "Göttingen",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 328028
+ },
+ {
+  "code": "01056",
+  "name": "Pinneberg",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 325223
+ },
+ {
+  "code": "05314",
+  "name": "Bonn, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 323336
+ },
+ {
+  "code": "05154",
+  "name": "Kleve",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 322018
+ },
+ {
+  "code": "05770",
+  "name": "Minden-Lübbecke",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 320557
+ },
+ {
+  "code": "14521",
+  "name": "Erzgebirgskreis",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 318394
+ },
+ {
+  "code": "08222",
+  "name": "Mannheim, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 318035
+ },
+ {
+  "code": "08136",
+  "name": "Ostalbkreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 317427
+ },
+ {
+  "code": "05774",
+  "name": "Paderborn",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 315912
+ },
+ {
+  "code": "05954",
+  "name": "Ennepe-Ruhr-Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 314167
+ },
+ {
+  "code": "06440",
+  "name": "Wetteraukreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 311593
+ },
+ {
+  "code": "08212",
+  "name": "Karlsruhe, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 309050
+ },
+ {
+  "code": "05515",
+  "name": "Münster, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 308258
+ },
+ {
+  "code": "14524",
+  "name": "Zwickau",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 306793
+ },
+ {
+  "code": "06432",
+  "name": "Darmstadt-Dieburg",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 302021
+ },
+ {
+  "code": "09761",
+  "name": "Augsburg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 301105
+ },
+ {
+  "code": "05974",
+  "name": "Soest",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 300297
+ },
+ {
+  "code": "05166",
+  "name": "Viersen",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 297857
+ },
+ {
+  "code": "14522",
+  "name": "Mittelsachsen",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 296431
+ },
+ {
+  "code": "08415",
+  "name": "Reutlingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 293483
+ },
+ {
+  "code": "14625",
+  "name": "Bautzen",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 292608
+ },
+ {
+  "code": "08335",
+  "name": "Konstanz",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 291841
+ },
+ {
+  "code": "08436",
+  "name": "Ravensburg",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 291102
+ },
+ {
+  "code": "06414",
+  "name": "Wiesbaden, Landeshauptstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hessen",
+  "pop": 288850
+ },
+ {
+  "code": "05378",
+  "name": "Rheinisch-Bergischer Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 284273
+ },
+ {
+  "code": "01060",
+  "name": "Segeberg",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 283562
+ },
+ {
+  "code": "05570",
+  "name": "Warendorf",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 282639
+ },
+ {
+  "code": "05358",
+  "name": "Düren",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 279285
+ },
+ {
+  "code": "01058",
+  "name": "Rendsburg-Eckernförde",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 278058
+ },
+ {
+  "code": "06431",
+  "name": "Bergstraße",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 274169
+ },
+ {
+  "code": "05970",
+  "name": "Siegen-Wittgenstein",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 274074
+ },
+ {
+  "code": "05374",
+  "name": "Oberbergischer Kreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 274057
+ },
+ {
+  "code": "08315",
+  "name": "Breisgau-Hochschwarzwald",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 272558
+ },
+ {
+  "code": "06531",
+  "name": "Gießen",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 268418
+ },
+ {
+  "code": "06433",
+  "name": "Groß-Gerau",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 268310
+ },
+ {
+  "code": "05513",
+  "name": "Gelsenkirchen, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 267930
+ },
+ {
+  "code": "03254",
+  "name": "Hildesheim",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 267506
+ },
+ {
+  "code": "05116",
+  "name": "Mönchengladbach, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 267213
+ },
+ {
+  "code": "03353",
+  "name": "Harburg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 265864
+ },
+ {
+  "code": "05370",
+  "name": "Heinsberg",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 263681
+ },
+ {
+  "code": "09772",
+  "name": "Augsburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 262811
+ },
+ {
+  "code": "05958",
+  "name": "Hochsauerlandkreis",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 260843
+ },
+ {
+  "code": "14729",
+  "name": "Leipzig",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 260127
+ },
+ {
+  "code": "08117",
+  "name": "Göppingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 258809
+ },
+ {
+  "code": "09187",
+  "name": "Rosenheim",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 258637
+ },
+ {
+  "code": "05758",
+  "name": "Herford",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 254404
+ },
+ {
+  "code": "06532",
+  "name": "Lahn-Dill-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 254074
+ },
+ {
+  "code": "03101",
+  "name": "Braunschweig, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 252962
+ },
+ {
+  "code": "01002",
+  "name": "Kiel, Landeshauptstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Schleswig-Holstein",
+  "pop": 252668
+ },
+ {
+  "code": "01062",
+  "name": "Stormarn",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 246974
+ },
+ {
+  "code": "13071",
+  "name": "Mecklenburgische Seenplatte",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 246318
+ },
+ {
+  "code": "14511",
+  "name": "Chemnitz, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen",
+  "pop": 245618
+ },
+ {
+  "code": "15003",
+  "name": "Magdeburg, Landeshauptstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen-Anhalt",
+  "pop": 244329
+ },
+ {
+  "code": "14628",
+  "name": "Sächsische Schweiz-Osterzgebirge",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 243996
+ },
+ {
+  "code": "14626",
+  "name": "Görlitz",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 243958
+ },
+ {
+  "code": "06534",
+  "name": "Marburg-Biedenkopf",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 242805
+ },
+ {
+  "code": "06434",
+  "name": "Hochtaunuskreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 241664
+ },
+ {
+  "code": "14627",
+  "name": "Meißen",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 239221
+ },
+ {
+  "code": "06436",
+  "name": "Main-Taunus-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 238775
+ },
+ {
+  "code": "08336",
+  "name": "Lörrach",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 238263
+ },
+ {
+  "code": "08311",
+  "name": "Freiburg im Breisgau, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 237460
+ },
+ {
+  "code": "08416",
+  "name": "Tübingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 233546
+ },
+ {
+  "code": "05114",
+  "name": "Krefeld, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 231406
+ },
+ {
+  "code": "06633",
+  "name": "Kassel",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 231073
+ },
+ {
+  "code": "08216",
+  "name": "Rastatt",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 230737
+ },
+ {
+  "code": "05558",
+  "name": "Coesfeld",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 227859
+ },
+ {
+  "code": "15002",
+  "name": "Halle (Saale), Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen-Anhalt",
+  "pop": 226767
+ },
+ {
+  "code": "13075",
+  "name": "Vorpommern-Greifswald",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 224956
+ },
+ {
+  "code": "07315",
+  "name": "Mainz, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 224684
+ },
+ {
+  "code": "06631",
+  "name": "Fulda",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 222283
+ },
+ {
+  "code": "12069",
+  "name": "Potsdam-Mittelmark",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 221268
+ },
+ {
+  "code": "03251",
+  "name": "Diepholz",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 221202
+ },
+ {
+  "code": "08435",
+  "name": "Bodenseekreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 220804
+ },
+ {
+  "code": "14523",
+  "name": "Vogtlandkreis",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 219100
+ },
+ {
+  "code": "16051",
+  "name": "Erfurt, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Thüringen",
+  "pop": 218793
+ },
+ {
+  "code": "13072",
+  "name": "Landkreis Rostock",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 218721
+ },
+ {
+  "code": "09179",
+  "name": "Fürstenfeldbruck",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 218227
+ },
+ {
+  "code": "12065",
+  "name": "Oberhavel",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 217690
+ },
+ {
+  "code": "07137",
+  "name": "Mayen-Koblenz",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 217228
+ },
+ {
+  "code": "01003",
+  "name": "Lübeck, Hansestadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Schleswig-Holstein",
+  "pop": 216889
+ },
+ {
+  "code": "13073",
+  "name": "Vorpommern-Rügen",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 215203
+ },
+ {
+  "code": "08326",
+  "name": "Schwarzwald-Baar-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 214065
+ },
+ {
+  "code": "05119",
+  "name": "Oberhausen, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 213646
+ },
+ {
+  "code": "13076",
+  "name": "Ludwigslust-Parchim",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 208092
+ },
+ {
+  "code": "07143",
+  "name": "Westerwaldkreis",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 207803
+ },
+ {
+  "code": "03359",
+  "name": "Stade",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 207700
+ },
+ {
+  "code": "08426",
+  "name": "Biberach",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 207415
+ },
+ {
+  "code": "07339",
+  "name": "Mainz-Bingen",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 206454
+ },
+ {
+  "code": "01053",
+  "name": "Herzogtum Lauenburg",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 206235
+ },
+ {
+  "code": "15085",
+  "name": "Harz",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 205484
+ },
+ {
+  "code": "01059",
+  "name": "Schleswig-Flensburg",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 205472
+ },
+ {
+  "code": "13003",
+  "name": "Rostock",
+  "type": "Kreisfreie Stadt",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 205307
+ },
+ {
+  "code": "10044",
+  "name": "Saarlouis",
+  "type": "Landkreis",
+  "land": "Saarland",
+  "pop": 205129
+ },
+ {
+  "code": "05366",
+  "name": "Euskirchen",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 202609
+ },
+ {
+  "code": "08425",
+  "name": "Alb-Donau-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 202354
+ },
+ {
+  "code": "01055",
+  "name": "Ostholstein",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 201472
+ },
+ {
+  "code": "08127",
+  "name": "Schwäbisch Hall",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 200902
+ },
+ {
+  "code": "08236",
+  "name": "Enzkreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 199745
+ },
+ {
+  "code": "14730",
+  "name": "Nordsachsen",
+  "type": "Landkreis",
+  "land": "Sachsen",
+  "pop": 199422
+ },
+ {
+  "code": "03352",
+  "name": "Cuxhaven",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 198842
+ },
+ {
+  "code": "12064",
+  "name": "Märkisch-Oderland",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 197817
+ },
+ {
+  "code": "06611",
+  "name": "Kassel, documenta-Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hessen",
+  "pop": 197230
+ },
+ {
+  "code": "09375",
+  "name": "Regensburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 196213
+ },
+ {
+  "code": "09275",
+  "name": "Passau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 194699
+ },
+ {
+  "code": "12060",
+  "name": "Barnim",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 194169
+ },
+ {
+  "code": "08417",
+  "name": "Zollernalbkreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 193326
+ },
+ {
+  "code": "05914",
+  "name": "Hagen, Stadt der FernUniversität",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 190384
+ },
+ {
+  "code": "07138",
+  "name": "Neuwied",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 189061
+ },
+ {
+  "code": "03452",
+  "name": "Aurich",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 188816
+ },
+ {
+  "code": "09571",
+  "name": "Ansbach",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 187633
+ },
+ {
+  "code": "06439",
+  "name": "Rheingau-Taunus-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 185651
+ },
+ {
+  "code": "12054",
+  "name": "Potsdam, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Brandenburg",
+  "pop": 184754
+ },
+ {
+  "code": "09178",
+  "name": "Freising",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 184564
+ },
+ {
+  "code": "09775",
+  "name": "Neu-Ulm",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 183595
+ },
+ {
+  "code": "15088",
+  "name": "Saalekreis",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 182451
+ },
+ {
+  "code": "15089",
+  "name": "Salzlandkreis",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 180771
+ },
+ {
+  "code": "06634",
+  "name": "Schwalm-Eder-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 180071
+ },
+ {
+  "code": "05915",
+  "name": "Hamm, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 179968
+ },
+ {
+  "code": "12067",
+  "name": "Oder-Spree",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 179817
+ },
+ {
+  "code": "03355",
+  "name": "Lüneburg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 179448
+ },
+ {
+  "code": "12061",
+  "name": "Dahme-Spreewald",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 178793
+ },
+ {
+  "code": "12072",
+  "name": "Teltow-Fläming",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 177688
+ },
+ {
+  "code": "07314",
+  "name": "Ludwigshafen am Rhein, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 177222
+ },
+ {
+  "code": "03453",
+  "name": "Cloppenburg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 177025
+ },
+ {
+  "code": "03403",
+  "name": "Oldenburg (Oldenburg), Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 176614
+ },
+ {
+  "code": "03151",
+  "name": "Gifhorn",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 175943
+ },
+ {
+  "code": "09189",
+  "name": "Traunstein",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 175144
+ },
+ {
+  "code": "06533",
+  "name": "Limburg-Weilburg",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 173830
+ },
+ {
+  "code": "15084",
+  "name": "Burgenlandkreis",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 173684
+ },
+ {
+  "code": "05117",
+  "name": "Mülheim an der Ruhr, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 173050
+ },
+ {
+  "code": "03351",
+  "name": "Celle",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 172449
+ },
+ {
+  "code": "08337",
+  "name": "Waldshut",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 171579
+ },
+ {
+  "code": "09671",
+  "name": "Aschaffenburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 170945
+ },
+ {
+  "code": "12063",
+  "name": "Havelland",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 170834
+ },
+ {
+  "code": "01054",
+  "name": "Nordfriesland",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 170029
+ },
+ {
+  "code": "08316",
+  "name": "Emmendingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 169787
+ },
+ {
+  "code": "03457",
+  "name": "Leer",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 169103
+ },
+ {
+  "code": "09574",
+  "name": "Nürnberger Land",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 168813
+ },
+ {
+  "code": "05316",
+  "name": "Leverkusen, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 168581
+ },
+ {
+  "code": "15083",
+  "name": "Börde",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 167924
+ },
+ {
+  "code": "06411",
+  "name": "Darmstadt, Wissenschaftsstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hessen",
+  "pop": 167029
+ },
+ {
+  "code": "03404",
+  "name": "Osnabrück, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 166057
+ },
+ {
+  "code": "03357",
+  "name": "Rotenburg (Wümme)",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 165904
+ },
+ {
+  "code": "05122",
+  "name": "Solingen, Klingenstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 165626
+ },
+ {
+  "code": "07133",
+  "name": "Bad Kreuznach",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 164748
+ },
+ {
+  "code": "09679",
+  "name": "Würzburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 162216
+ },
+ {
+  "code": "09274",
+  "name": "Landshut",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 162170
+ },
+ {
+  "code": "08235",
+  "name": "Calw",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 161251
+ },
+ {
+  "code": "03257",
+  "name": "Schaumburg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 156841
+ },
+ {
+  "code": "13074",
+  "name": "Nordwestmecklenburg",
+  "type": "Landkreis",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 156692
+ },
+ {
+  "code": "07338",
+  "name": "Rhein-Pfalz-Kreis",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 155882
+ },
+ {
+  "code": "05916",
+  "name": "Herne, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 155851
+ },
+ {
+  "code": "08221",
+  "name": "Heidelberg, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 155756
+ },
+ {
+  "code": "09780",
+  "name": "Oberallgäu",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 155413
+ },
+ {
+  "code": "06635",
+  "name": "Waldeck-Frankenberg",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 155126
+ },
+ {
+  "code": "16063",
+  "name": "Wartburgkreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 154957
+ },
+ {
+  "code": "09174",
+  "name": "Dachau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 153595
+ },
+ {
+  "code": "15082",
+  "name": "Anhalt-Bitterfeld",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 153035
+ },
+ {
+  "code": "09362",
+  "name": "Regensburg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 151389
+ },
+ {
+  "code": "03252",
+  "name": "Hameln-Pyrmont",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 150203
+ },
+ {
+  "code": "09376",
+  "name": "Schwandorf",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 149312
+ },
+ {
+  "code": "07235",
+  "name": "Trier-Saarburg",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 148953
+ },
+ {
+  "code": "09471",
+  "name": "Bamberg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 147777
+ },
+ {
+  "code": "09778",
+  "name": "Unterallgäu",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 147255
+ },
+ {
+  "code": "03460",
+  "name": "Vechta",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 146539
+ },
+ {
+  "code": "08225",
+  "name": "Neckar-Odenwald-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 145263
+ },
+ {
+  "code": "08327",
+  "name": "Tuttlingen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 145208
+ },
+ {
+  "code": "03456",
+  "name": "Grafschaft Bentheim",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 144543
+ },
+ {
+  "code": "09175",
+  "name": "Ebersberg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 144225
+ },
+ {
+  "code": "10045",
+  "name": "Saarpfalz-Kreis",
+  "type": "Landkreis",
+  "land": "Saarland",
+  "pop": 144092
+ },
+ {
+  "code": "09777",
+  "name": "Ostallgäu",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 142047
+ },
+ {
+  "code": "03358",
+  "name": "Heidekreis",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 141321
+ },
+ {
+  "code": "09161",
+  "name": "Ingolstadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 141185
+ },
+ {
+  "code": "08325",
+  "name": "Rottweil",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 140237
+ },
+ {
+  "code": "09177",
+  "name": "Erding",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 140127
+ },
+ {
+  "code": "09188",
+  "name": "Starnberg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 139329
+ },
+ {
+  "code": "05762",
+  "name": "Höxter",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 139252
+ },
+ {
+  "code": "09190",
+  "name": "Weilheim-Schongau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 138957
+ },
+ {
+  "code": "09373",
+  "name": "Neumarkt i.d.OPf.",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 138693
+ },
+ {
+  "code": "03361",
+  "name": "Verden",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 138626
+ },
+ {
+  "code": "09572",
+  "name": "Erlangen-Höchstadt",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 138325
+ },
+ {
+  "code": "03157",
+  "name": "Peine",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 137045
+ },
+ {
+  "code": "09771",
+  "name": "Aichach-Friedberg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 136803
+ },
+ {
+  "code": "16067",
+  "name": "Gotha",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 135838
+ },
+ {
+  "code": "09176",
+  "name": "Eichstätt",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 135668
+ },
+ {
+  "code": "08135",
+  "name": "Heidenheim",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 135235
+ },
+ {
+  "code": "09779",
+  "name": "Donau-Ries",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 135098
+ },
+ {
+  "code": "08231",
+  "name": "Pforzheim, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 134912
+ },
+ {
+  "code": "07332",
+  "name": "Bad Dürkheim",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 134329
+ },
+ {
+  "code": "01051",
+  "name": "Dithmarschen",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 133460
+ },
+ {
+  "code": "09663",
+  "name": "Würzburg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 133258
+ },
+ {
+  "code": "10043",
+  "name": "Neunkirchen",
+  "type": "Landkreis",
+  "land": "Saarland",
+  "pop": 133179
+ },
+ {
+  "code": "08128",
+  "name": "Main-Tauber-Kreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 133169
+ },
+ {
+  "code": "06413",
+  "name": "Offenbach am Main, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Hessen",
+  "pop": 132746
+ },
+ {
+  "code": "01061",
+  "name": "Steinburg",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 132731
+ },
+ {
+  "code": "05966",
+  "name": "Olpe",
+  "type": "Kreis",
+  "land": "Nordrhein-Westfalen",
+  "pop": 132346
+ },
+ {
+  "code": "08437",
+  "name": "Sigmaringen",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 132167
+ },
+ {
+  "code": "07132",
+  "name": "Altenkirchen (Westerwald)",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 132125
+ },
+ {
+  "code": "09563",
+  "name": "Fürth",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 132036
+ },
+ {
+  "code": "03458",
+  "name": "Oldenburg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 132008
+ },
+ {
+  "code": "08121",
+  "name": "Heilbronn, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 131986
+ },
+ {
+  "code": "07334",
+  "name": "Germersheim",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 131383
+ },
+ {
+  "code": "07331",
+  "name": "Alzey-Worms",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 131238
+ },
+ {
+  "code": "09186",
+  "name": "Pfaffenhofen a.d.Ilm",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 130781
+ },
+ {
+  "code": "01057",
+  "name": "Plön",
+  "type": "Kreis",
+  "land": "Schleswig-Holstein",
+  "pop": 130609
+ },
+ {
+  "code": "09173",
+  "name": "Bad Tölz-Wolfratshausen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 130248
+ },
+ {
+  "code": "08421",
+  "name": "Ulm, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 129882
+ },
+ {
+  "code": "09774",
+  "name": "Günzburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 129846
+ },
+ {
+  "code": "03103",
+  "name": "Wolfsburg, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 129560
+ },
+ {
+  "code": "07131",
+  "name": "Ahrweiler",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 129353
+ },
+ {
+  "code": "15087",
+  "name": "Mansfeld-Südharz",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 129029
+ },
+ {
+  "code": "09576",
+  "name": "Roth",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 128632
+ },
+ {
+  "code": "09372",
+  "name": "Cham",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 128534
+ },
+ {
+  "code": "03451",
+  "name": "Ammerland",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 127751
+ },
+ {
+  "code": "09676",
+  "name": "Miltenberg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 127547
+ },
+ {
+  "code": "03153",
+  "name": "Goslar",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 126775
+ },
+ {
+  "code": "09273",
+  "name": "Kelheim",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 126037
+ },
+ {
+  "code": "03155",
+  "name": "Northeim",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 125623
+ },
+ {
+  "code": "07141",
+  "name": "Rhein-Lahn-Kreis",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 125588
+ },
+ {
+  "code": "09677",
+  "name": "Main-Spessart",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 125282
+ },
+ {
+  "code": "09181",
+  "name": "Landsberg am Lech",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 122107
+ },
+ {
+  "code": "09183",
+  "name": "Mühldorf a.Inn",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 122037
+ },
+ {
+  "code": "08237",
+  "name": "Freudenstadt",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 121958
+ },
+ {
+  "code": "09271",
+  "name": "Deggendorf",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 121844
+ },
+ {
+  "code": "15091",
+  "name": "Wittenberg",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 121694
+ },
+ {
+  "code": "03256",
+  "name": "Nienburg (Weser)",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 121468
+ },
+ {
+  "code": "09277",
+  "name": "Rottal-Inn",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 120497
+ },
+ {
+  "code": "16066",
+  "name": "Schmalkalden-Meiningen",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 120214
+ },
+ {
+  "code": "04012",
+  "name": "Bremerhaven, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Bremen",
+  "pop": 118610
+ },
+ {
+  "code": "05512",
+  "name": "Bottrop, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 118535
+ },
+ {
+  "code": "03158",
+  "name": "Wolfenbüttel",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 118290
+ },
+ {
+  "code": "09573",
+  "name": "Fürth",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 117719
+ },
+ {
+  "code": "12073",
+  "name": "Uckermark",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 117432
+ },
+ {
+  "code": "06632",
+  "name": "Hersfeld-Rotenburg",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 117414
+ },
+ {
+  "code": "09474",
+  "name": "Forchheim",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 116184
+ },
+ {
+  "code": "09562",
+  "name": "Erlangen",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 115928
+ },
+ {
+  "code": "08126",
+  "name": "Hohenlohekreis",
+  "type": "Landkreis",
+  "land": "Baden-Württemberg",
+  "pop": 115644
+ },
+ {
+  "code": "09678",
+  "name": "Schweinfurt",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 113977
+ },
+ {
+  "code": "09171",
+  "name": "Altötting",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 113938
+ },
+ {
+  "code": "05120",
+  "name": "Remscheid, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Nordrhein-Westfalen",
+  "pop": 113828
+ },
+ {
+  "code": "03356",
+  "name": "Osterholz",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 113598
+ },
+ {
+  "code": "07111",
+  "name": "Koblenz, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 113378
+ },
+ {
+  "code": "07231",
+  "name": "Bernkastel-Wittlich",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 113187
+ },
+ {
+  "code": "07337",
+  "name": "Südliche Weinstraße",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 113031
+ },
+ {
+  "code": "16053",
+  "name": "Jena, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Thüringen",
+  "pop": 109725
+ },
+ {
+  "code": "12071",
+  "name": "Spree-Neiße",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 109635
+ },
+ {
+  "code": "10042",
+  "name": "Merzig-Wadern",
+  "type": "Landkreis",
+  "land": "Saarland",
+  "pop": 108779
+ },
+ {
+  "code": "12066",
+  "name": "Oberspreewald-Lausitz",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 107793
+ },
+ {
+  "code": "07140",
+  "name": "Rhein-Hunsrück-Kreis",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 106705
+ },
+ {
+  "code": "16070",
+  "name": "Ilm-Kreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 106657
+ },
+ {
+  "code": "15090",
+  "name": "Stendal",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 106538
+ },
+ {
+  "code": "07335",
+  "name": "Kaiserslautern",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 106343
+ },
+ {
+  "code": "09172",
+  "name": "Berchtesgadener Land",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 105292
+ },
+ {
+  "code": "03102",
+  "name": "Salzgitter, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 104970
+ },
+ {
+  "code": "07211",
+  "name": "Trier, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 104342
+ },
+ {
+  "code": "09371",
+  "name": "Amberg-Sulzbach",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 103982
+ },
+ {
+  "code": "16061",
+  "name": "Eichsfeld",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 103694
+ },
+ {
+  "code": "09672",
+  "name": "Bad Kissingen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 103489
+ },
+ {
+  "code": "09472",
+  "name": "Bayreuth",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 103215
+ },
+ {
+  "code": "09278",
+  "name": "Straubing-Bogen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 103041
+ },
+ {
+  "code": "06535",
+  "name": "Vogelsbergkreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 101163
+ },
+ {
+  "code": "09575",
+  "name": "Neustadt a.d.Aisch-Bad Windsheim",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 101043
+ },
+ {
+  "code": "09279",
+  "name": "Dingolfing-Landau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 101035
+ },
+ {
+  "code": "07312",
+  "name": "Kaiserslautern, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 100426
+ },
+ {
+  "code": "03455",
+  "name": "Friesland",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 100411
+ },
+ {
+  "code": "16073",
+  "name": "Saalfeld-Rudolstadt",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 100105
+ },
+ {
+  "code": "07232",
+  "name": "Eifelkreis Bitburg-Prüm",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 99788
+ },
+ {
+  "code": "09185",
+  "name": "Neuburg-Schrobenhausen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 99364
+ },
+ {
+  "code": "12068",
+  "name": "Ostprignitz-Ruppin",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 99152
+ },
+ {
+  "code": "09773",
+  "name": "Dillingen a.d.Donau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 98899
+ },
+ {
+  "code": "13004",
+  "name": "Schwerin",
+  "type": "Kreisfreie Stadt",
+  "land": "Mecklenburg-Vorpommern",
+  "pop": 98308
+ },
+ {
+  "code": "12062",
+  "name": "Elbe-Elster",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 97967
+ },
+ {
+  "code": "06636",
+  "name": "Werra-Meißner-Kreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 97695
+ },
+ {
+  "code": "09182",
+  "name": "Miesbach",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 97152
+ },
+ {
+  "code": "01001",
+  "name": "Flensburg, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Schleswig-Holstein",
+  "pop": 96326
+ },
+ {
+  "code": "09374",
+  "name": "Neustadt a.d.Waldnaab",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 96049
+ },
+ {
+  "code": "16052",
+  "name": "Gera, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Thüringen",
+  "pop": 95608
+ },
+ {
+  "code": "12052",
+  "name": "Cottbus, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Brandenburg",
+  "pop": 95123
+ },
+ {
+  "code": "09577",
+  "name": "Weißenburg-Gunzenhausen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 94695
+ },
+ {
+  "code": "16064",
+  "name": "Unstrut-Hainich-Kreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 94613
+ },
+ {
+  "code": "06437",
+  "name": "Odenwaldkreis",
+  "type": "Landkreis",
+  "land": "Hessen",
+  "pop": 93846
+ },
+ {
+  "code": "16076",
+  "name": "Greiz",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 93707
+ },
+ {
+  "code": "09475",
+  "name": "Hof",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 92191
+ },
+ {
+  "code": "03360",
+  "name": "Uelzen",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 91638
+ },
+ {
+  "code": "09675",
+  "name": "Kitzingen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 91287
+ },
+ {
+  "code": "03154",
+  "name": "Helmstedt",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 90227
+ },
+ {
+  "code": "07340",
+  "name": "Südwestpfalz",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 89974
+ },
+ {
+  "code": "09180",
+  "name": "Garmisch-Partenkirchen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 89296
+ },
+ {
+  "code": "03461",
+  "name": "Wesermarsch",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 88936
+ },
+ {
+  "code": "15086",
+  "name": "Jerichower Land",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 88509
+ },
+ {
+  "code": "10046",
+  "name": "St. Wendel",
+  "type": "Landkreis",
+  "land": "Saarland",
+  "pop": 87813
+ },
+ {
+  "code": "16077",
+  "name": "Altenburger Land",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 87508
+ },
+ {
+  "code": "07319",
+  "name": "Worms, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 86753
+ },
+ {
+  "code": "09473",
+  "name": "Coburg",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 84468
+ },
+ {
+  "code": "09674",
+  "name": "Haßberge",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 83869
+ },
+ {
+  "code": "16074",
+  "name": "Saale-Holzland-Kreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 83342
+ },
+ {
+  "code": "07134",
+  "name": "Birkenfeld",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 82611
+ },
+ {
+  "code": "09776",
+  "name": "Lindau (Bodensee)",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 82411
+ },
+ {
+  "code": "16071",
+  "name": "Weimarer Land",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 82392
+ },
+ {
+  "code": "03401",
+  "name": "Delmenhorst, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 81406
+ },
+ {
+  "code": "16062",
+  "name": "Nordhausen",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 80762
+ },
+ {
+  "code": "15081",
+  "name": "Altmarkkreis Salzwedel",
+  "type": "Landkreis",
+  "land": "Sachsen-Anhalt",
+  "pop": 79980
+ },
+ {
+  "code": "01004",
+  "name": "Neumünster, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Schleswig-Holstein",
+  "pop": 79809
+ },
+ {
+  "code": "09673",
+  "name": "Rhön-Grabfeld",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 79375
+ },
+ {
+  "code": "09272",
+  "name": "Freyung-Grafenau",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 78710
+ },
+ {
+  "code": "16075",
+  "name": "Saale-Orla-Kreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 77341
+ },
+ {
+  "code": "09276",
+  "name": "Regen",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 77267
+ },
+ {
+  "code": "09461",
+  "name": "Bamberg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 77150
+ },
+ {
+  "code": "03405",
+  "name": "Wilhelmshaven, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 75745
+ },
+ {
+  "code": "12070",
+  "name": "Prignitz",
+  "type": "Landkreis",
+  "land": "Brandenburg",
+  "pop": 75595
+ },
+ {
+  "code": "15001",
+  "name": "Dessau-Roßlau, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Sachsen-Anhalt",
+  "pop": 75402
+ },
+ {
+  "code": "07333",
+  "name": "Donnersbergkreis",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 74783
+ },
+ {
+  "code": "12051",
+  "name": "Brandenburg an der Havel, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Brandenburg",
+  "pop": 74113
+ },
+ {
+  "code": "09661",
+  "name": "Aschaffenburg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 73091
+ },
+ {
+  "code": "09462",
+  "name": "Bayreuth",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 72940
+ },
+ {
+  "code": "09377",
+  "name": "Tirschenreuth",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 72210
+ },
+ {
+  "code": "09261",
+  "name": "Landshut",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 71863
+ },
+ {
+  "code": "16065",
+  "name": "Kyffhäuserkreis",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 71738
+ },
+ {
+  "code": "09477",
+  "name": "Kulmbach",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 71518
+ },
+ {
+  "code": "09479",
+  "name": "Wunsiedel i.Fichtelgebirge",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 70549
+ },
+ {
+  "code": "07336",
+  "name": "Kusel",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 69334
+ },
+ {
+  "code": "16068",
+  "name": "Sömmerda",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 67693
+ },
+ {
+  "code": "09763",
+  "name": "Kempten (Allgäu)",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 67645
+ },
+ {
+  "code": "09478",
+  "name": "Lichtenfels",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 67379
+ },
+ {
+  "code": "16055",
+  "name": "Weimar, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Thüringen",
+  "pop": 65954
+ },
+ {
+  "code": "03255",
+  "name": "Holzminden",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 65581
+ },
+ {
+  "code": "09163",
+  "name": "Rosenheim",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 65274
+ },
+ {
+  "code": "09476",
+  "name": "Kronach",
+  "type": "Landkreis",
+  "land": "Bayern",
+  "pop": 64545
+ },
+ {
+  "code": "07135",
+  "name": "Cochem-Zell",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 61608
+ },
+ {
+  "code": "16069",
+  "name": "Hildburghausen",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 59987
+ },
+ {
+  "code": "07233",
+  "name": "Vulkaneifel",
+  "type": "Landkreis",
+  "land": "Rheinland-Pfalz",
+  "pop": 59313
+ },
+ {
+  "code": "12053",
+  "name": "Frankfurt (Oder), Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Brandenburg",
+  "pop": 57107
+ },
+ {
+  "code": "08211",
+  "name": "Baden-Baden, Stadtkreis",
+  "type": "Stadtkreis",
+  "land": "Baden-Württemberg",
+  "pop": 56881
+ },
+ {
+  "code": "03462",
+  "name": "Wittmund",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 55969
+ },
+ {
+  "code": "16072",
+  "name": "Sonneberg",
+  "type": "Landkreis",
+  "land": "Thüringen",
+  "pop": 54964
+ },
+ {
+  "code": "09662",
+  "name": "Schweinfurt",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 54481
+ },
+ {
+  "code": "09262",
+  "name": "Passau",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 53039
+ },
+ {
+  "code": "07316",
+  "name": "Neustadt an der Weinstraße, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 52945
+ },
+ {
+  "code": "07318",
+  "name": "Speyer, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 49564
+ },
+ {
+  "code": "03402",
+  "name": "Emden, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Niedersachsen",
+  "pop": 49202
+ },
+ {
+  "code": "09263",
+  "name": "Straubing",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 49002
+ },
+ {
+  "code": "07313",
+  "name": "Landau in der Pfalz, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 48209
+ },
+ {
+  "code": "07311",
+  "name": "Frankenthal (Pfalz), kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 48140
+ },
+ {
+  "code": "09464",
+  "name": "Hof",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 46778
+ },
+ {
+  "code": "03354",
+  "name": "Lüchow-Dannenberg",
+  "type": "Landkreis",
+  "land": "Niedersachsen",
+  "pop": 46502
+ },
+ {
+  "code": "09762",
+  "name": "Kaufbeuren",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 46193
+ },
+ {
+  "code": "09764",
+  "name": "Memmingen",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 44192
+ },
+ {
+  "code": "09361",
+  "name": "Amberg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 42553
+ },
+ {
+  "code": "09363",
+  "name": "Weiden i.d.OPf.",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 42444
+ },
+ {
+  "code": "09463",
+  "name": "Coburg",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 41064
+ },
+ {
+  "code": "09565",
+  "name": "Schwabach",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 40835
+ },
+ {
+  "code": "09561",
+  "name": "Ansbach",
+  "type": "Kreisfreie Stadt",
+  "land": "Bayern",
+  "pop": 40742
+ },
+ {
+  "code": "07317",
+  "name": "Pirmasens, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 39761
+ },
+ {
+  "code": "16054",
+  "name": "Suhl, Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Thüringen",
+  "pop": 34685
+ },
+ {
+  "code": "07320",
+  "name": "Zweibrücken, kreisfreie Stadt",
+  "type": "Kreisfreie Stadt",
+  "land": "Rheinland-Pfalz",
+  "pop": 33323
+ }
+]

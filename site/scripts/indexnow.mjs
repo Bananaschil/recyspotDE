@@ -1,8 +1,7 @@
 // Tell Bing (and Yandex, Seznam, Naver) which URLs changed, via IndexNow. Google does not use IndexNow.
 // Usage after a deploy:  npm run indexnow            -> submits every URL in the live sitemap
-//                        npm run indexnow -- /recyclagepark/gent/ /fr/recyparc/gent/   -> only these paths
-import { SITE_URL } from '../src/config.mjs';
-const KEY = 'e151bddcb3b4f1c6a5962dc495a0a3a2'; // must match public/<KEY>.txt, which is served at the site root
+//                        npm run indexnow -- /wertstoffhof/muenchen/   -> only these paths
+import { SITE_URL, INDEXNOW_KEY as KEY } from '../src/config.mjs'; // KEY must match public/<KEY>.txt
 const host = new URL(SITE_URL).host;
 let urls = process.argv.slice(2).map((p) => new URL(p, SITE_URL).href);
 if (!urls.length) {

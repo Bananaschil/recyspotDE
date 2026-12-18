@@ -1,0 +1,9 @@
+---
+import KreisPage from '../../components/KreisPage.astro';
+import { kreise, kreisHasPage } from '../../lib/data.mjs';
+export function getStaticPaths() {
+  return kreise().filter(kreisHasPage).map((k) => ({ params: { kreis: k.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+---
+<KreisPage k={k} />

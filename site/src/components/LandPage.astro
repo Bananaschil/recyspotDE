@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { kreisUrl, isOpenLoc, orte, ortUrl, termFor } from '../lib/data.mjs';
+const { L } = Astro.props;
+const locs = L.locations.filter(isOpenLoc);
+const covered = L.kreise.filter((k) => k.locations.length);
+const landkreise = L.kreise.filter((k) => !k.isCity);
+const staedte = L.kreise.filter((k) => k.isCity);
+const appt = locs.filter((l) => l.appointment === 'required').length;
+const title = `Wertstoffhöfe in ${L.name}: alle Höfe nach Kreis`.length <= 65 ? `Wertstoffhöfe in ${L.name}: alle Höfe nach Kreis` : `Wertstoffhöfe in ${L.name}`;
+const lede = [
+  `${locs.length} Wertstoff- und Recyclinghöfe in ${L.name}${L.kreise.length > 1 ? `, in ${covered.length} von ${L.kreise.length} Kreisen und kreisfreien Städten` : ''}.`,
+  appt ? `Bei ${appt} davon brauchst du immer einen Termin.` : '',
+  'Wähle deinen Kreis oder deine Stadt für Öffnungszeiten, Gebühren und die Liste der angenommenen Abfälle.',
+].filter(Boolean).join(' ');
+const description = `${locs.length} Wertstoffhöfe und Recyclinghöfe in ${L.name}: Öffnungszeiten, Gebühren und angenommene Abfälle je Kreis, von der offiziellen Quelle.`;
+const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: L.name },
+] };
+const chip = (k) => ({ url: kreisUrl(k), name: k.name, n: k.locations.length });
+// Towns in this Land, the ones with most Höfe first, with a quick Saturday answer.
+const towns = orte().filter((o) => o.kreis.land === L.name).sort((a, b) => b.locations.length - a.locations.length || a.city.localeCompare(b.city, 'de')).slice(0, 30);
+const satText = (o) => {
+  const s = o.locations.filter((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat')).length;
+  return s === o.locations.length ? 'samstags geöffnet' : s ? `${s} von ${o.locations.length} samstags geöffnet` : 'samstags geschlossen';
+};
+---
+<Base title={title} description={description} current="laender" schema={schema}>
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span>{L.name}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  {landkreise.length > 0 && (
+    <section class="region">
+      <h2>Landkreise <span class="count">{landkreise.length}</span></h2>
+      <ul class="cities">{landkreise.map(chip).map((c) => <li><a href={c.url}>{c.name} <span class="muted">{c.n || '–'}</span></a></li>)}</ul>
+    </section>
+  )}
+  {staedte.length > 0 && (
+    <section class="region">
+      <h2>{L.kreise.length === 1 ? 'Stadt' : 'Kreisfreie Städte'} <span class="count">{staedte.length}</span></h2>
+      <ul class="cities">{staedte.map(chip).map((c) => <li><a href={c.url}>{c.name} <span class="muted">{c.n || '–'}</span></a></li>)}</ul>
+    </section>
+  )}
+  <section>
+    <h2>{towns.length < 30 ? 'Alle Orte' : 'Orte mit den meisten Höfen'}</h2>
+    <table class="list">
+      <thead><tr><th scope="col">Ort</th><th scope="col">Kreis</th><th scope="col">Höfe</th></tr></thead>
+      <tbody>{towns.map((o) => <tr><th scope="row"><a href={ortUrl(o)}>{termFor(o.locations)} {o.city}</a></th><td>{o.kreis.isCity ? 'kreisfreie Stadt' : o.kreis.label}</td><td>{o.locations.length} · {satText(o)}</td></tr>)}</tbody>
+    </table>
+  </section>
+</Base>

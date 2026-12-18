@@ -1,35 +1,27 @@
-// Site-wide settings. Name chosen 16 Nov 2026 (recyspot.be / .nl / .com).
-export const SITE_URL = 'https://recyspot.be';
+// Site-wide settings for recyspot.de (German Wertstoffhöfe). The Belgian and Dutch sites live in their own repos.
+export const SITE_URL = 'https://recyspot.de';
 export const SITE_NAME = 'Recyspot';
 // Logo wordmark: the second part is set in the signal colour.
 export const WORDMARK = ['Recy', 'spot'];
 export const CONTACT_EMAIL = 'recyspot@gmail.com';
+// Must match public/<key>.txt (IndexNow, see scripts/indexnow.mjs).
+export const INDEXNOW_KEY = '6c7e86400b768501164c578fda5709dd';
 
-// Lead partners. Paste the tracking links once the affiliate accounts are approved.
-// Each language has its own url; leave it empty to hide that button on pages in that language.
+// Lead partners. Paste the tracking links once the affiliate accounts are approved; an empty url hides the button.
 export const PARTNERS = {
-  ontruiming: {
-    label: { nl: 'Woning laten ontruimen', fr: 'Vider une maison' },
-    blurb: {
-      nl: 'Hele woning of zolder leeg? Vergelijk gratis offertes van ontruimers bij jou in de buurt.',
-      fr: 'Une maison ou un grenier entier à vider ? Comparez gratuitement les devis de sociétés de débarras près de chez vous.',
-    },
-    url: { nl: '', fr: '' }, // nl: De Klantenwerving; fr: De Klantenwerving FR or Bobex (vide-maison / débarras)
+  entruempelung: {
+    label: 'Entrümpelung anfragen',
+    blurb: 'Ganze Wohnung, Keller oder Dachboden? Vergleiche kostenlos Angebote von Entrümpelungsfirmen in deiner Nähe.',
+    url: '',
   },
   container: {
-    label: { nl: 'Afvalcontainer huren', fr: 'Louer un conteneur' },
-    blurb: {
-      nl: 'Te veel voor één rit? Een container wordt bezorgd en weer opgehaald.',
-      fr: 'Trop pour un seul trajet ? Un conteneur est livré puis repris chez vous.',
-    },
-    url: { nl: '', fr: '' }, // direct deal with a container webshop (no affiliate programme exists)
+    label: 'Container mieten',
+    blurb: 'Zu viel für eine Fahrt? Ein Container wird geliefert und wieder abgeholt.',
+    url: '',
   },
-  verhuizen: {
-    label: { nl: 'Verhuisofferte aanvragen', fr: 'Devis de déménagement' },
-    blurb: {
-      nl: 'Ga je verhuizen? Vraag offertes aan bij verhuizers in je regio.',
-      fr: 'Vous déménagez ? Demandez des devis à des déménageurs de votre région.',
-    },
-    url: { nl: '', fr: '' }, // nl: NLCompass moving partner or OfferteAdviseur; fr: Sirelo
+  umzug: {
+    label: 'Umzugsangebote einholen',
+    blurb: 'Du ziehst um? Hol dir Angebote von Umzugsfirmen aus deiner Region.',
+    url: '',
   },
 };

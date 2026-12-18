@@ -1,0 +1,28 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { locations, orte, isOpenLoc } from '../lib/data.mjs';
+import { CONTACT_EMAIL } from '../config.mjs';
+const n = locations.filter(isOpenLoc).length;
+---
+<InfoPage page="about" title="Über Recyspot: woher die Angaben stammen" h1="Über Recyspot"
+  description={`Recyspot sammelt Öffnungszeiten, Gebühren, Terminregeln und angenommene Abfälle von ${n} Wertstoffhöfen in Deutschland, direkt von der offiziellen Quelle.`}
+  updated="2026-12-18">
+  <p class="lede">Recyspot bringt die Öffnungszeiten, Terminregeln, Zugangsregeln, Gebühren und angenommenen Abfälle der Wertstoff- und Recyclinghöfe in Deutschland an einen Ort. Derzeit sind {n} Höfe in {orte().length} Orten erfasst.</p>
+
+  <h2>Woher die Angaben stammen</h2>
+  <p>Jede Angabe stammt direkt vom Landkreis, der Stadt oder dem öffentlich-rechtlichen Entsorger, der den Hof betreibt. Wir übernehmen nie Angaben von anderen Übersichtsseiten: die sind oft veraltet.</p>
+  <ul>
+    <li>Bei jedem Hof stehen ein Link zur offiziellen Quelle und das Datum, an dem wir die Angaben zuletzt geprüft haben.</li>
+    <li>Ist etwas unklar oder widersprechen sich zwei offizielle Quellen, klären wir das. Bis dahin erscheint die Seite nicht in Suchmaschinen.</li>
+    <li>Was wir nicht bestätigen können, lassen wir weg, statt zu raten.</li>
+  </ul>
+
+  <h2>Wer Recyspot macht</h2>
+  <p>Recyspot ist ein unabhängiges Projekt und mit keiner Kommune und keinem Entsorger verbunden. Für Termine, Fragen zu Gebühren oder Beschwerden über einen Hof wende dich bitte an den Betreiber; er steht bei jedem Hof.</p>
+
+  <h2>Wie die Seite finanziert wird</h2>
+  <p>Die Informationen sind kostenlos. Auf manchen Seiten stehen Links zu Partnern, etwa für eine Entrümpelung oder einen Container. Diese Bereiche sind als Anzeige gekennzeichnet. Wenn du über einen solchen Link etwas anfragst, erhalten wir eventuell eine Provision. Das hat keinen Einfluss auf die Angaben zu den Höfen.</p>
+
+  <h2>Fehler gefunden?</h2>
+  <p>Schreib an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, am besten mit einem Link zur offiziellen Seite, die die richtige Angabe zeigt. Wir korrigieren es, sobald wir es an der Quelle bestätigt haben.</p>
+</InfoPage>

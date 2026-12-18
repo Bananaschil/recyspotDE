@@ -1,19 +1,17 @@
 ---
 import { PARTNERS } from '../config.mjs';
-import { T } from '../lib/i18n.mjs';
-const { city, lang = 'nl' } = Astro.props;
-// One url per language; a partner without a url for this language is left out, and the block hides when none are left.
-const items = Object.entries(PARTNERS).filter(([, p]) => p.url?.[lang]);
+const { city } = Astro.props;
+const items = Object.entries(PARTNERS).filter(([, p]) => p.url);
 ---
 {items.length > 0 && (
   <section class="cta">
-    <p class="cta-tag">{T[lang].sponsored}</p>
-    <h2>{T[lang].leadTitle(city)}</h2>
+    <p class="cta-tag">Anzeige</p>
+    <h2>Zu viel für eine Fahrt zum Wertstoffhof{city ? ` in ${city}` : ''}?</h2>
     <div class="grid">
       {items.map(([key, p]) => (
-        <a href={p.url[lang]} rel="sponsored nofollow" target="_blank" data-partner={key} data-track="Partner click" data-track-partner={key} data-track-page={Astro.url.pathname}>
-          <strong>{p.label[lang]} →</strong>
-          <span>{p.blurb[lang]}</span>
+        <a href={p.url} rel="sponsored nofollow" target="_blank" data-partner={key} data-track="Partner click" data-track-partner={key} data-track-page={Astro.url.pathname}>
+          <strong>{p.label} →</strong>
+          <span>{p.blurb}</span>
         </a>
       ))}
     </div>

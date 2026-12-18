@@ -1,0 +1,9 @@
+---
+import OrtPage from '../../components/OrtPage.astro';
+import { orte } from '../../lib/data.mjs';
+export function getStaticPaths() {
+  return orte().map((o) => ({ params: { ort: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+---
+<OrtPage o={o} />

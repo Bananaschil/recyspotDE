@@ -1,7 +1,0 @@
----
-// Renders free text with mentions of other municipalities linked to their Recyspot page.
-import { linkCityNames } from '../lib/data.mjs';
-const { text, c, lang = 'nl' } = Astro.props;
-const parts = c ? linkCityNames(text, c, lang) : [text];
----
-{parts.map((p) => (typeof p === 'string' ? p : <a href={p.href}>{p.text}</a>))}

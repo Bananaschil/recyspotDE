@@ -1,0 +1,9 @@
+---
+import LandPage from '../../components/LandPage.astro';
+import { laender } from '../../lib/data.mjs';
+export function getStaticPaths() {
+  return laender().map((L) => ({ params: { land: L.slug }, props: { L } }));
+}
+const { L } = Astro.props;
+---
+<LandPage L={L} />

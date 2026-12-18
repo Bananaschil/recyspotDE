@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import LocationCard from './LocationCard.astro';
+import LeadBlock from './LeadBlock.astro';
+import { DAYS, ortUrl, needsVerification, kreisUrl, landOf, landUrl, orteInKreis, isOpenLoc, list, plural, inK } from '../lib/data.mjs';
+import { periodActive } from '../lib/season.mjs';
+const { o } = Astro.props;
+const k = o.kreis;
+const land = landOf(k);
+const term = o.term;
+const locs = o.locations;
+const open = locs.filter(isOpenLoc);
+const n = locs.length;
+const variants = [
+  `${term} ${o.name}: Öffnungszeiten, Gebühren und Annahme`,
+  `${term} ${o.name}: Öffnungszeiten und Gebühren`,
+  `${term} ${o.name}: Öffnungszeiten`,
+  `${term} ${o.city}: Öffnungszeiten`,
+];
+const title = variants.find((v) => v.length <= 65) || variants[3];
+const names = (xs) => list(xs.map((l) => l.name));
+const sat = open.filter((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat'));
+const appts = open.map((l) => l.appointment);
+const kreisTotal = k.locations.length;
+const summary = [
+  n === 1 ? `In ${o.city} gibt es einen ${term}: ${locs[0].name}.` : `In ${o.city} gibt es ${n} ${plural(term)}: ${names(locs)}.`,
+  open.length && sat.length === open.length ? (open.length > 1 ? 'Alle haben auch samstags geöffnet.' : 'Auch samstags geöffnet.') : sat.length ? `Samstags geöffnet: ${names(sat)}.` : open.length ? 'Samstags ist geschlossen.' : '',
+  appts.length && appts.every((a) => a === 'required') ? 'Anlieferung nur mit Termin.' : '',
+  !k.isCity && kreisTotal > n ? `${inK(k).replace(/^i/, "I")} gibt es insgesamt ${kreisTotal} Höfe.` : '',
+].filter(Boolean).join(' ');
+const clip = (x, max = 155) => (x.length <= max ? x : x.slice(0, x.lastIndexOf(' ', max)).replace(/[,;:]$/, '') + '…');
+const withTail = summary + ' Öffnungszeiten, Gebühren und angenommene Abfälle von der offiziellen Quelle.';
+const description = withTail.length <= 158 ? withTail : clip(summary);
+
+function postalAddress(l) {
+  const m = (l.address || '').match(/^(.*?),\s*(\d{5})\s+(.+)$/);
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: m ? m[1].trim() : (l.address || '').split(',')[0].trim(),
+    ...(m ? { postalCode: m[2], addressLocality: m[3].trim() } : { addressLocality: l.city }),
+    addressCountry: 'DE',
+  };
+}
+const pageUrl = new URL(ortUrl(o), Astro.site).href;
+function scheduleOn(l, iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return (l.alt_hours || []).find((a) => periodActive(a.period, { y, m, d }))?.hours || l.hours;
+}
+const DOW = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...locs.map((l) => ({
+      '@type': 'RecyclingCenter', '@id': `${pageUrl}#${l.id}`, name: l.name, url: `${pageUrl}#${l.id}`,
+      address: postalAddress(l), sameAs: l.source_url,
+      ...(l.lat ? { geo: { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lng } } : {}),
+      ...(l.phone ? { telephone: l.phone } : {}),
+      openingHoursSpecification: DAYS.flatMap((d) => (l.hours[d] || []).map((span) => {
+        const [opens, closes] = span.split('-');
+        return { '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${DOW[d]}`, opens, closes };
+      })),
+      ...((l.exceptions || []).length ? { specialOpeningHoursSpecification: l.exceptions.map((e) => {
+        const day = DAYS[(new Date(e.date + 'T12:00:00Z').getUTCDay() + 6) % 7];
+        const first = (scheduleOn(l, e.date)[day] || [])[0];
+        return e.closed || !first
+          ? { '@type': 'OpeningHoursSpecification', validFrom: e.date, validThrough: e.date, opens: '00:00', closes: '00:00' }
+          : { '@type': 'OpeningHoursSpecification', validFrom: e.date, validThrough: e.date, opens: first.split('-')[0], closes: e.closes };
+      }) } : {}),
+    })),
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: land.name, item: new URL(landUrl(land), Astro.site).href },
+      ...(!k.isCity ? [{ '@type': 'ListItem', position: 3, name: k.label, item: new URL(kreisUrl(k), Astro.site).href }] : []),
+      { '@type': 'ListItem', position: k.isCity ? 3 : 4, name: o.city },
+    ] },
+  ],
+};
+const others = orteInKreis(k).filter((x) => x.slug !== o.slug);
+---
+<Base title={title} description={description} noindex={needsVerification(o)} schema={schema}>
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span><a href={landUrl(land)}>{land.name}</a>{!k.isCity && <><span aria-hidden="true">›</span><a href={kreisUrl(k)}>{k.label}</a></>}<span aria-hidden="true">›</span>{o.city}</p>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+  </div>
+  <h2 class="list-h">{n === 1 ? `${term} ${o.city}` : `${n} ${plural(term)} in ${o.city}`}</h2>
+  {n > 1 && <ul class="jump" aria-label="Höfe auf dieser Seite">{locs.map((l) => <li><a href={`#${l.id}`}>{l.name}</a></li>)}</ul>}
+
+  {locs.map((l) => <LocationCard l={l} />)}
+
+  <LeadBlock city={o.city} />
+
+  {others.length > 0 && (
+    <section class="narrow">
+      <h2>Weitere Höfe {inK(k)}</h2>
+      <ul class="cities">{others.map((x) => <li><a href={ortUrl(x)}>{x.city}{x.locations.length > 1 && <span class="muted">{x.locations.length}</span>}</a></li>)}</ul>
+    </section>
+  )}
+
+  <script>
+    import { brusselsNow, activeSchedule, isOpenNow, isoDate, nextRuleDates } from '../lib/season.mjs';
+    // Per Hof: pick the schedule that applies today, mark it "gilt jetzt", highlight today's row,
+    // set the open/closed badge (weekly hours + irregular rules + holiday exceptions) and list the next rule dates.
+    const now = brusselsNow();
+    const WD: Record<string, string> = { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' };
+    document.querySelectorAll<HTMLElement>('article.loc').forEach((el) => {
+      const rules = el.dataset.rules ? JSON.parse(el.dataset.rules) : [];
+      if (rules.length) {
+        // Skip the Hof's own closure days and the fixed nationwide holidays (Neujahr, 1. Mai, 3. Oktober, Weihnachten).
+        const ex = el.dataset.exceptions ? JSON.parse(el.dataset.exceptions) : [];
+        const shut = new Set(ex.filter((e: any) => e.closed).map((e: any) => e.date));
+        const fixed = ['01-01', '05-01', '10-03', '12-25', '12-26'];
+        const next = nextRuleDates(rules, now, 8).filter((x) => !shut.has(x.date) && !fixed.includes(x.date.slice(5))).slice(0, 3);
+        const box = el.querySelector<HTMLElement>('.next-dates');
+        if (box && next.length) {
+          box.querySelector('span')!.textContent = next.map((x) => { const [, m, d] = x.date.split('-'); return `${WD[x.day]} ${+d}.${+m}.`; }).join(', ');
+          box.hidden = false;
+        }
+      }
+      const scheds = [...el.querySelectorAll<HTMLElement>('.sched')];
+      if (!scheds.length) return;
+      const periods = scheds.map((s) => (s.dataset.period ? JSON.parse(s.dataset.period) : null));
+      const active = scheds[activeSchedule(periods, now)];
+      if (scheds.length > 1) {
+        active.classList.add('is-active');
+        const tag = active.querySelector<HTMLElement>('.now-tag');
+        if (tag) tag.hidden = false;
+      }
+      active.querySelector(`tr[data-day="${now.day}"]`)?.classList.add('today');
+      const badge = el.querySelector<HTMLElement>('.status');
+      if (!badge) return;
+      const exceptions = el.dataset.exceptions ? JSON.parse(el.dataset.exceptions) : [];
+      el.querySelector(`.exceptions li[data-date="${isoDate(now)}"]`)?.classList.add('is-today');
+      const open = isOpenNow(JSON.parse(active.dataset.hours || '{}'), exceptions, now, rules);
+      badge.textContent = (open ? badge.dataset.open : badge.dataset.closed) || '';
+      badge.classList.add(open ? 'open' : 'closed');
+      badge.hidden = false;
+    });
+  </script>
+</Base>

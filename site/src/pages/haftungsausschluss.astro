@@ -1,0 +1,27 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../config.mjs';
+---
+<InfoPage page="disclaimer" title="Haftungsausschluss: im Zweifel die offizielle Quelle prüfen" h1="Haftungsausschluss"
+  description="Die Angaben auf Recyspot stammen von der offiziellen Quelle, mit Prüfdatum. Öffnungszeiten können sich ändern; prüfe im Zweifel vor der Fahrt beim Betreiber."
+  updated="2026-12-18">
+  <p class="lede">Wir halten jede Angabe so genau und aktuell wie möglich, aber Höfe ändern ihre Zeiten oder Regeln manchmal kurzfristig. Im Zweifel schau vor der Fahrt beim Betreiber nach.</p>
+
+  <h2>Wie aktuell die Angaben sind</h2>
+  <ul>
+    <li>Alle Angaben stammen von der offiziellen Website, dem Abfallkalender oder der Gebührensatzung des Kreises, der Stadt oder des Entsorgers. Bei jedem Hof stehen Quelle und Prüfdatum.</li>
+    <li>Öffnungszeiten können vorübergehend abweichen: an Feiertagen, zwischen den Jahren, bei Glätte, Sturm, Bauarbeiten oder großem Andrang.</li>
+    <li>Gebühren ändern sich meist zum 1. Januar.</li>
+  </ul>
+
+  <h2>Haftung</h2>
+  <p>Recyspot ist ein kostenloser Informationsdienst. Für Schäden oder Kosten, die entstehen, weil Angaben auf dieser Seite unvollständig, veraltet oder falsch sind, etwa eine vergebliche Fahrt zu einem geschlossenen Hof, übernehmen wir keine Haftung. Die offizielle Quelle des Betreibers hat immer Vorrang.</p>
+
+  <h2>Links auf andere Seiten</h2>
+  <p>Wir verlinken auf Seiten von Kreisen, Städten, Entsorgern, Google Maps und Partnern. Auf deren Inhalte und Datenschutz haben wir keinen Einfluss.</p>
+
+  <h2>Kein offizielles Angebot</h2>
+  <p>Recyspot ist mit keiner Behörde, Kommune und keinem Entsorger verbunden. Namen von Höfen und Betreibern verwenden wir nur, um zu benennen, um welchen Hof es geht.</p>
+
+  <p>Fehler gefunden? Schreib an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</InfoPage>

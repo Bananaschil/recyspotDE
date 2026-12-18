@@ -1,119 +1,41 @@
-// UI strings. Data fields (access rules, notes, fees) stay in the language of the official source.
-export const T = {
-  nl: {
-    days: { mon: 'Maandag', tue: 'Dinsdag', wed: 'Woensdag', thu: 'Donderdag', fri: 'Vrijdag', sat: 'Zaterdag', sun: 'Zondag' },
-    closed: 'Gesloten', and: ' en ', openNow: 'Nu open', closedNow: 'Nu gesloten', home: 'Home',
-    managedBy: 'beheerd door', apptQ: 'Afspraak nodig?', apptYes: 'Ja, afspraak verplicht', apptNo: 'Nee, je kunt zonder afspraak langskomen',
-    apptMake: 'afspraak maken', bring: 'Wat neem je mee?', pay: 'Betalen', limits: 'Limieten', costs: 'Kosten',
-    source: 'Bron', officialPage: 'officiële pagina', fees: 'tarieven', checkedOn: 'gecontroleerd op', reportError: 'fout gezien?',
-    closesAt: (h) => `open tot ${h}`,
-    exceptions: 'Feestdagen en afwijkende tijden', tempClosed: 'Tijdelijk gesloten', permClosed: 'Definitief gesloten',
-    sourceLang: 'Toegangsregels, opmerkingen en tarieven staan zoals op de officiële bron (in het Frans).',
-    one: (city, term, name) => `${city} heeft één ${term}: ${name}.`,
-    many: (city, n, names) => `${city} heeft ${n} locaties: ${names}.`,
-    sundayYes: (names) => `Op zondag kun je terecht bij ${names}.`,
-    sundayNo: 'Op zondag zijn alle locaties gesloten.',
-    sundayAll: 'Alle locaties zijn ook op zondag open.',
-    alwaysAppt: 'Je hebt altijd een afspraak nodig.',
-    titleNL: (city) => `Milieustraat ${city}: openingstijden, kosten en afspraak`,
-    titleBE: (city) => `Recyclagepark ${city}: openingsuren, tarieven en afspraak`,
-    descTail: (w) => ` Actuele ${w}, tarieven en toegangsregels, rechtstreeks van de officiële bron.`,
-    hoursWordNL: 'openingstijden', hoursWordBE: 'openingsuren',
-    otherLang: 'Version française', footer: 'Alle gegevens komen rechtstreeks van de gemeente of de afvalbeheerder, met bron en controledatum per locatie.',
-    homeTitle: 'Recyclageparken en milieustraten: openingsuren en tarieven',
-    homeH1: 'Milieustraat of recyclagepark zoeken',
-    homeLede: 'Openingstijden, kosten, afspraakregels en wat je moet meenemen. Elke waarde komt van de gemeente of de afvalbeheerder zelf, met controledatum.',
-    nlHeading: 'Milieustraten in Nederland', vlHeading: 'Recyclageparken in Vlaanderen', waHeading: 'Recyclageparken in Wallonië', bxlHeading: 'Recyparks in Brussel',
-    leadTitle: (city) => `Te veel voor één rit naar het park${city ? ` in ${city}` : ''}?`,
-    containerparkAlso: (city) => `Ook bekend als containerpark ${city}.`,
-    skip: 'Naar de inhoud', navLabel: 'Taal', otherLangShort: 'FR', byProvince: 'Per provincie', municipalities: 'Gemeenten',
-    today: 'vandaag', validNow: 'geldt nu', hoursHeading: 'Openingsuren', practical: 'Goed om te weten', apptButton: 'Afspraak maken', route: 'Route plannen',
-    jumpLabel: 'Locaties op deze pagina',
-    searchLabel: 'Zoek je gemeente', searchPlaceholder: 'Bijv. Gent, Hasselt, Namen…', noResults: 'Geen gemeente gevonden. Probeer een andere schrijfwijze of kies je provincie.',
-    stats: (locs, cities) => [`${locs} locaties`, `${cities} gemeenten`, 'Bron en controledatum bij elk park'],
-    sponsored: 'Gesponsorde links', siteInfo: 'Over deze site', rights: 'Onafhankelijk project, niet verbonden aan een gemeente of afvalbeheerder.',
-    tagline: 'Alle recyclageparken en milieustraten', homeEyebrow: 'Recyclageparken in België · milieustraten in Nederland',
-    menuLabel: 'Hoofdmenu', provincesMenu: 'Provincies', sundayMenu: 'Zondag open', searchShort: 'Zoek je gemeente…',
-    parksN: (n) => (n === 1 ? '1 park' : `${n} parken`), province: 'Provincie', netherlands: 'Nederland', searchEmpty: 'Niets gevonden',
-    sunday: {
-      title: 'Recyclagepark open op zondag: alle parken per provincie',
-      h1: 'Welke recyclageparken zijn op zondag open?',
-      crumb: 'Open op zondag',
-      lede: (n, wa, bx, vl, vlTotal, first, last) => [
-        `${n} recyclageparken in België zijn op zondag open: ${wa} in Wallonië en ${bx} in Brussel.`,
-        vl ? `In Vlaanderen zijn ${vl} van de ${vlTotal} recyclageparken (containerparken) op zondag open.` : `Van de ${vlTotal} Vlaamse recyclageparken (containerparken) in dit overzicht is er op zondag geen enkel open.`,
-        `De vroegste opent op zondag om ${first}, de laatste sluit om ${last}.`,
-      ].join(' '),
-      desc: (n, wa, bx) => `${n} recyclageparken in België zijn op zondag open (${wa} in Wallonië, ${bx} in Brussel). Zondaguren en afspraakregels per park, van de officiële bron.`,
-      cols: { city: 'Gemeente', park: 'Recyclagepark', sun: 'Zondag', appt: 'Afspraak' },
-      appt: { required: 'Verplicht', none: 'Niet nodig', required_except: 'Deels', unknown: '–' },
-      method: (from, to) => `Samengesteld uit de officiële pagina's van de gemeenten en afvalbeheerders; de bron staat bij elk park op de gemeentepagina. Gecontroleerd tussen ${from} en ${to}. Parken met een openstaande controle staan niet in deze lijst. Ga op feestdagen altijd eerst na of het park open is.`,
-      methodH: 'Hoe deze lijst is gemaakt',
-    },
-  },
-  fr: {
-    days: { mon: 'Lundi', tue: 'Mardi', wed: 'Mercredi', thu: 'Jeudi', fri: 'Vendredi', sat: 'Samedi', sun: 'Dimanche' },
-    closed: 'Fermé', and: ' et ', openNow: 'Ouvert', closedNow: 'Fermé', home: 'Accueil',
-    managedBy: 'géré par', apptQ: 'Rendez-vous ?', apptYes: 'Oui, sur rendez-vous', apptNo: 'Non, accès sans rendez-vous',
-    apptMake: 'prendre rendez-vous', bring: 'À apporter', pay: 'Paiement', limits: 'Limites', costs: 'Tarifs',
-    source: 'Source', officialPage: 'page officielle', fees: 'tarifs', checkedOn: 'vérifié le', reportError: 'une erreur ?',
-    closesAt: (h) => `ouvert jusqu’à ${h.replace(':', 'h')}`,
-    exceptions: 'Jours fériés et horaires particuliers', tempClosed: 'Temporairement fermé', permClosed: 'Fermé définitivement',
-    sourceLang: 'Les conditions d’accès, remarques et tarifs sont repris tels quels de la source officielle (en néerlandais).',
-    one: (city, term, name) => `${city} compte un ${term} : ${name}.`,
-    many: (city, n, names) => `${city} compte ${n} sites : ${names}.`,
-    sundayYes: (names) => `Le dimanche, vous pouvez aller à ${names}.`,
-    sundayNo: 'Tous les sites sont fermés le dimanche.',
-    sundayAll: 'Tous les sites sont aussi ouverts le dimanche.',
-    alwaysAppt: 'Un rendez-vous est toujours nécessaire.',
-    titleBE: (city) => `Recyparc ${city} : horaires, tarifs et rendez-vous`,
-    descTail: () => ' Horaires, tarifs et conditions d’accès à jour, repris directement de la source officielle.',
-    otherLang: 'Nederlandse versie', footer: 'Toutes les données proviennent directement de la commune ou de l’intercommunale, avec la source et la date de vérification pour chaque site.',
-    homeTitle: 'Recyparcs en Belgique : horaires, tarifs et rendez-vous',
-    homeH1: 'Trouver un recyparc',
-    homeLede: 'Horaires, tarifs, rendez-vous et documents à présenter. Chaque information vient de la commune ou de l’intercommunale, avec la date de vérification.',
-    vlHeading: 'Recyparcs en Flandre', waHeading: 'Recyparcs en Wallonie', bxlHeading: 'Recyparks à Bruxelles',
-    leadTitle: (city) => `Trop de déchets pour un seul trajet${city ? ` à ${city}` : ''} ?`,
-    containerparkAlso: (city) => `Aussi appelé parc à conteneurs de ${city}.`,
-    skip: 'Aller au contenu', navLabel: 'Langue', otherLangShort: 'NL', byProvince: 'Par province', municipalities: 'Communes',
-    today: 'aujourd’hui', validNow: 'en vigueur', hoursHeading: 'Horaires', practical: 'Bon à savoir', apptButton: 'Prendre rendez-vous', route: 'Itinéraire',
-    jumpLabel: 'Sites sur cette page',
-    searchLabel: 'Cherchez votre commune', searchPlaceholder: 'Ex. Namur, Liège, Gand…', noResults: 'Aucune commune trouvée. Essayez une autre orthographe ou choisissez votre province.',
-    stats: (locs, cities) => [`${locs} sites`, `${cities} communes`, 'Source et date de vérification pour chaque parc'],
-    sponsored: 'Liens sponsorisés', siteInfo: 'À propos du site', rights: 'Projet indépendant, sans lien avec une commune ou une intercommunale.',
-    tagline: 'Tous les recyparcs de Belgique', homeEyebrow: 'Recyparcs en Belgique',
-    menuLabel: 'Menu principal', provincesMenu: 'Provinces', sundayMenu: 'Ouvert le dimanche', searchShort: 'Cherchez votre commune…',
-    parksN: (n) => (n === 1 ? '1 parc' : `${n} parcs`), province: 'Province', netherlands: 'Pays-Bas', searchEmpty: 'Aucun résultat',
-    sunday: {
-      title: 'Recyparc ouvert le dimanche : tous les parcs par province',
-      h1: 'Quels recyparcs sont ouverts le dimanche ?',
-      crumb: 'Ouvert le dimanche',
-      lede: (n, wa, bx, vl, vlTotal, first, last) => [
-        `${n} recyparcs en Belgique sont ouverts le dimanche : ${wa} en Wallonie et ${bx} à Bruxelles.`,
-        vl ? `En Flandre, ${vl} des ${vlTotal} recyparcs (parcs à conteneurs) sont ouverts le dimanche.` : `Aucun des ${vlTotal} recyparcs flamands (parcs à conteneurs) repris ici n’est ouvert le dimanche.`,
-        `Le dimanche, le premier ouvre à ${first} et le dernier ferme à ${last}.`,
-      ].join(' '),
-      desc: (n, wa, bx) => `${n} recyparcs en Belgique sont ouverts le dimanche (${wa} en Wallonie, ${bx} à Bruxelles). Horaires du dimanche et rendez-vous par parc, de source officielle.`,
-      cols: { city: 'Commune', park: 'Recyparc', sun: 'Dimanche', appt: 'Rendez-vous' },
-      appt: { required: 'Obligatoire', none: 'Non', required_except: 'Partiel', unknown: '–' },
-      method: (from, to) => `Liste établie à partir des pages officielles des communes et des intercommunales ; la source figure pour chaque parc sur la page de la commune. Vérifié entre le ${from} et le ${to}. Les parcs dont une donnée reste à confirmer ne figurent pas dans cette liste. Les jours fériés, vérifiez toujours que le parc est ouvert.`,
-      methodH: 'Comment cette liste est établie',
-    },
-  },
-};
+// UI strings (German only). Data fields stay exactly as the official source words them.
+export const DAY_NAMES = { mon: 'Montag', tue: 'Dienstag', wed: 'Mittwoch', thu: 'Donnerstag', fri: 'Freitag', sat: 'Samstag', sun: 'Sonntag' };
+const DAY_SHORT = { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' };
+const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
-export function appointmentText(l, lang) {
-  const t = T[lang];
-  if (l.appointment === 'required') return lang === 'nl' ? (l.appointment_note || t.apptYes) : t.apptYes;
-  if (l.appointment === 'required_except') return lang === 'nl' ? l.appointment_note : (l.appointment_note_fr || l.appointment_note);
-  if (l.appointment === 'none') return t.apptNo;
-  return null;
+export function appointmentText(l) {
+  if (l.appointment === 'required') return l.appointment_note || 'Ja, nur mit Termin';
+  if (l.appointment === 'required_except') return l.appointment_note || 'Für einen Teil der Abfälle';
+  if (l.appointment === 'none') return l.appointment_note || 'Nein, Anlieferung ohne Termin';
+  return l.appointment_note || null;
 }
 
-// Site pages (about, contact, disclaimer, privacy): path and menu label per language.
+// Period {from:'MM-DD', to:'MM-DD'} or {wintertime} as text.
+export function periodText(p) {
+  if (!p) return '';
+  if (p.wintertime) return 'während der Winterzeit';
+  const f = (md) => { const [m, d] = md.split('-').map(Number); return `${d}. ${MONTHS[m - 1]}`; };
+  return `vom ${f(p.from)} bis ${f(p.to)}`;
+}
+
+// Irregular openings (rules) as text: "jeden 1. und 3. Samstag im Monat", "Samstag in ungeraden Kalenderwochen".
+export function ruleText(r) {
+  const day = DAY_NAMES[r.day];
+  const nth = (n) => (n === -1 ? 'letzten' : `${n}.`);
+  let s = r.dates ? 'an einzelnen Terminen'
+    : r.weeks ? `${day} in ${r.weeks === 'even' ? 'geraden' : 'ungeraden'} Kalenderwochen`
+    : r.nth ? `jeden ${r.nth.map(nth).join(r.nth.length > 2 ? ', ' : ' und ')} ${day} im Monat`
+    : day;
+  if (r.period) s += ` (${periodText(r.period)})`;
+  return s;
+}
+export const spansText = (spans) => spans.join(' und ').replaceAll('-', ' – ');
+export const dayShort = (d) => DAY_SHORT[d];
+
+// Site pages (about, contact, disclaimer, privacy): path and menu label.
 export const INFO_PAGES = {
-  about: { nl: ['/over/', 'Over Recyspot'], fr: ['/fr/a-propos/', 'À propos'] },
-  contact: { nl: ['/contact/', 'Contact'], fr: ['/fr/contact/', 'Contact'] },
-  disclaimer: { nl: ['/disclaimer/', 'Disclaimer'], fr: ['/fr/avertissement/', 'Avertissement'] },
-  privacy: { nl: ['/privacy/', 'Privacy'], fr: ['/fr/confidentialite/', 'Confidentialité'] },
+  about: ['/ueber-uns/', 'Über Recyspot'],
+  contact: ['/kontakt/', 'Kontakt'],
+  disclaimer: ['/haftungsausschluss/', 'Haftungsausschluss'],
+  privacy: ['/datenschutz/', 'Datenschutz'],
 };
