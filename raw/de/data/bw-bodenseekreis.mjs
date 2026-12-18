@@ -1,14 +1,28 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Bodenseekreis: 22 Wertstoffhöfe (incl. WertstoffhofPLUS Friedrichshafen-Ailingen). Hours from the Kreis table,
 // addresses from the Kreis overview PDF. Hagnau closed end of 2017 (not included).
 const list = 'https://www.bodenseekreis.de/umwelt-landnutzung/abfallentsorgung-privat/entsorgungsmoeglichkeiten/wertstoffhoefe/';
 const pdf = 'https://www.bodenseekreis.de/fileadmin/03_umwelt_landnutzung/abfallwirtschaftsamt/info_merkblaetter/WSH_und_WSHplus.pdf';
 const AO = { from: '04-01', to: '10-31' };
+// Liste "Wertstoffe die Sie anliefern können" auf den Standortseiten (Stand 2026-12-18).
+const ACC = {
+  frituurvet: 'Speiseöle und -fette', glas: 'Weiß-, Braun- und Grünglas', textiel: 'nur tragfähige Kleidung und Schuhe', metaal: 'auch Buntmetalle, Kabel, Dosen und Aluminium',
+  papier: '', cd: 'ohne Hülle', elektrisch: 'Haushaltsgroß- und -kleingeräte, PC ohne Monitor', lampen: 'nur Energiesparlampen, keine Leuchtstoffröhren',
+  tuinafval: 'haushaltsübliche Mengen bis ca. 80 kg', batterijen: 'Haushaltsbatterien', hout: 'Möbel- und Pressspanholz', kurk: '',
+  pmd: 'Kunststoffverpackungen (Folien und Behälter)', folie: 'Verpackungsfolien', piepschuim: 'weiße, saubere Formteile', cartridges: 'Tonerkartuschen',
+};
+const R8 = {
+  accepts: A(ACC), accepts_source_url: list + 'bermatingen/', not_accepted: ['tapijt', 'vlakglas', 'grof-restafval'], hazardous: false,
+  phone: '07541 204-5199',
+  none: ['fees', 'payment', 'access', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18',
+};
 const std = 'fr 15:00-17:00; sa 09:00-12:00';
 const w = (city, slug, address, hours, extra = {}) => L({
   kreis: '08435', city, site: 'wertstoffhof', name: `Wertstoffhof ${city}`,
   operator: 'Landratsamt Bodenseekreis, Abfallwirtschaftsamt', address, hours: H(hours), appointment: 'none',
-  limits: 'Nur haushaltsübliche Mengen.',
+  limits: 'Nur haushaltsübliche Mengen; Gartenabfälle bis ca. 80 kg.',
+  ...R8,
   notes: ['Annahme u. a. von Altglas, Altpapier, Altkleidern, Altmetall, Dosen/Aluminium, Elektrogeräten, Energiesparlampen, Holz, Gartenabfällen, Kork, CDs, Speiseöl/-fett, Haushaltsbatterien, Verpackungsfolien und -styropor.'],
   source_url: list + slug + '/', verify: extra.verifyAddr ? 'Adresse aus Übersichts-PDF (ohne PLZ).' : undefined,
   ...extra,
@@ -45,6 +59,11 @@ const records = [
   w('Friedrichshafen', 'fn-ailingen', 'Habratsweilerstraße, 88048 Friedrichshafen', 'mo,mi,fr 14:00-18:00; sa 09:00-13:00', {
     district: 'Ailingen', site: 'ailingen-plus', name: 'WertstoffhofPLUS Friedrichshafen-Ailingen',
     notes: ['Zusätzlich: Sperrmüll-Kleinmengen bis 100 kg mit Anlieferungsgutschein, Fernseher, PC-Bildschirme, Keramik, Autobatterien und Leuchtstoffröhren.', 'Problemstoffe nur zu festen Terminen.'],
+    accepts: A({ ...ACC, 'grof-restafval': 'Kleinmengen bis 100 kg mit Anlieferungsgutschein', elektrisch: 'auch Fernseher und PC-Bildschirme', lampen: 'Energiesparlampen und Leuchtstoffröhren', batterijen: 'Haushalts- und Autobatterien', kca: 'nur zu festen Terminen' }),
+    accepts_source_url: list + 'fn-ailingen/', not_accepted: ['tapijt', 'vlakglas'], hazardous: true,
+    access: 'Sperrmüll nur mit Anlieferungsgutschein (Sperrmüll-Portal).',
+    limits: 'Haushaltsübliche Mengen; Sperrmüll bis 100 kg je Anlieferung.',
+    none: ['payment', 'exceptions', 'holidays'],
     fees: [{ item: 'Sperrmüll bis 100 kg mit Anlieferungsgutschein (Sperrmüllkarte)', price: 'kostenlos' }], fees_source_url: pdf }),
 ];
 export default records.map(({ verify, ...r }) => (verify ? { ...r, verify } : r));

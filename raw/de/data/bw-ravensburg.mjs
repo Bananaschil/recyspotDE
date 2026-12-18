@@ -1,7 +1,12 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Ravensburg: two Kreis Entsorgungszentren. Gemeinde-Wertstoffhöfe only listed in the Abfall App RV.
 const src = 'https://www.rv.de/ihr+anliegen/abfall/unsere+abfallentsorgung/entsorgungszentren_+wertstoffhoefe';
 const feesUrl = 'https://www.rv.de/site/LRA_RV_Responsive/get/documents_E1216909193/chancenpool/LRA_Ravensburg_Objekte/01-Ihr%20Anliegen/Abfall/Geb%C3%BChren%C3%BCbersicht_Selbstanlieferung_2026.pdf';
+const bbo = 'https://www.rv.de/site/LRA_RV_Responsive/get/documents_E-1789688092/chancenpool/LRA_Ravensburg_Objekte/01-Ihr%20Anliegen/Abfall/Betriebs-%20und%20Benutzungsordnung%20f%C3%BCr%20die%20Entsorgungszentren%20Ravensburg-Gutenfurt%20und%20Wangen-Obermooweiler.pdf';
+const EZ_ACC = {
+  restafval: '333,00 €/t', 'grof-restafval': '333,00 €/t', puin: 'nicht verwertbarer Bauschutt und Bodenaushub 135,00 €/t',
+  banden: 'Pkw/Motorrad 21,00 €, mit Felge 33,00 € je Stück', pmd: 'Leichtverpackungen',
+};
 const common = {
   kreis: '08436', operator: 'Landkreis Ravensburg', appointment: 'none',
   hours: H('mo-fr 07:30-12:00,13:00-16:30; sa 08:30-11:30'),
@@ -13,16 +18,24 @@ const common = {
     { item: 'Zusatz-Abfallsack (60 Liter) inkl. Entsorgung', price: '€ 5,00 pro Stück' },
   ],
   fees_source_url: feesUrl,
-  exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
+  fees_year: 2026,
+  accepts: A(EZ_ACC), accepts_source_url: feesUrl,
+  payment: 'Bar oder mit GiroCard an der Kasse; Rechnung nur nach Vereinbarung.',
+  access: 'Nur Abfälle aus dem Landkreis Ravensburg; bei fremdem Kennzeichen Herkunft nachweisen. Abfälle vorsortiert anliefern.',
+  limits: 'Deponie-Anlieferungen über 2 m³ vorher anmelden; Dämmmaterial nur verpackt, Asbest nur festgebunden (Verpackung an der Waage).',
+  none: ['holidays'],
+  checked_at: '2026-12-18',
+  exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0, '2027-03-27': 0, '2027-12-24': 0, '2027-12-31': 0 }),
   exceptions_source_url: src,
   source_url: src,
 };
 export default [
   L({ ...common, city: 'Ravensburg', district: 'Gutenfurt', site: 'gutenfurt', name: 'Entsorgungszentrum Gutenfurt',
     address: 'Rautbrühl 10, 88214 Ravensburg', phone: '0751 7692810',
+    accepts: A({ ...EZ_ACC, asbest: '142,00 €/t, nur festgebunden', mineralwolle: 'Dämmmaterial 849,00 €/t, nur verpackt' }),
     notes: ['Asbest (€ 142,00/t) und Dämmmaterial (€ 849,00/t) nur hier; Verpackungen an der Waage erhältlich.'] }),
   L({ ...common, city: 'Wangen im Allgäu', district: 'Obermooweiler', site: 'obermooweiler', name: 'Entsorgungszentrum Obermooweiler',
-    address: 'Obermooweiler 10, 88239 Wangen im Allgäu', phone: '07522 97510' }),
+    address: 'Obermooweiler 10, 88239 Wangen im Allgäu', phone: '07522 97510', not_accepted: ['asbest', 'mineralwolle'] }),
   // Wertstoffhöfe der Gemeinden und gewerbliche Wertstoffhöfe, from the Standorte module of the Abfall App RV (web version, athos-onlinedienste.rv.de).
   ...hoefe(),
 ];
@@ -83,10 +96,12 @@ function hoefe() {
     W({ city: 'Kißlegg', district: 'Zaisenhofen', site: 'stark', name: 'Kißlegger Wertstoffhof (Fa. Stark)', operator: 'Firma Stark', address: 'Friedrich-List-Str. 18, Zaisenhofen, Kißlegg',
       phone: '07563 9155101',
       hours: H('mo-fr 09:00-12:00,14:00-17:00; sa 08:00-12:00'),
+      accepts: A({ tuinafval: 'von privaten Gartenbesitzern kostenlos', 'grof-restafval': 'bis 100 kg kostenlos, darüber gegen Gebühr' }), accepts_source_url: 'https://www.kisslegg.de/buerger/leben-wohnen/ver-entsorgung/abfall-wertstoffe', checked_at: '2026-12-18',
       extraNotes: ['Laut Gemeinde: sämtliche Wertstoffe und Grünmüll; private Gartenbesitzer liefern Grünmüll kostenlos.', 'Annahmestelle des Landkreises auch für Sperrmüll (bis 100 kg kostenlos, darüber gegen Gebühr).'],
       source_url: 'https://www.kisslegg.de/buerger/leben-wohnen/ver-entsorgung/abfall-wertstoffe' }),
     W({ city: 'Königseggwald', site: 'wertstoffhof', name: 'Wertstoffhof Königseggwald', operator: 'Gemeinde Königseggwald', address: 'Bei der Kläranlage, Königseggwald',
       hours: H('do 08:30-10:00; sa 10:00-13:00'),
+      accepts: A({ papier: 'Papier und Kartonagen', glas: 'Flaschenglas', tuinafval: '', elektrisch: '', textiel: '' }), accepts_source_url: 'https://koenigseggwald.de/index.php/wertstoffhof/',
       extraNotes: ['Angenommen werden Papier/Kartonagen, Flaschenglas (Container), Grünmüll, Elektro- und Elektronik-Altgeräte sowie Altkleider.'],
       checked_at: '2026-12-18',
       source_url: 'https://koenigseggwald.de/index.php/wertstoffhof/' }),
@@ -99,10 +114,14 @@ function hoefe() {
       hours: H('fr 14:00-17:30; sa 09:30-12:00'),
       fees: [{ item: 'Papier, Kartonagen, Glas und Schrott (haushaltsübliche Mengen)', price: 'kostenlos' }, { item: 'Sperrmüll, Holz, Dämmmaterial, Erdaushub, Nassmüll und Bauschutt', price: 'gegen Gebühr' }],
       fees_source_url: 'https://www.gemeinde-wilhelmsdorf.de/rathaus-service/ver-und-entsorgung/abfallentsorgung',
+      accepts: A({ papier: 'kostenlos', glas: 'kostenlos', metaal: 'kostenlos', 'grof-restafval': 'gegen Gebühr', hout: 'gegen Gebühr', mineralwolle: 'Dämmmaterial gegen Gebühr', puin: 'Bauschutt und Erdaushub gegen Gebühr', tuinafval: '', lampen: 'Leuchtstoffröhren und Energiesparlampen' }),
+      accepts_source_url: 'https://www.gemeinde-wilhelmsdorf.de/rathaus-service/ver-und-entsorgung/abfallentsorgung', checked_at: '2026-12-18',
       extraNotes: ['Angenommen werden außerdem Grünmüll sowie Leuchtstoffröhren und Energiesparlampen.'],
       source_url: 'https://www.gemeinde-wilhelmsdorf.de/rathaus-service/ver-und-entsorgung/abfallentsorgung' }),
     W({ city: 'Wolfegg', site: 'l316', name: 'Wertstoffhof und Grüngutplatz Wolfegg', operator: 'Gemeinde Wolfegg', address: 'An der L316 zwischen Wolfegg und Alttann, Wolfegg',
       hours: H('fr 13:00-16:00; sa 09:00-12:00'),
+      accepts: A({ papier: 'Papier und Pappe', 'koel-vries': '', elektrisch: 'auch Waschmaschinen', pmd: 'Leichtverpackungen', hout: 'nur unbehandelt', glas: '', metaal: 'Dosen', tuinafval: '', textiel: 'Altkleidercontainer' }),
+      accepts_source_url: 'https://www.wolfegg.de/buerger-und-rathaus/verwaltung-service/buergerservice/abfallbeseitigung', checked_at: '2026-12-18',
       extraNotes: ['Angenommen werden Papier/Pappe, Kühlgeräte, Waschmaschinen, Elektronikschrott, Leichtverpackungen, unbehandeltes Holz, Glas, Dosen und Grünmüll; Container für Altkleider.'],
       source_url: 'https://www.wolfegg.de/buerger-und-rathaus/verwaltung-service/buergerservice/abfallbeseitigung' }),
     // Round 5: Höfe without a weekly rhythm (dates/KW rules from the Abfall App RV Standorte module)

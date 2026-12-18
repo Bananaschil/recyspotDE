@@ -1,5 +1,9 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Tübingen: Entsorgungszentrum Dußlingen (ZAV), also used by Landkreis Reutlingen.
+const ZAV = 'https://www.zav-rt-tue.de/';
+const FEES = 'https://www.zav-rt-tue.de/?page_id=45';
+const ACC_URL = 'https://www.zav-rt-tue.de/?page_id=282';
+// ZAV-Gebührentabelle (gültig ab 01.01.2024): bis 0,5 m³ (1x pro Tag) / über 0,5 m³ und unter 200 kg / ab 200 kg.
 export default [
   L({
     kreis: '08416', city: 'Dußlingen', site: 'entsorgungszentrum',
@@ -8,25 +12,55 @@ export default [
     address: 'Im Steinig 61, 72144 Dußlingen',
     phone: '07072 9188-50',
     hours: H('mo-fr 07:00-16:45; sa 08:00-11:45'),
+    hours_note: 'Die Zeiten gelten als letzter Einlass; Wartezeiten möglich.',
     appointment: 'none',
     serves: ['08415'],
-    access: 'Für Wertstoffe und Abfälle aus den Landkreisen Tübingen und Reutlingen. Mit Wertmarke/Berechtigungscode des Landkreises Tübingen (Holzmöbel oder Sperrmüll) bis zu 2 m³ pro Marke ohne Zusatzkosten (keine Renovierungsabfälle).',
-    limits: 'Elektrogeräte ab 20 Stück 3 Tage vorher anmelden. Auch größere Mengen und Asbest, Mineralwolle, Bauschutt (Kleinmengen) möglich.',
+    access: 'Für Wertstoffe und Abfälle aus den Landkreisen Tübingen und Reutlingen. Mit Berechtigungscode des Landkreises Tübingen (vom Abfallgebührenbescheid) einmal im Jahr bis zu 2 m³ Sperrmüll oder Möbelholz kostenlos (keine Renovierungsabfälle).',
+    limits: 'Kleinanlieferungstarif bis 0,5 m³ einmal pro Tag. Elektrogeräte ab 20 Stück 3 Tage vorher anmelden. Problemstoffe nur haushaltsübliche Mengen, Gebinde max. 10 l bzw. 10 kg. Mineralwolle in staubdichten Säcken (Big Bags max. 3 m³).',
     notes: [
-      'Abfälle müssen schon auf dem Fahrzeug nach Sorten getrennt sein; selbst in die Container abladen.',
-      'Elektrogeräte und Metallschrott aus Privathaushalten kostenlos.',
+      'Abfälle müssen schon auf dem Fahrzeug nach Sorten getrennt sein; selbst in die Container abladen, Personal hilft nicht.',
+      'Asbestzement nur staubdicht verpackt (Bändchengewebefolie oder Big Bag); schwach gebundener Asbest wird nicht angenommen.',
+      'Nachtspeicheröfen einzeln staubdicht verpackt mit Herkunftsnachweis, ca. 10 Öfen pro Anlieferer.',
     ],
+    hazardous: true,
+    accepts: A({
+      restafval: '€ 20,00 bis 0,5 m³; € 39,00 bis 200 kg; € 394,00 pro t',
+      'grof-restafval': '€ 20,00 bis 0,5 m³; € 39,00 bis 200 kg; € 394,00 pro t',
+      puin: 'nur Kleinanlieferungen; € 20,00 bis 0,5 m³; € 118,00 pro t',
+      grond: 'nur Kleinanlieferungen',
+      asbest: 'nur fest gebundener Asbestzement, staubdicht verpackt',
+      mineralwolle: '€ 20,00 bis 0,5 m³; € 59,00 bis 200 kg; € 378,00 pro t',
+      hout: '€ 20,00 bis 0,5 m³; € 26,00 bis 200 kg; € 165,00 pro t',
+      tuinafval: '€ 20,00 bis 0,5 m³ bzw. bis 200 kg; € 129,00 pro t; Häckselgut € 9,00 bzw. € 64,00 pro t',
+      'harde-kunststof': '€ 20,00 bis 0,5 m³; € 39,00 bis 200 kg; € 394,00 pro t',
+      vlakglas: 'Flachglas/Fenster € 20,00 bis 0,5 m³; € 28,00 bis 200 kg; € 179,00 pro t',
+      glas: '',
+      papier: '€ 11,00 bis 200 kg; € 70,00 pro t',
+      textiel: '', batterijen: '', cd: 'ohne Hüllen',
+      metaal: 'kostenlos (keine Kfz-Teile)',
+      elektrisch: 'kostenlos',
+      zonnepanelen: '',
+      lampen: '',
+      kca: 'kostenlos, haushaltsübliche Mengen, außer Altöl',
+    }),
+    not_accepted: ['altolie', 'gasflessen'],
+    accepts_source_url: ACC_URL,
     fees: [
-      { item: 'Kleinanlieferung bis 0,5 m³ (Restmüll, Sperrmüll, Holz, Kunststoffe, Bauschutt, Grüngut), 1x pro Tag', price: '€ 20,00' },
-      { item: 'Papier/Pappe bis 0,5 m³', price: '€ 11,00' },
-      { item: 'Häckselgut bis 0,5 m³', price: '€ 9,00' },
-      { item: 'Sperrmüll/Restmüll über 0,5 m³ und unter 200 kg', price: '€ 39,00' },
-      { item: 'Sperrmüll/Restmüll ab 200 kg', price: '€ 394,00 pro Tonne' },
+      { item: 'Restmüll, Sperrmüll, Gewerbeabfall, Kunststoffe', price: '€ 20,00 bis 0,5 m³; € 39,00 über 0,5 m³ unter 200 kg; € 394,00 pro t ab 200 kg' },
+      { item: 'Holz', price: '€ 20,00 / € 26,00 / € 165,00 pro t' },
+      { item: 'Bauschutt, inerte Abfälle', price: '€ 20,00 bis 0,5 m³; € 118,00 pro t ab 200 kg' },
+      { item: 'Bio-, Garten- und Parkabfälle', price: '€ 20,00 / € 20,00 / € 129,00 pro t' },
+      { item: 'Häckselgut', price: '€ 9,00 / € 9,00 / € 64,00 pro t' },
+      { item: 'Flachglas / Fenster', price: '€ 20,00 / € 28,00 / € 179,00 pro t' },
+      { item: 'Mineralwolle', price: '€ 20,00 / € 59,00 / € 378,00 pro t' },
+      { item: 'Papier / Pappe', price: '€ 11,00 / € 11,00 / € 70,00 pro t' },
       { item: 'Elektrogeräte, Metallschrott, Problemstoffe', price: 'kostenlos' },
     ],
-    fees_source_url: 'https://www.zav-rt-tue.de/?page_id=45',
+    fees_source_url: FEES,
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
-    exceptions_source_url: 'https://www.zav-rt-tue.de/',
+    exceptions_source_url: ZAV,
+    none: ['payment', 'holidays'],
+    checked_at: '2026-12-18',
     source_url: 'https://www.abfall-kreis-tuebingen.de/entsorgen/wohin-mit-den-abfaellen/entsorgungszentrum-dusslingen/',
   }),
 ];
