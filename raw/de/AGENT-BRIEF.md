@@ -112,3 +112,48 @@ No new Höfe this round. You review every record with a `verify` field in your d
 4. If a record's value is wrong and you can't confirm the right one, remove the wrong value (leave the field out) rather than keep a known-wrong value.
 
 Run `node raw/de/check-file.mjs` on every file you change until OK. Don't write a status file. Report: flags reviewed, resolved, kept per tag, and every `[blocked]` URL.
+
+---
+
+# Round 8 (from 2026-12-18): complete every record ("literally everything")
+
+Herbert wants every field filled for every Hof, the same way as recyspot NL. All earlier rules still apply: official sources only, never aggregators, never guess, German free text in your own words, no Chrome, polite request pacing, and only your own files. Other agents are editing other files at the same time. Coverage is already done (rounds 1–7), so this round does **not** look for new Höfe. Only add one if you stumble on a clearly missing public Wertstoffhof, and mention it in your report.
+
+Start with `node raw/de/gaps.mjs <your files>`. It lists the missing fields per record; get that list as close to empty as the sources allow. Work one operator (Kreis or Zweckverband) at a time. Its accepted-waste list and fee table usually apply to all its Höfe, so define them once as a `const` and reuse them (look at how existing files use `common`).
+
+## Fields to fill
+
+- **`accepts`** (new): every waste type the Hof takes, written with `A()` from `lib.mjs`. Use only the keys in `WASTE`. Keys are shared with the Dutch site; the labels are German, so read the labels when you pick a key.
+  - Example: `accepts: A({ 'grof-restafval': '€ 15,00 je m³', puin: 'bis 0,5 m³ kostenlos', mineralwolle: 'nur in Big Bags, € 80 je Sack', glas: '' })`.
+  - The value is the price or condition exactly as the source states it (German number format). `''` means accepted with no price stated.
+  - Sources: the Hof page's "Was wird angenommen" list, the Abfall-ABC, the Gebührensatzung or Preisliste.
+  - Set `accepts_source_url` when the list comes from a different page than `source_url`.
+  - Many small Wertstoffhöfe in Bayern take only Wertstoffe, not Restmüll or Sperrmüll. List exactly what the source names, and add what it explicitly excludes to `not_accepted`.
+- **`not_accepted`** (new): keys the source explicitly says this Hof does not take.
+- **`fees`** and **`fees_year`** (new): the complete fee table. Use **2027** when it has been published (look for "Gebühren 2027", "Abfallgebührensatzung 2027", "Preisliste 2027"). `fees_year` is 2027 or 2026, only when the source names the year.
+- **`limits`**, **`payment`**, **`phone`**, **`access`** (who may come, and what to bring), **`appointment`** plus `appointment_url`/`appointment_note`.
+- **`exceptions`** with `X()`:
+  - Weihnachten/Neujahr: 24, 25, 26 and 31 December 2026, 1 January 2027.
+  - Every other 2027 date the source states, e.g. Heilige Drei Könige 06.01, Karfreitag 26.03, Ostermontag 29.03, 1. Mai, Christi Himmelfahrt 06.05, Pfingstmontag 17.05, Fronleichnam 27.05, Mariä Himmelfahrt 15.08, Tag der Deutschen Einheit 03.10, Reformationstag 31.10, Allerheiligen 01.11, Buß- und Bettag 17.11 (Sachsen).
+  - Set `exceptions_source_url` when the dates come from a different page.
+- **`holidays`** (new): `'closed'` when the source says the Hof is closed on (gesetzliche) Feiertage; `'open'` when it says it is open on them. Otherwise leave it out.
+- **`hazardous`**: set true/false when the source says whether Problemabfälle are taken at this Hof.
+- **`hours`**, **`alt_hours`** and **`rules`**: confirm them on the current page. Use 2027 hours if they are announced, and report the change.
+- **`none`** (new): fields you checked but the source does not publish, e.g. `none: ['phone', 'payment']`. Only list a field after you have actually looked for it.
+- **Coordinates:** keep existing `lat`/`lng` and don't add new ones; the lead handles coordinates centrally. Keep a correct address with PLZ.
+- Set `checked_at: '2026-12-18'` on every record you re-checked.
+- **`verify`** keeps the tags `[quelle]`, `[2027]`, `[saison]`, `[neu]` and `[blocked]` (with the URL). Resolve existing flags when the current source settles them.
+- **Closures:** if a Hof closes for good before 15 January 2027, remove the record and leave a comment in the file. If it closes later, keep it with a `[neu]` flag.
+
+## Checks and report
+
+Run `node raw/de/check-file.mjs <your files>` until it prints OK. Do not commit, do not run `build.mjs`, and write no status file.
+
+Final report, short:
+- records changed and removed;
+- the last line of `node raw/de/gaps.mjs <your files>` before and after;
+- every `[blocked]` URL;
+- 2027 changes found (hours, fees, closures);
+- any judgement calls.
+
+Do not paste data.
