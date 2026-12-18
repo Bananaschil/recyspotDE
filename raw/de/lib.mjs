@@ -42,3 +42,54 @@ export const X = (o) => Object.entries(o).map(([date, v]) => (v ? { date, closes
 export function L(r) {
   return { country: 'de', ...r, appointment: r.appointment || 'unknown', fees: r.fees || [], checked_at: r.checked_at || '2026-12-06' };
 }
+
+// Accepted waste streams (round 8). Same keys as recyspot NL (shared site code), German labels.
+export const WASTE = {
+  'grof-restafval': 'Sperrmüll',
+  'restafval': 'Restmüll',
+  'bouw-sloopafval': 'Baumischabfälle',
+  'puin': 'Bauschutt',
+  'asbest': 'Asbest',
+  'mineralwolle': 'Mineralwolle (KMF)',
+  'dakleer': 'Dachpappe / Bitumen',
+  'gips': 'Gips / Gipskarton',
+  'hout': 'Altholz (A I–A III)',
+  'c-hout': 'Altholz A IV (behandelt, z. B. Zäune, Bahnschwellen)',
+  'tuinafval': 'Grüngut / Gartenabfälle',
+  'boomstronken': 'Wurzelstöcke',
+  'grond': 'Erdaushub / Boden',
+  'glas': 'Altglas',
+  'vlakglas': 'Flachglas',
+  'papier': 'Papier, Pappe, Kartonagen',
+  'textiel': 'Altkleider und Schuhe',
+  'metaal': 'Schrott / Metalle',
+  'elektrisch': 'Elektro- und Elektronikgeräte',
+  'koel-vries': 'Kühl- und Gefriergeräte',
+  'zonnepanelen': 'Photovoltaikmodule',
+  'lampen': 'Energiesparlampen und Leuchtstoffröhren',
+  'batterijen': 'Batterien und Akkus',
+  'matrassen': 'Matratzen',
+  'tapijt': 'Teppiche',
+  'harde-kunststof': 'Hartkunststoffe',
+  'pmd': 'Leichtverpackungen (Gelber Sack)',
+  'piepschuim': 'Styropor (EPS)',
+  'folie': 'Folien',
+  'banden': 'Altreifen',
+  'kca': 'Problemabfälle / Schadstoffe',
+  'altolie': 'Altöl',
+  'frituurvet': 'Speisefette und -öle',
+  'gasflessen': 'Gasflaschen',
+  'cd': 'CDs / DVDs',
+  'kurk': 'Korken',
+  'cartridges': 'Druckerpatronen und Toner',
+  'kringloop': 'Gebrauchtwaren (Wiederverwendung)',
+  'gft': 'Bioabfall',
+  'luiers': 'Windeln',
+};
+
+// A({ asbest: '€ 150,00 pro t, nur verpackt', 'grof-restafval': '€ 15,00 je m³', glas: '' })
+// -> [{ type, label, price? }]. '' = accepted, no price stated. Price text as the source gives it (German format).
+export const A = (o) => Object.entries(o).map(([type, price]) => {
+  if (!(type in WASTE)) throw new Error(`unknown waste type "${type}" (see WASTE in raw/de/lib.mjs)`);
+  return price ? { type, label: WASTE[type], price } : { type, label: WASTE[type] };
+});

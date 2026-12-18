@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { WASTE } from './lib.mjs';
 const codes = new Set(JSON.parse(fs.readFileSync('raw/de/kreise.json', 'utf8')).map((k) => k.code));
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const span = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
@@ -19,6 +20,15 @@ for (const f of process.argv.slice(2)) {
     for (const d of DAYS) for (const s of l.hours?.[d] || []) if (!span.test(s) || s.split('-')[0] >= s.split('-')[1]) err(`bad span ${d} ${s}`);
     for (const a of l.alt_hours || []) if (!a.period) err(`alt_hours "${a.label}" needs a period`);
     for (const e of l.exceptions || []) if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) err(`bad exception date ${e.date}`);
+    for (const a of l.accepts || []) if (!(a.type in WASTE)) err(`unknown accepts type ${a.type}`);
+    for (const t of l.not_accepted || []) if (!(t in WASTE)) err(`unknown not_accepted type ${t}`);
+    for (const t of l.not_accepted || []) if ((l.accepts || []).some((a) => a.type === t)) err(`${t} is in accepts and not_accepted`);
+    if (l.accepts && new Set(l.accepts.map((a) => a.type)).size !== l.accepts.length) err('duplicate type in accepts');
+    if (l.fees_year != null && ![2026, 2027].includes(l.fees_year)) err('fees_year must be 2026 or 2027');
+    if (l.holidays != null && !['closed', 'open'].includes(l.holidays)) err("holidays must be 'closed' or 'open'");
+    if (l.lat != null && !(l.lat > 47.2 && l.lat < 55.1 && l.lng > 5.8 && l.lng < 15.1)) err('lat/lng outside DE');
+    for (const k of ['source_url', 'fees_source_url', 'exceptions_source_url', 'accepts_source_url', 'appointment_url']) if (l[k] != null && !/^https?:\/\//.test(l[k])) err(`${k} must be a URL`);
+    if (l.verify != null && !/^\[(quelle|2027|saison|neu|blocked)\] /.test(l.verify)) err('verify must start with a tag: [quelle] [2027] [saison] [neu] [blocked]');
     for (const r of l.rules || []) {
       const kinds = ['weeks', 'nth', 'dates'].filter((k) => r[k]);
       if (kinds.length !== 1) err(`rule needs exactly one of weeks/nth/dates: ${JSON.stringify(r)}`);
