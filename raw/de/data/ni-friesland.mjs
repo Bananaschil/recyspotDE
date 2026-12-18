@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Friesland: AWZ Wiefels (Zweckverband Abfallwirtschaftszentrum Friesland/Wittmund, also for Landkreis Wittmund),
 // Wertstoffhof Varel (Landkreis) and the Abfallumschlagstation Wangerooge. Grünabfallannahmestelle Roffhausen (Grüngut only) not listed.
 const awz = 'https://www.awz-wiefels.de/index.php/anlieferung/oeffnungszeiten';
@@ -13,10 +13,23 @@ export default [
     fees: [
       { item: 'Gemischte Materialien (z. B. Restmüll, Holz, Bauschutt) bis 0,5 / 1 / 2 m³', price: '€ 8,00 / € 16,00 / € 32,00' },
       { item: 'Kompostierbare Abfälle (Gras, Hecken-/Strauchschnitt, Laub) bis 0,5 / 1 / 2 m³', price: '€ 6,00 / € 12,00 / € 24,00' },
+      { item: 'Flächige Abfälle (Fenster, Türen, Eternitplatten, Gipskarton) bis 0,5 / 1 / 2 m³', price: '€ 16,00 / € 32,00 / € 64,00' },
+      { item: 'Pkw-/Motorradreifen ohne / mit Felge', price: '€ 4,00 / € 7,00 pro Stück' },
+      { item: 'Sortenreiner Sperrmüll und nicht tonnengängiges Ast- und Strauchwerk aus Privathaushalten (je bis 2 m³, zweimal pro Jahr und Grundstück)', price: 'kostenfrei' },
+      { item: 'Altpapier, Altglas, Altmetall, Batterien, Altkleider, CDs, Elektroaltgeräte, Gelbe Säcke', price: 'kostenfrei' },
     ],
+    access: 'Private und gewerbliche Kleinanlieferungen aus den Landkreisen Friesland und Wittmund (Herkunftsnachweis z. B. Personalausweis bei auswärtigen Kennzeichen); keine gewerblichen Containerladungen.',
+    accepts: A({
+      restafval: 'bis 0,5 m³ € 8,00, bis 2 m³ € 32,00', 'grof-restafval': 'sortenrein bis 2 m³ zweimal pro Jahr kostenfrei, darüber gebührenpflichtig', hout: 'gemischte Materialien bis 2 m³ € 32,00', puin: 'bis 2 m³ € 32,00',
+      tuinafval: 'Gras, Laub, Heckenschnitt gebührenpflichtig; nicht tonnengängiges Astwerk bis 2 m³ kostenfrei', vlakglas: 'Fenster als flächige Abfälle, bis 2 m³ € 64,00', asbest: 'Eternitplatten als flächige Abfälle', gips: 'Gipskartonplatten als flächige Abfälle',
+      papier: 'kostenfrei', glas: 'kostenfrei', metaal: 'kostenfrei', batterijen: 'auch E-Bike-Akkus und Autobatterien kostenfrei', textiel: 'kostenfrei', cd: 'kostenfrei', elektrisch: 'alle sechs Sammelgruppen kostenfrei',
+      pmd: 'Gelbe Säcke kostenfrei', kringloop: 'gebrauchsfähiges Spielzeug', banden: 'Pkw ohne Felge € 4,00, mit Felge € 7,00',
+    }),
+    not_accepted: ['kca'], accepts_source_url: 'https://www.awz-wiefels.de/index.php/anlieferung/gebuehren',
+    none: ['holidays'], checked_at: '2026-12-18',
     fees_source_url: 'https://www.awz-wiefels.de/index.php/anlieferung/gebuehren',
     payment: 'Bar oder mit Karte.',
-    limits: 'Kleinmengen bis 2 m³ zum Pauschalpreis je Anlieferung.',
+    limits: 'Kleinmengen bis 2 m³ zum Pauschalpreis je Anlieferung; höchstens zwei Kleinmengen-Anlieferungen pro Tag.',
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: awz,
     notes: ['Keine Problemstoffe am Wertstoffhof; Schadstoffsammlung der Fa. Nehlsen direkt vor dem Eingangstor samstags 8:00-12:00 Uhr ohne Termin.', 'Für die Landkreise Friesland und Wittmund.'],
     source_url: awz }),
@@ -28,7 +41,14 @@ export default [
     access: 'Nur Privathaushalte des Landkreises Friesland; keine Gewerbeabfälle.',
     fees: [{ item: 'Bioabfall (Gras, Laub, Heckenschnitt, Moos) im Bioabfallsack', price: '€ 0,70 pro Sack' }, { item: 'Bioabfall pauschal', price: '€ 6,00 pro angefangene 0,5 m³' }],
     fees_source_url: varel,
-    limits: 'Max. 2 m³ pro Anlieferungstag; Restabfall nur in Kleinmengen.',
+    limits: 'Max. 2 m³ pro Anlieferungstag; Sperrmüll/Möbelholz und Astwerk je max. 4 m³ pro Jahr; Restabfall nur im gekauften Abfallsack "Landkreis Friesland"; keine Teilentladung gemischter Ladungen.',
+    accepts: A({
+      metaal: 'kostenfrei', papier: 'kostenfrei', tuinafval: 'Ast- und Strauchwerk bis 2 m³ pro Tag kostenfrei; Gras, Laub, Heckenschnitt € 0,70 pro Sack bzw. € 6,00 pro 0,5 m³',
+      elektrisch: 'kostenfrei (keine Nachtspeicheröfen, keine PV-Module)', glas: 'kostenfrei', kca: 'nur am 1. Samstag im Monat', pmd: 'sperrige Verpackungen kostenfrei',
+      'grof-restafval': 'mit Möbelholz bis 2 m³ pro Tag, max. 4 m³ pro Jahr kostenfrei', hout: 'Möbelaltholz (mit Sperrmüll)', batterijen: 'kostenfrei', lampen: 'kostenfrei', kurk: 'kostenfrei', restafval: 'nur im Abfallsack "Landkreis Friesland"',
+    }),
+    not_accepted: ['puin', 'zonnepanelen'], hazardous: true, accepts_source_url: varel,
+    none: ['exceptions', 'holidays'], checked_at: '2026-12-18',
     payment: 'Nur Barzahlung.',
     hours_note: 'Jeden 1. Samstag im Monat mit Problemstoffsammlung.',
     notes: ['Bei vollen Behältern keine weitere Annahme.', 'Bioabfall über 2 m³ nur im AWZ Wiefels.'],
@@ -39,5 +59,9 @@ export default [
     fees: [{ item: 'Ein Handkarren Abfall (Restabfall, Bauabfall, Renovierungsabfälle usw.)', price: '€ 8,00' }, { item: 'Ein Handkarren Bioabfall', price: '€ 6,00' }, { item: 'Gewerbliche Abfälle', price: 'immer kostenpflichtig' }],
     fees_source_url: 'https://www.friesland.de/portal/seiten/abfallentsorgung-und-umschlagstation-wangerooge-901000216-20800.html?rubrik=901000012',
     limits: 'Selbstanlieferung nur bis ein Handkarren (max. 0,5 m³); keine Waage.',
+    access: 'Private Haushalte; gewerbliche Abfälle immer kostenpflichtig.',
+    accepts: A({ restafval: '€ 8,00 pro Handkarren', 'bouw-sloopafval': 'Bau- und Renovierungsabfälle € 8,00 pro Handkarren', tuinafval: '€ 6,00 pro Handkarren', 'grof-restafval': 'im Handkarren (Juli/August keine Abholung)' }),
+    accepts_source_url: 'https://www.friesland.de/portal/seiten/abfallentsorgung-und-umschlagstation-wangerooge-901000216-20800.html?rubrik=901000012',
+    none: ['payment', 'exceptions', 'holidays'], checked_at: '2026-12-18',
     source_url: 'https://www.friesland.de/portal/seiten/abfallentsorgung-und-umschlagstation-wangerooge-901000216-20800.html?rubrik=901000012' }),
 ];

@@ -1,11 +1,19 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // awb Abfallwirtschaftsbetrieb Landkreis Uelzen: Wertstoffhof Oldenstadt and Entsorgungszentrum Borg.
-const common = { kreis: '03360', operator: 'awb Abfallwirtschaftsbetrieb Uelzen', appointment: 'none', hazardous: true, payment: 'Bar oder mit EC-Karte.' };
+const common = { kreis: '03360', operator: 'awb Abfallwirtschaftsbetrieb Uelzen', appointment: 'none', hazardous: true, payment: 'Bar oder mit EC-Karte.',
+  // Round 8: awb-Meldung zu den Feiertagsverschiebungen nennt nur die Abfuhr; zu Schließtagen der Anlagen keine Angabe.
+  none: ['exceptions', 'holidays'], checked_at: '2026-12-18' };
+const tyres = [{ item: 'Altreifen Pkw/Motorrad mit / ohne Felge', price: '€ 6,00 / € 3,00 pro Stück' }, { item: 'Lkw-Reifen / Großreifen (nur ohne Felge)', price: '€ 20,00 / € 71,00 pro Stück' },
+  { item: 'Binder- und Dispersionsfarben bis 5 / 15 / 25 Liter', price: '€ 1,00 / € 2,00 / € 3,00 pro Stück' },
+  { item: 'Ölfilter, leere Ölkanister bis 5 l / über 5 l', price: '€ 0,50 / € 0,50 / € 1,00 pro Stück' }, { item: 'Bleiakkus bis 15 kg / über 15 kg', price: '€ 2,50 / € 5,00 pro Stück' }];
+const haz = { kca: 'Sonderabfälle aus Haushalten gebührenfrei (außer Rücknahmesysteme)', altolie: '0,50 € je angefangener Liter', banden: 'Pkw 3,00 € ohne, 6,00 € mit Felge', batterijen: 'Bleiakkus 2,50–5,00 € pro Stück' };
 export default [
   L({ ...common, city: 'Uelzen', district: 'Oldenstadt', site: 'oldenstadt', name: 'Wertstoffhof Oldenstadt', address: 'Wendlandstr. 8, 29525 Uelzen OT Oldenstadt',
     hours: H('mo-fr 08:00-16:00; sa 08:00-12:00'),
     hours_note: 'Am Donnerstag, 17.12.2026 öffnet der Wertstoffhof erst um 10:00 Uhr.',
-    access: 'Haushalte und Kleingewerbetreibende.',
+    access: 'Haushalte und Kleingewerbetreibende.', phone: '0581 / 82 865',
+    accepts: A({ ...haz, 'bouw-sloopafval': '6,00 € je 0,25 m³', puin: 'Bauschutt/Bodenaushub 10,00 € je 0,25 m³', grond: '10,00 € je 0,25 m³', tuinafval: '2,00 € je 0,25 m³',
+      hout: 'unbelastet 3,00 € je 0,25 m³', restafval: '6,00 € je 0,25 m³', 'grof-restafval': '6,00 € je 0,25 m³' }),
     limits: 'Max. 3 m³ pro Anlieferung; nur Fahrzeuge/Gespanne bis 3,5 t Gesamtgewicht. Größere Mengen im Entsorgungszentrum Borg.',
     fees: [
       { item: 'Bau- und Abbruchabfälle, gemischte Siedlungsabfälle, Restmüll, Sperrmüll', price: '€ 6,00 je 0,25 m³' },
@@ -14,6 +22,7 @@ export default [
       { item: 'Holz unbelastet', price: '€ 3,00 je 0,25 m³' },
       { item: 'Sonderabfälle aus Haushalten (ohne Rücknahmesystem)', price: 'kostenlos' },
       { item: 'Altöl', price: '€ 0,50 je angefangener Liter' },
+      ...tyres.filter((t) => !t.item.startsWith('Altöl')),
     ],
     fees_source_url: 'https://awb.uelzen.de/standort-oldenstadt/#gebuehren_ol',
     source_url: 'https://awb.uelzen.de/standort-oldenstadt/' }),
@@ -25,8 +34,23 @@ export default [
       { item: 'Pflanzliche Abfälle', price: '€ 4,00 pauschal unter 200 kg; ab 200 kg € 40,00/t' },
       { item: 'Altholz unbelastet', price: '€ 7,00 pauschal unter 200 kg; ab 200 kg € 70,00/t' },
       { item: 'Boden und Steine (unbelastet), Bauschutt', price: '€ 2,50 pauschal unter 200 kg; ab 200 kg € 25,00/t' },
+      { item: 'Stämme und Stubben über 20 cm Ø', price: '€ 8,00 pauschal unter 200 kg; ab 200 kg € 80,00/t' },
+      { item: 'Altholz belastet / bituminöse Dachbahnen', price: '€ 19,00 pauschal unter 200 kg; ab 200 kg € 182,00/t' },
+      { item: 'Belasteter Bauschutt und Boden', price: '€ 5,00 pauschal unter 200 kg; ab 200 kg € 50,00/t' },
+      { item: 'Rigips- und Fermacellabfälle', price: '€ 10,00 pauschal unter 200 kg; ab 200 kg € 100,00/t' },
+      { item: 'Künstliche Mineralfaser/Dämmmaterial (in Big Bags)', price: '€ 60,00 pauschal unter 200 kg; ab 200 kg € 600,00/t' },
+      { item: 'Asbesthaltige Baustoffe (in Big Bags)', price: '€ 16,00 pauschal unter 200 kg; ab 200 kg € 160,00/t' },
       { item: 'Altpapier, Alttextilien, Altmetall, Altglas, Batterien, Elektrogeräte, die meisten Sonderabfälle aus Haushalten', price: 'kostenlos' },
+      { item: 'Altöl', price: '€ 0,50 je angefangener Liter' }, ...tyres,
     ],
+    accepts: A({ ...haz, batterijen: 'gebührenfrei; Bleiakkus 2,50–5,00 € pro Stück', restafval: 'unter 200 kg 19,00 €, ab 200 kg 190,00 €/t', 'grof-restafval': 'unter 200 kg 19,00 €, ab 200 kg 190,00 €/t',
+      'bouw-sloopafval': 'unter 200 kg 19,00 €, ab 200 kg 190,00 €/t', tuinafval: 'unter 200 kg 4,00 €, ab 200 kg 40,00 €/t', boomstronken: 'über 20 cm Ø: unter 200 kg 8,00 €, ab 200 kg 80,00 €/t',
+      grond: 'unbelastet unter 200 kg 2,50 €, ab 200 kg 25,00 €/t', puin: 'unter 200 kg 2,50 €, ab 200 kg 25,00 €/t', hout: 'unbelastet unter 200 kg 7,00 €, ab 200 kg 70,00 €/t',
+      'c-hout': 'belastet unter 200 kg 19,00 €, ab 200 kg 182,00 €/t', gips: 'Rigips/Fermacell unter 200 kg 10,00 €, ab 200 kg 100,00 €/t', dakleer: 'bituminöse Dachbahnen 182,00 €/t',
+      mineralwolle: 'nur in Big Bags, 600,00 €/t', asbest: 'nur in Big Bags, 160,00 €/t', papier: 'gebührenfrei', textiel: 'gebührenfrei', metaal: 'gebührenfrei', glas: 'gebührenfrei',
+      elektrisch: 'gebührenfrei' }),
+    access: 'Selbstanlieferer melden sich vor dem Entladen am Eingang an; Annahmeschluss 30 Minuten vor Ende der Öffnungszeit.',
+    limits: 'Alle Anlieferungen werden gewogen; unter 200 kg Pauschalgebühr. Asbest und KMF nur in Big Bags oder geeigneter Verpackung.',
     fees_source_url: 'https://awb.uelzen.de/entsorgungszentrum-borg/#gebuehren',
     notes: ['Vor dem Entladen am Eingang anmelden; alle Anlieferungen werden gewogen.', 'Altöl, Ölfilter, leere Ölkanister und Bleiakkus sind gebührenpflichtig.'],
     source_url: 'https://awb.uelzen.de/entsorgungszentrum-borg/' }),

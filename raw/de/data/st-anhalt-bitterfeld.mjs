@@ -1,9 +1,10 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
+// Round 8 (2026-12-18): Standortseiten abikw.de gelesen; keine Weihnachts-/Silvesterhinweise für Greppin und Zerbst in den ABIKW-Meldungen, kein Feiertagshinweis.
 // Anhalt-Bitterfelder Kreiswerke GmbH (ABIKW): Annahmestellen for private Kleinanlieferer.
 // Köthen: Annahmestelle Maxdorfer Straße run by PreZero Service Köthen GmbH (listed on abikw.de).
 // Not included: Elsdorfer Weg Köthen (Kompostierung / Bauschuttrecycling only, per Anlage 3 Abfallwirtschaftssatzung).
 const winter = (spec) => [{ label: 'November bis Februar', hours: H(spec), period: { from: '11-01', to: '02-29' } }];
-const common = { kreis: '15082', appointment: 'none', payment: 'Bar oder EC-Karte (bei entgeltpflichtiger Annahme)' };
+const common = { kreis: '15082', appointment: 'none', payment: 'Bar oder EC-Karte (bei entgeltpflichtiger Annahme)', checked_at: '2026-12-18' };
 export default [
   L({ ...common, city: 'Bitterfeld-Wolfen', district: 'Greppin', site: 'greppin', name: 'Annahmestelle an der Umladestation Greppin', operator: 'Anhalt-Bitterfelder Kreiswerke GmbH (ABIKW)',
     address: 'Salegaster Chaussee 10, 06803 Bitterfeld-Wolfen OT Greppin', phone: '03494 79999 40',
@@ -17,6 +18,12 @@ export default [
       { item: 'Gemischte Siedlungsabfälle, Bau- und Abbruchabfälle, Teer- und Bitumendachpappe aus Haushalten', price: 'entgeltpflichtig' },
     ],
     fees_source_url: 'https://www.abikw.de/anfallanlieferung/aust-greppin/',
+    accepts: A({ 'grof-restafval': 'entgeltfrei in haushaltsüblichen Kleinmengen', textiel: 'entgeltfrei in haushaltsüblichen Kleinmengen', elektrisch: 'entgeltfrei', 'koel-vries': 'entgeltfrei',
+      metaal: 'entgeltfrei, keine Vergütung', papier: 'entgeltfrei', cd: 'entgeltfrei', kca: 'haushaltsübliche Kleinmengen im Originalgebinde, im Personengrundentgelt enthalten (Schadstoffzwischenlager)',
+      restafval: 'entgeltpflichtig', 'bouw-sloopafval': 'entgeltpflichtig', dakleer: 'Teer- und Bitumendachpappe, entgeltpflichtig' }),
+    limits: 'Sperrmüll, Alttextilien, Altmetall und Altpapier nur in haushaltsüblichen Mengen; große Sperrmüllmengen aus Haushaltsauflösungen oder Entrümpelungen nicht entgeltfrei.',
+    access: 'Private Haushalte (entgeltfreie und entgeltpflichtige Annahme) und Gewerbebetriebe (entgeltpflichtig).',
+    none: ['exceptions', 'holidays'],
     notes: ['Große Sperrmüllmengen aus Haushaltsauflösungen oder Entrümpelungen nicht entgeltfrei.', 'Gefährliche Abfälle am Schadstoffzwischenlager Greppin, nur in Originalgebinden.'],
     lat: 51.6409891, lng: 12.2819975, source_url: 'https://www.abikw.de/anfallanlieferung/aust-greppin/' }),
   L({ ...common, city: 'Zerbst/Anhalt', district: 'Straguth', site: 'straguth', name: 'Kleinanlieferannahmestelle Zerbst/Straguth', operator: 'Anhalt-Bitterfelder Kreiswerke GmbH (ABIKW), Niederlassung Zerbst',
@@ -30,10 +37,20 @@ export default [
     ],
     fees_source_url: 'https://www.abikw.de/anfallanlieferung/niederlassung-zerbst-straguth/',
     limits: 'Flüssige gefährliche Abfälle nur in gekennzeichneten oder handelsüblichen Gebinden bis 25 Liter.',
+    accepts: A({ papier: 'entgeltfrei', textiel: 'entgeltfrei', metaal: 'entgeltfrei', 'grof-restafval': 'entgeltfrei', elektrisch: 'entgeltfrei', lampen: 'Gasentladungslampen, entgeltfrei',
+      batterijen: 'Gerätebatterien und Akkus, entgeltfrei', kca: 'Kleinmengen entgeltfrei', tuinafval: 'gegen Entgelt', hout: 'gegen Entgelt', asbest: 'gegen Entgelt',
+      mineralwolle: 'Dämmmaterialien, gegen Entgelt', restafval: 'gegen Entgelt', 'bouw-sloopafval': 'gegen Entgelt' }),
+    access: 'Kleinanlieferer aus allen Herkunftsbereichen; Gewerbebetriebe können zugelassene Abfälle an der Müllumschlagstation direkt anliefern.',
+    none: ['exceptions', 'holidays'],
     location_hint: 'Zufahrt über die L57 Zerbst-Dobritz, Abzweig Straguth.',
     lat: 52.003582, lng: 12.169471, source_url: 'https://www.abikw.de/anfallanlieferung/niederlassung-zerbst-straguth/' }),
   L({ ...common, city: 'Köthen (Anhalt)', site: 'maxdorfer-strasse', name: 'Annahmestelle Maxdorfer Straße Köthen', operator: 'PreZero Service Köthen GmbH (im Auftrag der ABIKW)',
-    address: 'Maxdorfer Straße 40, 06366 Köthen (Anhalt)',
+    address: 'Maxdorfer Straße 40, 06366 Köthen (Anhalt)', phone: '03494 79999 53 (ABIKW-Kundenbüro Köthen)',
+    accepts: A({ papier: '', pmd: 'Verpackungen', textiel: '', banden: '', 'harde-kunststof': '', dakleer: 'teerhaltige Produkte', mineralwolle: 'Dämmmaterial', asbest: '',
+      'bouw-sloopafval': '', glas: '', metaal: '', restafval: '', 'grof-restafval': '', elektrisch: '', kca: 'Schadstoffzwischenlager' }),
+    accepts_source_url: 'https://www.abikw.de/wp-content/uploads/2022/12/anlage_3_zur_abfallwirtschaftssatzung_des_landkreises_anhalt-bitterfeld.pdf',
+    verify: '[quelle] Annahmeliste nur aus Anlage 3 der Abfallwirtschaftssatzung (Stand 2022, AVV-Liste), Preise für Kleinanlieferer nicht veröffentlicht.',
+    none: ['fees', 'limits', 'access', 'holidays'],
     hours: H('mo-fr 08:00-12:00,12:30-17:00'), rules: [R('sa 08:00-12:00', { weeks: 'odd' })],
     hours_note: 'Zusätzlich samstags 08:00-12:00 Uhr, aber nur in ungeraden Kalenderwochen.',
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }),

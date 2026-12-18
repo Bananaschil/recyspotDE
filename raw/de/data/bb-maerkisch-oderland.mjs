@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Entsorgungsbetrieb Märkisch-Oderland (EMO): Abfallumschlagstation Rüdersdorf + Annahme auf dem ALBA-Betriebshof Wriezen.
 // The Landkreis has no other Wertstoffhöfe for self-delivery (Abfallratgeber 2026).
 const base = 'https://www.maerkisch-oderland.de/entsorgungsbetrieb/informationen/';
@@ -29,6 +29,18 @@ export default [
     ],
     fees_source_url: base + 'abfallumschlagstation-ruedersdorf',
     payment: 'Bar, EC-/Girocard oder Kreditkarte',
+    accepts: A({
+      papier: 'kostenlos', cd: 'kostenlos', elektrisch: 'kostenlos', lampen: 'kostenlos', batterijen: 'kostenlos', metaal: 'Metallschrott kostenlos',
+      pmd: 'Leichtverpackungen kostenlos', glas: 'Verpackungsglas kostenlos', textiel: 'kostenlos',
+      puin: 'Beton, Fliesen, Ziegel, Porenbeton 72,78 € pro t; unter 40 kg 3,00 €', gips: '178,46 € pro t; unter 40 kg 7,00 €',
+      'bouw-sloopafval': '245,88 € pro t; unter 40 kg 10,00 €', hout: 'Altholz 113,38 € pro t; unter 40 kg 5,00 €',
+      'grof-restafval': '245,88 € pro t; unter 40 kg 10,00 €', restafval: 'Siedlungsabfälle 245,88 € pro t',
+      tuinafval: 'Äste bis 10 cm, 118,26 € pro t; unter 40 kg 5,00 €', asbest: 'staubdicht verpackt; 228,01 € pro t; unter 40 kg 9,00 €',
+      dakleer: 'nur private Kleinmengen; 834,24 € pro t; unter 40 kg 33,00 €', mineralwolle: 'staubdicht verpackt; 667,36 € pro t; unter 40 kg 27,00 €',
+      piepschuim: 'HBCD-frei, max. 2 m³ pro Tag; 1.121,65 € pro t', vlakglas: 'Fensterglas 101,26 € pro t; unter 40 kg 4,00 €', banden: 'ohne Felge 6,00 € pro Stück',
+    }),
+    not_accepted: ['kca'],
+    none: ['exceptions', 'holidays'], checked_at: '2026-12-18',
     limits: 'Fahrzeuge bis 6 t Gesamtgewicht; sperrige Teile max. 2 x 1 m; Baustyropor max. 2 m³ pro Tag.',
     notes: ['Selbst entladen, keine Entladehilfe.', 'Keine flüssigen Abfälle und keine Schadstoffe (außer an Terminen des Schadstoffmobils).', 'Asbest und Mineralwolle nur staubdicht verpackt.'],
     source_url: base + 'abfallumschlagstation-ruedersdorf',
@@ -47,6 +59,9 @@ export default [
     fees_source_url: base + 'betriebshof-wriezen',
     limits: 'Fahrzeuge bis 7,5 t Gesamtgewicht; sperrige Teile max. 2 x 1 m; Äste bis 10 cm Durchmesser.',
     notes: ['Nur Sperrmüll, Grünabfälle, Elektrogeräte, Metallschrott und PV-Module.'],
+    accepts: A({ elektrisch: 'kostenlos', metaal: 'Metallschrott kostenlos', zonnepanelen: 'kostenlos',
+      'grof-restafval': '245,88 € pro t; bis 200 kg Pauschale 50,00 €', tuinafval: 'Äste bis 10 cm; 118,26 € pro t; bis 200 kg Pauschale 25,00 €' }),
+    none: ['payment', 'exceptions', 'holidays'], checked_at: '2026-12-18',
     source_url: base + 'betriebshof-wriezen',
   }),
 ];

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // UDG Uckermärkische Dienstleistungsgesellschaft mbH: 14 Wertstoffannahmehöfe im Landkreis Uckermark.
 // Hours from the Öffnungszeiten page (Dec 2026, several marked "Winterzeiten"); coordinates from the official route links.
 const list = 'https://www.udg-uckermark.de/abfallentsorgung/wertstoffannahmehoefe';
@@ -19,10 +19,53 @@ const common = {
   exceptions_source_url: hrs,
   notes: ['Keine gewerblichen Abfälle von Transport- und Entrümpelungsfirmen.', 'Auf einigen Höfen keine Kartenzahlung möglich.'],
   source_url: hrs,
+  holidays: 'closed',
+  access: 'Abfälle aus Haushalten, vorübergehend genutzten Objekten und gewerblichen Einrichtungen im Landkreis Uckermark in handelsüblichen Kleinmengen; keine Annahme von gewerblichen Transport- und Entrümpelungsfirmen.',
+  limits: 'Nur handelsübliche Kleinmengen; größere Anlieferungen vorab telefonisch anmelden.',
+  payment: 'Bar, möglichst passend; Kartenzahlung nicht auf allen Höfen möglich.',
+  phone: '03984 8350 (UDG)',
+  checked_at: '2026-12-18',
 };
+// Round 8: "Wir nehmen an" und Preisliste UDG auf den einzelnen Hof-Seiten (Dezember 2026).
+const hp = (slug) => `https://www.udg-uckermark.de/${slug}`;
+const accHof = ({ glas = false, textiel = true, puin = true, extra = {} } = {}) => A({
+  ...(glas ? { glas: 'nur Hohlglas, kostenlos' } : {}), ...(textiel ? { textiel: 'kostenlos; unbrauchbare Alttextilien 1,50 € je 60-l-Sack' } : {}),
+  batterijen: 'Blei- und Kfz-Batterien kostenlos', elektrisch: 'kostenlos', tuinafval: 'Grünschnitt kostenlos', lampen: 'Leuchtstoffröhren kostenlos',
+  papier: 'kostenlos', metaal: 'Schrott kostenlos', 'grof-restafval': 'kostenlos',
+  banden: 'Pkw 2,00 €, Lkw 7,70 € (mit Felge 11,50 €), Fahrrad 0,50 €, Kraftrad 1,00 € je Stück',
+  ...(puin ? { puin: '78,00 € pro t' } : {}), ...extra,
+});
+const deponie = (site) => ({
+  asbest: site === 'pinnow' ? '72,00 € pro t' : '130,00 € pro t',
+  'c-hout': 'belastetes Altholz 190,00 € pro t',
+  dakleer: site === 'prenzlau' ? 'teerhaltig 1.000,00 € pro t; asbestfrei mit Probennachweis 357,00 € pro t' : 'teerhaltig ohne Probennachweis 1.000,00 € pro t',
+  'bouw-sloopafval': '295,00 € pro t',
+  ...(site === 'pinnow' ? { mineralwolle: '72,00 € pro m³', puin: '48,00 € pro t' } : {}),
+});
+const kein = ['restafval'];
 const winter = { verify: '[saison] UDG-Seiten zeigen für diesen Hof nur "Winterzeiten"; Sommerzeiten derzeit nicht veröffentlicht.' };
 const big = { notes: [...common.notes, 'Behandeltes Holz (Zäune, Fensterrahmen, Türen, Gartenmöbel) nur in Schwedt/Oder, Angermünde, Templin und Prenzlau.'] };
 const R = (site, city, name, address, h, lat, lng, extra = {}) => L({ ...common, city, site, name, address, hours: H(h), lat, lng, ...extra });
+const X8 = {
+  'Wertstoffannahmehof Angermünde': { slug: 'component/content/article/angermuende?catid=10', acc: accHof({ glas: true, extra: { 'c-hout': 'mit Holzschutzmitteln behandeltes Holz' } }), phone: '03331 22448' },
+  'Wertstoffannahmehof Boitzenburg': { slug: 'wertstoffannahmehof-boitzenburg', acc: accHof(), phone: '03984 8350' },
+  'Wertstoffannahmehof Brüssow': { slug: 'component/content/article/wertstoffannahmehof-bruessow?catid=10', acc: accHof({ glas: true, textiel: false }), phone: '039742 80543' },
+  'Wertstoffannahmehof Fürstenwerder': { slug: 'wertstoffannahmehof-fuerstenwerder', acc: accHof({ glas: true }) },
+  'Wertstoffannahmehof Gartz (Oder)': { slug: 'component/content/article/wertstoffannahmehof-gartz?catid=10', acc: accHof({ glas: true }) },
+  'Wertstoffannahmehof Gerswalde': { slug: 'wertstoffannahmehof-gerswalde', acc: accHof({ puin: false }), no: ['puin'] },
+  'Wertstoffannahmehof Gramzow': { slug: 'wertstoffannahmehof-gramzow', acc: accHof(), phone: '03984 8350' },
+  'Wertstoffannahmehof Lychen': { slug: 'component/content/article/wertstoffannahmehof-lychen?catid=10', acc: accHof(), phone: '03984 8350' },
+  'Wertstoffannahmehof Milmersdorf': { slug: 'wertstoffannahmehof-milmersdorf', acc: accHof() },
+  'Wertstoffannahmehof Passow': { slug: 'wertstoffannahmehof-passow', acc: accHof(), phone: '03984 835293' },
+  'Wertstoffannahmehof Pinnow': { slug: 'wertstoffannahmehof-pinnow', acc: accHof({ extra: deponie('pinnow') }), phone: '03331 24017' },
+  'Wertstoffannahmehof Prenzlau': { slug: 'component/content/article/wertstoffannahmehof-prenzlau?catid=10', acc: accHof({ extra: { ...deponie('prenzlau'), kca: 'nur Montag bis Freitag während der Öffnungszeiten' } }), phone: '03984 835293', haz: true },
+  'Wertstoffannahmehof Schwedt/Oder': { slug: 'wertstoffannahmehof-schwedt-oder', acc: accHof({ extra: { 'c-hout': 'mit Holzschutzmitteln behandeltes Holz' } }), phone: '03332 538440' },
+  'Wertstoffannahmehof Templin': { slug: 'component/content/article/wertstoffannahmehof-templin?catid=10', acc: accHof({ extra: deponie('templin') }), phone: '03987 2009175' },
+};
+const post = (r) => {
+  const x = X8[r.name];
+  return { ...r, accepts: x.acc, accepts_source_url: hp(x.slug), not_accepted: [...kein, ...(x.no || [])], hazardous: !!x.haz, ...(x.phone ? { phone: x.phone } : {}) };
+};
 export default [
   R('wertstoffannahmehof', 'Angermünde', 'Wertstoffannahmehof Angermünde', 'Oderberger Straße 31, 16278 Angermünde', 'mo-fr 10:00-17:00; sa 09:00-13:00', 53.0056215, 13.9997199, { ...winter, ...big, phone: '03331 22448' }),
   R('wertstoffannahmehof', 'Boitzenburger Land', 'Wertstoffannahmehof Boitzenburg', 'Herzfelder Weg, 17268 Boitzenburg', 'fr 10:00-16:00; sa 08:00-12:00', 53.2565123, 13.6097688, { ...winter, district: 'Boitzenburg' }),
@@ -38,4 +81,4 @@ export default [
   R('wertstoffannahmehof', 'Prenzlau', 'Wertstoffannahmehof Prenzlau', 'Franz-Wienholz-Straße 25 a, 17291 Prenzlau', 'mo-fr 10:00-17:00; sa 09:00-13:00', 53.3301132, 13.8703097, { ...winter, ...big }),
   R('wertstoffannahmehof', 'Schwedt/Oder', 'Wertstoffannahmehof Schwedt/Oder', 'Kuhheide 15, 16303 Schwedt/Oder', 'mo-fr 09:00-17:00; sa 08:00-12:00', 53.0813097, 14.3086651, { ...winter, ...big, operator: 'ALBA Uckermark GmbH im Auftrag der UDG Uckermark' }),
   R('wertstoffannahmehof', 'Templin', 'Wertstoffannahmehof Templin', 'Milmersdorfer Chaussee 77, 17268 Templin', 'mo-fr 10:00-17:00; sa 09:00-13:00', 53.125327, 13.539322, { ...winter, ...big }),
-];
+].map(post);

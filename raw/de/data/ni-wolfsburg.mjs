@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // WAS Wolfsburger Abfallwirtschaft und Straßenreinigung: Entsorgungszentrum Wolfsburg (EZW) mit Wertstoffhof.
 const src = 'https://was-wolfsburg.de/entsorgungszentrum/';
 export default [
@@ -12,7 +12,23 @@ export default [
       { item: 'Pauschale unter 200 kg: Garten- und Parkabfälle', price: '€ 6,00' },
       { item: 'Pauschale unter 200 kg: sonstige Abfälle (Restabfall, Sperrmüll, Altholz u. a.)', price: '€ 15,00' },
       { item: 'Grünschnitt-Annahmeplatz (Pkw bis 2,5 t ohne Anhänger)', price: '€ 6,00 pauschal (nur bar am Kassenautomaten)' },
+      { item: 'Ab 200 kg: zugelassene, nicht anderweitig genannte Abfälle', price: '€ 205,50 pro t' },
+      { item: 'Garten- und Parkabfälle / Altholz unbelastet', price: '€ 54,00 pro t' },
+      { item: 'Altholz belastet', price: '€ 99,50 pro t' },
+      { item: 'Altfenster', price: '€ 110,00 pro t' },
+      { item: 'Asbestabfälle / Mineralfaserstoffe (Entsorgungserlaubnis nötig)', price: '€ 277,50 / € 474,00 pro t' },
+      { item: 'Pkw-/Motorradreifen / Lkw-Reifen ohne Felge', price: '€ 5,00 / € 10,00 pro Stück' },
     ],
+    accepts: A({ restafval: 'unter 200 kg 15,00 € pauschal, sonst 205,50 €/t', 'grof-restafval': 'unter 200 kg 15,00 € pauschal, sonst 205,50 €/t',
+      hout: 'unbelastet 54,00 €/t', 'c-hout': 'belastet 99,50 €/t', metaal: 'gebührenpflichtig', banden: 'Pkw 5,00 € pro Stück', vlakglas: 'gebührenpflichtig',
+      'bouw-sloopafval': 'Bau- und Renovierungsabfälle, gebührenpflichtig', puin: 'asbestfrei, bis 3 m³',
+      asbest: 'nur mit Entsorgungserlaubnis, 277,50 €/t', mineralwolle: 'nur mit Entsorgungserlaubnis, 474,00 €/t',
+      tuinafval: 'unter 200 kg 6,00 € pauschal, sonst 54,00 €/t', boomstronken: 'Wurzeln bis 20 cm Durchmesser',
+      elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', papier: 'kostenlos', glas: 'Verpackungsglas kostenlos', textiel: 'Alttextilien und Schuhe in haushaltsüblicher Menge kostenlos',
+      kca: 'aus Privathaushalten kostenlos', batterijen: 'kostenlos', lampen: 'Leuchtstofflampen kostenlos' }),
+    not_accepted: ['grond'],
+    payment: 'Bar, Girocard oder Kreditkarte; am Kassenautomaten des Grünschnittplatzes nur Bargeld (Scheine bis 20 €).',
+    holidays: 'closed', checked_at: '2026-12-18',
     fees_source_url: src, limits: 'Mineralischer Bauschutt (asbestfrei) bis 3 m³.', hazardous: true,
     notes: ['Asbest und künstliche Mineralfasern nur mit gültiger Entsorgungserlaubnis.'],
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }), exceptions_source_url: src,

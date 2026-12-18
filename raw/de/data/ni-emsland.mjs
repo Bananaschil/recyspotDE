@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Abfallwirtschaftsbetrieb Landkreis Emsland (AWB): Wertstoffhöfe ("groß"/"klein") and Zentraldeponien.
 // Hours, addresses, coordinates and size class from the location list (one card per site); Jahreswechsel from the AWB press note.
 const src = 'https://www.awb-emsland.de/awb-standorte/';
@@ -9,22 +9,70 @@ const xmas = { '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 
 const common = {
   kreis: '03454', operator: 'Abfallwirtschaftsbetrieb Landkreis Emsland (AWB)', appointment: 'none', source_url: src, fees_source_url: info,
   hours_note: 'Geschlossen an gesetzlichen Feiertagen sowie an Heiligabend und Silvester.', exceptions_source_url: xsrc,
+  holidays: 'closed', accepts_source_url: info, fees_year: 2026,
+  access: 'Wertstoffhöfe nur für Abfälle aus privaten Haushalten; gewerbliche Abfälle nur auf den Zentraldeponien.',
+  phone: '05931 599 699 (AWB-Kundencenter)', none: ['payment'], checked_at: '2026-12-18',
 };
+// Wertstoffhof-Annahme laut https://www.awb-emsland.de/annahmestellen/wertstoffhoefe/
+const whNo = ['restafval', 'batterijen', 'cd', 'vlakglas', 'hout', 'boomstronken'];
+const whAcc = (gr) => A({
+  papier: 'kostenlos', glas: 'Behälterglas, kostenlos', metaal: 'kostenlos',
+  tuinafval: gr ? 'Stammdurchmesser max. 10 cm; bis 3 m³, erster m³ gebührenfrei, über 1–2 m³ € 5,00, über 2–3 m³ € 10,00' : 'Stammdurchmesser max. 10 cm; bis 1 m³ gebührenfrei',
+  puin: gr ? 'bis 300 l; bis 50 l gebührenfrei, über 50–150 l € 5,00, über 150–300 l € 10,00' : 'bis 50 l gebührenfrei',
+  'harde-kunststof': 'stoffgleiche Nichtverpackungen, 1–2 transparente Säcke pro Anlieferung',
+  elektrisch: 'nur Elektrokleingeräte bis 35 × 50 cm, kostenlos',
+});
 const gross = {
-  fees: [{ item: 'Papier, Behälterglas, Altmetall, Elektrokleingeräte', price: 'kostenlos' }, { item: 'Grünabfälle (bis 3 m³)', price: 'erster m³ gebührenfrei, darüber gebührenpflichtig' }, { item: 'Bauschutt (bis 300 Liter)', price: 'bis 50 Liter gebührenfrei, darüber gebührenpflichtig' }],
+  fees: [{ item: 'Papier, Behälterglas, Altmetall, Elektrokleingeräte', price: 'kostenlos' }, { item: 'Grünabfälle (bis 3 m³)', price: 'erster m³ gebührenfrei, über 1–2 m³ € 5,00, über 2–3 m³ € 10,00' }, { item: 'Bauschutt (bis 300 Liter)', price: 'bis 50 l gebührenfrei, über 50–150 l € 5,00, über 150–300 l € 10,00' }],
+  fees_source_url: feesUrl, accepts: whAcc(true), not_accepted: whNo,
   limits: 'Grünabfälle (Stammdurchmesser max. 10 cm) bis 3 m³, Bauschutt bis 300 Liter; größere Mengen nur auf den Zentraldeponien.',
   notes: ['Großer Wertstoffhof mit Grünabfall-Sammelplatz.', 'Keine Annahme von Restmüll, Holz, Batterien, Elektrogroßgeräten und gewerblichen Abfällen (dafür Zentraldeponie).'],
 };
 const klein = {
   fees: [{ item: 'Papier, Behälterglas, Altmetall, Elektrokleingeräte', price: 'kostenlos' }, { item: 'Grünabfälle (bis 1 m³)', price: 'gebührenfrei' }, { item: 'Bauschutt (bis 50 Liter)', price: 'gebührenfrei' }],
+  accepts: whAcc(false), not_accepted: whNo,
   limits: 'Grünabfälle (Stammdurchmesser max. 10 cm) bis 1 m³, Bauschutt bis 50 Liter.',
   notes: ['Kleiner Wertstoffhof mit Grünabfall-Container.', 'Keine Annahme von Restmüll, Holz, Batterien, Elektrogroßgeräten und gewerblichen Abfällen (dafür Zentraldeponie).'],
 };
+// Zentraldeponien: https://www.awb-emsland.de/annahmestellen/zentraldeponien/ und Anliefergebühren ab 01.01.2026.
 const deponie = {
-  fees_source_url: feesUrl,
+  fees_source_url: feesUrl, accepts_source_url: 'https://www.awb-emsland.de/annahmestellen/zentraldeponien/',
+  access: 'Private Haushalte und Gewerbebetriebe. Samstags keine Anlieferung von Abfällen zur Einlagerung (z. B. Asbest, Mineralwolle) und keine kostenfreie Sperrmüllanlieferung.',
+  limits: 'Auf den an die Zentraldeponien angegliederten Wertstoffhöfen: Garten- und Parkabfälle bis 1,0 m³, Restabfälle bis 0,5 m³, Altholz A1–A3 bis 0,5 m³, reiner Bauschutt bis 0,3 m³. Schadstoffe bis 20 kg/20 l gebührenfrei, samstags nur bis 12:30 Uhr.',
+  hazardous: true,
+  fees: [
+    { item: 'Restabfall bis 200 kg', price: '185,00 EUR/t (Pauschale nach Volumen ab 6,00 EUR bis 100 l)' },
+    { item: 'Restabfall ab 200 kg', price: '225,00 EUR/t' },
+    { item: 'Bauschutt rein bis 500 kg / ab 500 kg', price: '22,00 EUR/t / 55,00 EUR/t' },
+    { item: 'Boden rein bis 500 kg / ab 500 kg', price: '30,00 EUR/t / 70,00 EUR/t' },
+    { item: 'Bau- und Abbruchabfälle bis 200 kg / ab 200 kg', price: '185,00 EUR/t / 225,00 EUR/t' },
+    { item: 'Gipsabfälle', price: '110,00 EUR/t' },
+    { item: 'Asbestabfälle', price: '75,00 EUR/t' },
+    { item: 'Dämmmaterial', price: '295,00 EUR/t' },
+    { item: 'Grünabfälle bis 600 kg / ab 600 kg', price: '70,00 EUR/t / 93,00 EUR/t' },
+    { item: 'Altholz A1–A3, Baumstubben', price: '65,00 EUR/t' },
+    { item: 'Altholz A4 (Bahnschwellen)', price: '220,00 EUR/t' },
+    { item: 'Silofolien', price: '110,00 EUR/t' },
+    { item: 'Altreifen PKW ohne/mit Felge', price: '5,50 EUR / 13,50 EUR je Stück' },
+    { item: 'Papier, Glas, Altkleider, Metalle, Elektrogeräte, CDs, Toner, Batterien, Kunststoffe', price: 'kostenfrei' },
+  ],
+  accepts: A({
+    restafval: '185,00 EUR/t bis 200 kg, 225,00 EUR/t ab 200 kg', 'grof-restafval': 'gebührenpflichtig',
+    puin: '22,00 EUR/t bis 500 kg, 55,00 EUR/t ab 500 kg', grond: '30,00 EUR/t bis 500 kg, 70,00 EUR/t ab 500 kg',
+    'bouw-sloopafval': '185,00 EUR/t bis 200 kg, 225,00 EUR/t ab 200 kg', gips: '110,00 EUR/t',
+    asbest: '75,00 EUR/t, nur staubdicht verpackt', mineralwolle: 'Dämmmaterial 295,00 EUR/t',
+    tuinafval: '70,00 EUR/t bis 600 kg, 93,00 EUR/t ab 600 kg', hout: '65,00 EUR/t', boomstronken: '65,00 EUR/t',
+    'c-hout': '220,00 EUR/t', folie: 'Silofolien 110,00 EUR/t', banden: 'PKW 5,50 EUR ohne, 13,50 EUR mit Felge',
+    papier: 'kostenfrei', glas: 'kostenfrei', vlakglas: '', textiel: 'kostenfrei', metaal: 'kostenfrei',
+    elektrisch: 'kostenfrei', cd: 'kostenfrei', cartridges: 'kostenfrei', batterijen: 'kostenfrei',
+    lampen: 'in haushaltsüblichen Mengen kostenfrei', 'harde-kunststof': 'kostenfrei',
+    kca: 'bis 20 kg bzw. 20 l (zzgl. 40 l Dispersionsfarben) gebührenfrei', altolie: 'ein Gebinde bis 20 l, kostenpflichtig',
+  }),
+  not_accepted: [],
   notes: ['Zentraldeponie: nimmt auch Restmüll, Holz, Flachglas, Elektrogroßgeräte, Batterien, größere Mengen Grünabfall und Bauschutt sowie gewerbliche Abfälle an (gebührenpflichtig laut Gebührenübersicht).'],
 };
 const summer = (h) => ({ alt_hours: [{ label: 'Sommerzeit (März bis Oktober)', hours: H(h), period: { from: '03-01', to: '10-31' } }] });
+const tel = { zentraldeponie: '04966 91810', wesuwe: '05932 500100-0', flechum: '05962 2256', venneberg: '05906 93050' };
 export default [
   L({ ...common, ...klein, city: 'Papenburg', district: 'Aschendorf', site: 'aschendorf', name: 'Wertstoffhof Aschendorf', address: 'In der Emsmarsch 32, 26871 Aschendorf',
     hours: H('fr 14:00-16:00; sa 10:00-16:00'), ...summer('mi,fr 15:00-18:00; sa 10:00-16:00'), exceptions: X(xmas), lat: 53.046855, lng: 7.31984 }),
@@ -128,4 +176,4 @@ export default [
     hours: H('fr 14:00-16:00; sa 10:00-16:00'), ...summer('mi,fr 15:00-18:00; sa 10:00-16:00'), exceptions: X(xmas), lat: 52.857635, lng: 7.657229 }),
   L({ ...common, ...klein, city: 'Wippingen', site: 'wertstoffhof', name: 'Wertstoffhof Wippingen', address: 'Am Sportplatz 10, 26892 Wippingen',
     hours: H('sa 10:00-16:00'), exceptions: X(xmas), lat: 52.920209, lng: 7.400466 }),
-];
+].map((r) => (tel[r.site] && r.name.includes('Zentraldeponie') ? { ...r, phone: tel[r.site] } : r));

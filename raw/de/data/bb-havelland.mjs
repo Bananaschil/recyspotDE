@@ -1,6 +1,6 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Abfallbehandlungsgesellschaft Havelland mbH (abh): 3 Wertstoffhöfe des Landkreises Havelland.
-// Fee PDF (Anliefergebuehren_Wertstoffhoefe_2026.pdf) has misaligned price columns in text form: per-tonne fees not transcribed.
+// Fees per tonne from Anliefergebuehren_Wertstoffhoefe_2026.pdf (read with pdftotext -raw).
 const page = (p) => `https://www.abfall-havelland.de/${p}`;
 const common = {
   kreis: '12063',
@@ -9,10 +9,38 @@ const common = {
   hazardous: true,
   fees: [
     { item: 'Sperrmüll, Schrott, Papier/Pappe, Elektroaltgeräte, Leuchtstoffröhren/Energiesparlampen, Schadstoffe (aus privaten Haushalten)', price: 'kostenlos' },
-    { item: 'Übrige Abfallarten (Gebührensatzung), u. a. Altholz, Bauabfälle, Asbest, KMF, Grünabfälle', price: 'kostenpflichtig nach Gewicht' },
+    { item: 'Altfenster (Holz oder Kunststoff mit Glas)', price: '290,00 € pro t' },
+    { item: 'Altholz (A I bis A IV)', price: '360,00 € pro t' },
+    { item: 'Altreifen', price: '160,00 € pro t oder pro Stück: Pkw 1,90 € ohne / 2,85 € mit Felge, Lkw 7,75 € ohne Felge' },
+    { item: 'Asbest (nur in Big-Bags/Platten-Bags)', price: '260,00 € pro t' },
+    { item: 'Teer- und Bitumenpappe mit Nachweis asbestfrei / ohne Nachweis', price: '700,00 € / 1.090,00 € pro t' },
+    { item: 'Gemischte Bau- und Abbruchabfälle', price: '320,00 € pro t' },
+    { item: 'Gemischte Siedlungsabfälle', price: '320,00 € pro t' },
+    { item: 'KMF (nur verpackt)', price: '520,00 € pro t' },
+    { item: 'Kompostierbare Abfälle aus Privathaushalten', price: '40,00 € pro t' },
+    { item: 'Kunststoffe a.n.g.', price: '400,00 € pro t' },
+    { item: 'Mineralische Abfälle/Bauschutt', price: '260,00 € pro t' },
+    { item: 'Polystyrol (ungefährlich / gefährlich oder ohne Nachweis)', price: '6.370,00 € / 15.630,00 € pro t' },
+    { item: 'Sperrmüll gewerblich', price: '310,00 € pro t' },
     { item: 'Landkreis-Müllsack', price: '5,50 €' },
     { item: 'Big-Bag / KMF-Big-Bag / Plattenbag', price: '9,00 € / 6,00 € / 11,00 €' },
   ],
+  fees_year: 2026,
+  accepts: A({
+    'grof-restafval': 'aus privaten Haushalten kostenlos; gewerblich 310,00 € pro t', metaal: 'Schrott kostenlos', papier: 'kostenlos',
+    elektrisch: 'kostenlos, auch Althandys', lampen: 'Leuchtstoffröhren und Energiesparlampen kostenlos', kca: 'Schadstoffe aus privaten Haushalten kostenlos',
+    cd: 'CDs/DVDs', cartridges: 'Druckerpatronen/Kartuschen', tuinafval: 'kompostierbare Abfälle aus Privathaushalten 40,00 € pro t',
+    hout: 'Altholz 360,00 € pro t; Fenster 290,00 € pro t', 'c-hout': 'Altholz A IV 360,00 € pro t', banden: '160,00 € pro t oder pro Stück',
+    asbest: '260,00 € pro t, nur in Big-Bags/Platten-Bags', dakleer: '700,00 € pro t (asbestfrei nachgewiesen), sonst 1.090,00 €',
+    'bouw-sloopafval': '320,00 € pro t', restafval: 'gemischte Siedlungsabfälle 320,00 € pro t', mineralwolle: 'KMF nur verpackt, 520,00 € pro t',
+    'harde-kunststof': 'Kunststoffe a.n.g. 400,00 € pro t', puin: 'mineralische Abfälle/Bauschutt 260,00 € pro t',
+    piepschuim: 'Polystyrol 6.370,00 € pro t (ungefährlich), sonst 15.630,00 €',
+  }),
+  accepts_source_url: page('UserFiles/Files/Anliefergebuehren_Wertstoffhoefe_2026.pdf'),
+  not_accepted: ['gasflessen', 'pmd'],
+  access: 'Kostenlose Annahme nur für Abfälle aus privaten Haushalten; übrige Abfälle gebührenpflichtig.',
+  none: ['exceptions', 'holidays', 'limits'],
+  checked_at: '2026-12-18',
   fees_source_url: page('UserFiles/Files/Anliefergebuehren_Wertstoffhoefe_2026.pdf'),
   payment: 'Kartenzahlung möglich; Säcke und Bags nur bar',
   phone: '03321 748946',
@@ -24,6 +52,6 @@ export default [
   L({ ...common, city: 'Rathenow', district: 'Bölkershof', site: 'boelkershof', name: 'Wertstoffhof Bölkershof', address: 'Bölkershof 8, 14712 Rathenow',
     hours: H('mo 09:00-18:00; di-fr 09:00-17:00; sa 08:00-13:00'), source_url: page('boelkershof') }),
   L({ ...common, city: 'Falkensee', site: 'wertstoffhof', name: 'Wertstoffhof Falkensee', address: 'Nauener Straße 97, 14612 Falkensee',
-    hours: H('mo 09:00-18:00; di-fr 09:00-17:00; sa 08:00-13:00'), access: 'Kostenfreie Annahme für private Haushalte aus dem Landkreis Havelland; haushaltsübliche Mengen.',
+    hours: H('mo 09:00-18:00; di-fr 09:00-17:00; sa 08:00-13:00'), access: 'Kostenfreie Annahme für private Haushalte aus dem Landkreis Havelland; haushaltsübliche Mengen.', limits: 'Alle Abfallarten nur in haushaltsüblichen Mengen.', none: ['exceptions', 'holidays'],
     source_url: page('index.php?page_id=544') }),
 ];

@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Vorpommern-Greifswald: VEVG (Ver- und Entsorgungsgesellschaft des Landkreises) lists 17 Wertstoffhöfe, one page each. Read 2026-12-07.
 const u = (p) => `https://www.vevg-karlsburg.de/${p}.html`;
 const W = { from: '11-01', to: '02-28' };   // "1.11. bis 28.02." (hours = 1.03.–31.10.)
@@ -13,8 +13,47 @@ const common = {
   limits: 'Grünabfälle bis 2 m³ pro Tag (Astdurchmesser max. 10 cm); Sperrmüll kostenlos bis 5 m³.',
   notes: ['Wenn die Container voll sind, kann die Annahme verweigert werden.'],
   exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }),
+  fees_year: 2026,
+  access: 'Kostenlose Annahme von Sperrmüll für Haushalte, die an die Abfallentsorgung des Landkreises Vorpommern-Greifswald angeschlossen sind.',
+  none: ['payment', 'holidays'], checked_at: '2026-12-18',
 };
-const hof = (p, r) => L({ ...common, fees_source_url: u(p), exceptions_source_url: u(p), source_url: u(p), ...r });
+// Round 8: Annahme- und Preislisten je Hof (Preisliste 01.01.2026 auf der jeweiligen Hof-Seite).
+const P = {
+  tuinafval: 'bis 2 m³ pro Tag kostenlos (Äste max. 10 cm, keine Speisereste), darüber € 11,00 pro m³',
+  pmd: 'kostenlos', papier: 'kostenlos', glas: 'kostenlos (kein Fensterglas)', metaal: 'kostenlos',
+  'grof-restafval': 'bis 5 m³ kostenlos (inkl. Haushaltsgeräte)', 'koel-vries': 'kostenlos (mit dem Sperrmüll bis 5 m³)',
+  elektrisch: 'kostenlos', kca: 'kostenlos, Gebinde max. 20 kg bzw. 30 l', cd: 'kostenlos', textiel: 'kostenlos',
+  zonnepanelen: 'aus Privathaushalten kostenlos', batterijen: 'kostenlos (keine Kfz-Batterien)',
+  restafval: '€ 75,00 pro m³', puin: 'Beton, Ziegel, Fliesen, Keramik: € 70,00 pro m³', 'bouw-sloopafval': '€ 85,00 pro m³',
+  hout: 'A I–A III (nicht aus Sperrmüll) € 85,00 pro m³', piepschuim: 'Baustyropor € 85,00 pro m³', 'c-hout': '€ 135,00 pro m³',
+  asbest: 'nur im Big Bag verpackt € 165,00 pro m³, einzelne Platte € 7,50', dakleer: 'Teer- und Bitumenpappe € 450,00 pro m³',
+  mineralwolle: 'nur im Big Bag verpackt € 80,00 pro m³', banden: 'Pkw-Reifen ohne Felge € 3,50, mit Felge € 7,00',
+};
+const rem = 'bei REMONDIS auf dem Gelände (Mo, Mi 08:00–15:30, Fr 08:00–14:00 Uhr), Preise dort erfragen';
+const base = ['tuinafval', 'pmd', 'papier', 'glas', 'grof-restafval', 'koel-vries', 'metaal'];
+const bau = ['restafval', 'puin', 'bouw-sloopafval', 'hout'];
+const voll = [...base, 'elektrisch', 'textiel', ...bau, 'piepschuim', 'c-hout', 'asbest', 'dakleer', 'mineralwolle', 'banden'];
+const acc = (keys, extra = {}) => A({ ...Object.fromEntries(keys.map((k) => [k, P[k]])), ...extra });
+const ACC = {
+  'wertstoffhof-anklam': acc([...voll, 'kca', 'cd', 'zonnepanelen'], { batterijen: 'kostenlos, auch Kfz-Batterien (ohne Pfandrückerstattung)' }),
+  'wertstoffhof-ducherow': acc([...base, 'elektrisch', 'textiel', 'batterijen', 'restafval', 'bouw-sloopafval', 'hout', 'banden']),
+  'wertstoffhof-greifswald-eckhardsberg-uhgw': acc([...base, 'elektrisch', 'kca', 'restafval'], { folie: 'Kunststofffolien (keine Verpackungen) ' + rem, hout: rem, asbest: rem, dakleer: 'Teerpappe ' + rem, mineralwolle: rem }),
+  'wertstoffhof-greifswald-ladebower-chaussee-uhgw': acc(base),
+  'wertstoffhof-guetzkow': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau]),
+  'wertstoffhof-helmshagen': acc([...base, 'elektrisch', 'textiel', ...bau]),
+  'wertstoffhof-jatznick': acc(['tuinafval', 'pmd', 'papier', 'glas', 'metaal', 'textiel', ...bau], { 'grof-restafval': 'bis 5 m³ kostenlos' }),
+  'wertstoffhof-kemnitz': acc([...voll, 'zonnepanelen', 'batterijen']),
+  'wertstoffhof-loecknitz': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau, 'banden']),
+  'wertstoffhof-loitz': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau, 'piepschuim', 'banden']),
+  'wertstoffhof-neppermin': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau, 'piepschuim', 'asbest', 'dakleer', 'mineralwolle', 'banden']),
+  'wertstoffhof-pasewalk': acc([...voll, 'cd', 'zonnepanelen'], { batterijen: 'kostenlos, auch Kfz-Batterien (ohne Pfandrückerstattung)' }),
+  'wertstoffhof-strasburg': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau, 'banden']),
+  'wertstoffhof-torgelow': acc([...base, 'elektrisch', 'textiel', 'batterijen', ...bau, 'banden']),
+  'wertstoffhof-ueckermuende': acc([...base, 'elektrisch', 'restafval', 'puin', 'bouw-sloopafval', 'banden'], { hout: 'A I–A III (nicht aus Sperrmüll) € 85,00 pro m³; weiteres Altholz ' + rem, folie: 'Kunststofffolien (keine Verpackungen) ' + rem, asbest: rem, dakleer: 'Teerpappe ' + rem, mineralwolle: rem }),
+  'wertstoffhof-wolgast': acc([...voll, 'cd', 'zonnepanelen', 'batterijen']),
+  'wertstoffhof-zinnowitz': acc([...base, 'elektrisch', 'cd', 'textiel', 'batterijen', ...bau, 'piepschuim', 'c-hout', 'mineralwolle', 'banden']),
+};
+const hof = (p, r) => L({ ...common, fees_source_url: u(p), exceptions_source_url: u(p), source_url: u(p), accepts: ACC[p], ...r });
 const lunch = 'Mittagspause 12:00–12:30 Uhr.';
 const evenSa = (t) => `Zusätzlich samstags ${t} Uhr, nur in geraden Kalenderwochen.`;
 const oddSa = (t) => `Zusätzlich samstags ${t} Uhr, nur in ungeraden Kalenderwochen.`;

@@ -1,9 +1,9 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Landkreis Rostock, Eigenbetrieb Abfallwirtschaft (abfall-lro.de). Hours/list: Wertstoffhöfe page; street addresses: Flyer Wertstoffhöfe (Stand 12/2019, still linked on the page, no postcodes given).
 const src = 'https://www.abfall-lro.de/de/wertstoffhof-wertstoffe/wertstoffhoefe.php';
 
 const common = {
-  checked_at: '2026-12-16', kreis: '13072', operator: 'Landkreis Rostock, Eigenbetrieb Abfallwirtschaft', appointment: 'none',
+  checked_at: '2026-12-18', kreis: '13072', operator: 'Landkreis Rostock, Eigenbetrieb Abfallwirtschaft', appointment: 'none',
   hours: H('di-fr 12:00-18:00; sa 09:00-15:00'),
   hours_note: 'Montag geschlossen. Annahmeschluss 15 Minuten vor Ende der Öffnungszeit.',
   access: 'Für private Haushalte aus dem Landkreis. Anlieferung mit persönlicher, kostenloser Wertstoffhof-Nutzerkarte; wer noch keine hat, erhält sie beim nächsten Besuch gegen Vorlage eines gültigen Ausweises. Gewerbe, Vereine u. ä. nur mit eigener Nutzerkarte und nur Abfälle, die nicht aus der gewerblichen Tätigkeit stammen.',
@@ -18,6 +18,14 @@ const common = {
   payment: 'Keine Zahlung vor Ort; Gebühren werden per Bescheid festgesetzt.',
   limits: 'Pro Anlieferung ca. 1 m³, Sonderabfälle ca. 10 kg; Einzelstücke max. 2,00 x 1,00 x 0,75 m und 25 kg.',
   hazardous: true,
+  accepts: A({
+    'bouw-sloopafval': 'Baustellenabfall (auch Dispersionsfarbe) 82,97 €/m³', puin: '65,08 €/m³', tuinafval: 'Grüngut 16,37 €/m³', restafval: '70,05 €/m³',
+    textiel: 'nur gut erhalten, gebührenfrei', metaal: 'gebührenfrei', cd: 'gebührenfrei', elektrisch: 'gebührenfrei', glas: 'Flaschen und Gläser gebührenfrei',
+    batterijen: 'nur Gerätebatterien, keine Starterbatterien', 'harde-kunststof': 'nur aus Restabfall bzw. Sperrmüll, gebührenfrei', pmd: 'gebührenfrei',
+    kurk: 'Naturkork gebührenfrei', papier: 'gebührenfrei', kca: 'Sonderabfälle gebührenfrei (ca. 10 kg pro Anlieferung)', 'grof-restafval': 'gebührenfrei', cartridges: 'gebührenfrei',
+  }),
+  not_accepted: ['asbest', 'dakleer', 'mineralwolle', 'altolie', 'gft'],
+  none: ['exceptions', 'holidays'],
   notes: [
     'Nicht angenommen: Asbest, teerhaltige Abfälle, Mineralwolle, Baustyropor/HBCD-Dämmung, Kfz-Teile und Betriebsmittel, Küchenabfälle, nicht gekennzeichnete Abfälle.',
     'Keine Starterbatterien.',

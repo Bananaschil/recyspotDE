@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // AWU Abfallwirtschafts-Union Oberhavel GmbH (beauftragter Dritter des Landkreises Oberhavel): Recyclinghöfe Germendorf und Gransee.
 const src = 'https://www.awu-oberhavel.de/fuer-gewerbe-privat/zusatzinfos/recyclinghoefe/';
 const gs = 'https://www.oberhavel.de/media/custom/2244_112794_1.PDF?1765432847';
@@ -26,11 +26,23 @@ const common = {
   ],
   fees_source_url: gs,
   payment: 'Bar oder EC-Karte',
-  limits: 'Sperrmüll bis 2 m³ pro Abgabe; Gartenabfälle bis 4 m³ je Anlieferung; Gewerbe max. 100 kg pro Anlieferung.',
+  limits: 'Sperrmüll bis 2 m³ pro Abgabe; Gartenabfälle bis 4 m³ je Anlieferung; Gewerbe max. 100 kg pro Anlieferung; nur Fahrzeuge bis 7,5 t zulässiges Gesamtgewicht.',
   notes: ['Dachpappe nur in Big-Bags oder bis 50 kg in Folie verpackt; Mineralwolle nur in Big-Bags oder bis 0,3 m³ in Folie verpackt.', 'Big-Bags vor Ort erhältlich (Dachpappe 10,00 €, Mineralwolle 12,00 €).'],
   phone: '03304 376-0',
-  exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }),
-  exceptions_source_url: 'https://www.awu-oberhavel.de/fileadmin/downloads/abfallkalender_2026.pdf',
+  exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-12-24': 0, '2027-12-31': 0 }),
+  exceptions_source_url: 'https://www.awu-oberhavel.de/fileadmin/downloads/abfallkalender_2027.pdf',
+  accepts: A({
+    elektrisch: 'kostenlos', metaal: 'Schrott/Altmetalle kostenlos', batterijen: 'kostenlos', papier: 'kostenlos', lampen: 'kostenlos', textiel: 'kostenlos',
+    'grof-restafval': 'aus privaten Haushalten bis 2 m³ kostenlos (Modellversuch bis 31.12.2027)',
+    banden: 'unter 40 kg 6,90 €; ab 40 kg 0,23 € pro kg', hout: 'Altholz A III: unter 40 kg 2,70 €; ab 40 kg 0,09 € pro kg', 'c-hout': 'Altholz A IV: unter 40 kg 4,80 €; ab 40 kg 0,16 € pro kg',
+    asbest: 'nur verpackt; unter 40 kg 5,30 €; ab 40 kg 0,18 € pro kg', puin: 'mineralische Bauabfälle: unter 40 kg 1,70 €; ab 40 kg 0,06 € pro kg',
+    grond: 'Boden und Steine: unter 40 kg 1,80 €; ab 40 kg 0,06 € pro kg', dakleer: 'nur in Big-Bags oder bis 50 kg in Folie; unter 40 kg 29,40 €; ab 40 kg 0,98 € pro kg',
+    gips: 'Gipskarton: unter 40 kg 4,20 €; ab 40 kg 0,14 € pro kg', mineralwolle: 'nur in Big-Bags oder bis 0,3 m³ in Folie; unter 40 kg 7,50 €; ab 40 kg 0,25 € pro kg',
+    restafval: 'Beseitigungsabfälle: unter 40 kg 5,40 €; ab 40 kg 0,18 € pro kg', 'bouw-sloopafval': 'gemischte Abfälle: unter 40 kg 5,40 €; ab 40 kg 0,18 € pro kg',
+    tuinafval: 'bis 4 m³; unter 40 kg 2,40 €; ab 40 kg 0,08 € pro kg', piepschuim: 'Styropor 11,10 €, Styrodur 21,70 € je angefangene 0,1 m³',
+  }),
+  accepts_source_url: gs,
+  none: ['holidays'], checked_at: '2026-12-18',
   source_url: src,
 };
 export default [
