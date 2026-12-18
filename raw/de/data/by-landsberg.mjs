@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Landsberg am Lech (09181). Source: Abfallplus-Widget "Öffnungszeiten und Standorte" on abfallberatung-landsberg.de
 // (only visible after the cookie category "Abfallplus"); hours read from the widget calendar for weeks 51/2026 to 4/2027.
 const page = 'https://www.abfallberatung-landsberg.de/unsichtbar/oeffnungszeiten-standorte/?awk-widget=places&awk-id=';
@@ -13,9 +13,27 @@ const common = {
   fees_source_url: wsUrl,
   hours_note: 'Am 24.12. (Heiligabend) und 31.12. (Silvester) geschlossen.',
   exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-06': 0 }),
-  checked_at: '2026-12-16',
+  checked_at: '2026-12-18',
+  // Round 8 (2026-12-18): Wertstoffe page: "in haushaltsüblichen Mengen möglich und kostenlos"; contact = Abfallberatung des Landkreises.
+  appointment: 'none', phone: '08191 129-1495', limits: 'Wertstoffe in haushaltsüblichen Mengen.',
+  none: ['payment', 'access', 'holidays'],
 };
-const hof = (id, o) => L({ ...common, notes: [small, 'Kein Sperrmüll; Sperrmüll kann am Abfallwirtschaftszentrum Hofstetten angeliefert werden.'], source_url: page + id, exceptions_source_url: page + id, ...o });
+// accepted streams derived from the per-Hof notes (lists from the Landkreis widget / Wertstoffe page)
+const KW = [[/Papier/, 'papier', ''], [/Altmetall/, 'metaal', ''], [/Grüngut/, 'tuinafval', ''], [/Gerätebatterien bis 500 g/, 'batterijen', 'Gerätebatterien bis 500 g'],
+  [/Gerätebatterien(?! bis)/, 'batterijen', 'Gerätebatterien'], [/Altglas/, 'glas', ''], [/Alttextilien/, 'textiel', ''], [/Speisefett/, 'frituurvet', ''],
+  [/Elektronikschrott|Elektroschrott/, 'elektrisch', ''], [/Kühlgeräte/, 'koel-vries', ''], [/Leuchtstoffröhren/, 'lampen', ''], [/Tonerkartuschen/, 'cartridges', ''],
+  [/CDs/, 'cd', ''], [/Flachglas/, 'vlakglas', ''], [/Hartkunststoffe/, 'harde-kunststof', '']];
+const accOf = (notes) => {
+  const t = notes.filter((n) => /^Angenommen|^Zentrale|Außerdem/.test(n)).join(' ');
+  const o = {};
+  for (const [re, k, v] of KW) if (re.test(t) && !(k in o)) o[k] = v || 'kostenlos';
+  return A(o);
+};
+const hof = (id, o) => {
+  const notes = o.notes || [small, 'Kein Sperrmüll; Sperrmüll kann am Abfallwirtschaftszentrum Hofstetten angeliefert werden.'];
+  const nos = notes.some((n) => /Kein Sperrmüll|Sperrmüll und Altholz werden .* nicht/.test(n)) ? ['grof-restafval'] : [];
+  return L({ ...common, notes, accepts: accOf(notes), not_accepted: nos, source_url: page + id, exceptions_source_url: page + id, ...o });
+};
 
 export default [
   hof('4715', {
@@ -38,6 +56,8 @@ export default [
       { item: 'Asbestzementabfälle (nur in Big Bags)', price: '290,00 € pro t, Mindestgebühr 11,60 €' },
     ],
     fees_source_url: awz,
+    accepts: A({ 'grof-restafval': 'kostenlos, wenn im Landkreis angefallen', papier: 'kostenlos', metaal: 'kostenlos', glas: 'kostenlos', textiel: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', vlakglas: '', 'harde-kunststof': '', batterijen: 'auch Kfz-Batterien und E-Bike-Akkus', kca: 'haushaltsübliche Mengen kostenlos (Do, Fr und 1./2. Samstag im Monat)', tuinafval: 'bis 5 m³ pro Grundstück und Jahr kostenlos (Privathaushalte)', hout: '€ 95,00 pro t, Mindestgebühr € 3,80', puin: '€ 200,00 pro t, Mindestgebühr € 8,00', 'bouw-sloopafval': 'Baustellenabfälle', restafval: '€ 325,00 pro t, Mindestgebühr € 13,00', mineralwolle: '€ 430,00 pro t, Mindestgebühr € 17,20', asbest: 'nur in Big Bags: € 290,00 pro t, Mindestgebühr € 11,60' }),
+    not_accepted: ['altolie', 'banden'], limits: 'Gartenabfälle bis 5 m³ pro Grundstück und Jahr kostenlos; Wertstoffe in haushaltsüblichen Mengen. Mindestgebühr für Anlieferungen unter 40 kg.',
     notes: [
       'Zentrale Entsorgungseinrichtung des Landkreises: Sperrmüll, Wertstoffe, Elektroschrott, Kühlgeräte, Flachglas, Hartkunststoffe, KFZ-Batterien, Problemstoffe, Bauschutt und Baustellenabfälle, Restmüll.',
       'Mindestgebühr gilt für Anlieferungen bis 40 kg.',
@@ -54,6 +74,7 @@ export default [
     notes: [
       elektro + ' Außerdem Flachglas und Autobatterien.',
       'Sperrmüll und Altholz werden in Kaufering nicht angenommen.',
+      'Wurzelstöcke über 15 cm Durchmesser nur hier (über den privaten Entsorger, kostenpflichtig).',
       'Von den Problemstoffen nur Trockenbatterien, Leuchtstoffröhren/Energiesparlampen und KFZ-Batterien.',
     ],
     lat: 48.07666, lng: 10.870607,

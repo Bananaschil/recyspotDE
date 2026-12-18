@@ -1,7 +1,7 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 const common = {appointment: 'none'};
 const hof = (r) => L({ ...common, source_url: 'https://www.abfall.landkreis-rosenheim.de/sammelstellen.html', ...r });
-export default [
+const LIST = [
   hof({ kreis: '09187', city: 'Albaching', site: 'wertstoffhof', name: 'Wertstoffhof Albaching', operator: 'Landkreis Rosenheim (Kreislaufwirtschaft)', address: 'Dieberg 1 A, Albaching', hours: H('do,fr 16:00-18:00; sa 10:00-13:00'), alt_hours: [{ label: '1. April bis 31. Oktober', hours: H('do,fr 17:00-19:00; sa 10:00-13:00'), period: {from: '04-01',to: '10-31'} }], phone: '08076-8879900', exceptions: X({'2026-12-24':0,'2026-12-31':0}), exceptions_source_url: 'https://www.abfall.landkreis-rosenheim.de/sammelstellen.html', lat: 48.106978, lng: 12.118726, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Altreifen, Altholz, Sperrmüll.'] }),
   hof({ kreis: '09187', city: 'Amerang', site: 'wertstoffhof', name: 'Wertstoffhof Amerang', operator: 'Landkreis Rosenheim (Kreislaufwirtschaft)', address: 'Wasserburger Straße 76, Amerang', hours: H('di,fr 07:00-10:00; mi 15:00-17:00; sa 08:00-11:00'), phone: '08075 / 599', exceptions: X({'2026-12-24':0,'2026-12-31':0}), exceptions_source_url: 'https://www.abfall.landkreis-rosenheim.de/sammelstellen.html', lat: 47.997869, lng: 12.308244, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Altreifen, Altholz, Sperrmüll.'] }),
   hof({ kreis: '09187', city: 'Aschau im Chiemgau', site: 'wertstoffhof', name: 'Wertstoffhof Aschau im Chiemgau', operator: 'Landkreis Rosenheim (Kreislaufwirtschaft)', address: 'Am Hofbichl 3, Aschau im Chiemgau', hours: H('di,do 13:00-16:30; fr 14:00-17:00; sa 09:00-12:00'), phone: '08052 / 951217', exceptions: X({'2026-12-24':0,'2026-12-31':0}), exceptions_source_url: 'https://www.abfall.landkreis-rosenheim.de/sammelstellen.html', lat: 47.766638, lng: 12.325574, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Altreifen, Altholz, Sperrmüll.'] }),
@@ -45,3 +45,16 @@ export default [
   hof({ kreis: '09187', city: 'Tuntenhausen', site: 'wertstoffhof', name: 'Wertstoffhof Tuntenhausen', operator: 'Landkreis Rosenheim (Kreislaufwirtschaft)', address: 'Sindlhauser Str. 23, Tuntenhausen', hours: H('mo 14:00-18:00; do 09:00-12:00; fr 09:00-12:00,14:00-18:00; sa 09:00-13:00'), phone: '08067 / 8818706', exceptions: X({'2026-12-24':0,'2026-12-31':0}), exceptions_source_url: 'https://www.abfall.landkreis-rosenheim.de/sammelstellen.html', lat: 47.932905, lng: 12.006833, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Altreifen, Altholz, Sperrmüll.'] }),
   hof({ kreis: '09187', city: 'Vogtareuth', site: 'wertstoffhof', name: 'Wertstoffhof Vogtareuth', operator: 'Landkreis Rosenheim (Kreislaufwirtschaft)', address: 'Mitterweg 10, Vogtareuth', hours: H('mo 16:00-19:00; fr 09:00-12:00,16:00-19:00; sa 09:00-12:00'), phone: '08038 / 909325', lat: 47.952972, lng: 12.177089, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Altreifen, Altholz, Sperrmüll.'] }),
 ];
+// Round 8 (2026-12-18): accepts from each Hof's "Annahme u. a." list on the Landkreis Sammelstellen page (already in notes).
+// The Landkreis publishes no Wertstoffhof prices, limits or payment rules as text (Gebührensatzung PDF is a scan, Stand 2023).
+const KW = [[/Grüngut/, 'tuinafval'], [/Elektrogeräte/, 'elektrisch'], [/Altreifen/, 'banden'], [/Altholz/, 'hout'], [/Sperrmüll/, 'grof-restafval'], [/Bauschutt/, 'puin']];
+export default LIST.map((r) => {
+  const t = (r.notes || []).find((n) => n.startsWith('Annahme u. a.:')) || '';
+  const acc = {};
+  for (const part of t.replace('Annahme u. a.:', '').split(',')) for (const [re, k] of KW) if (re.test(part)) acc[k] = /2-mal im Jahr/.test(part) ? 'nur zweimal im Jahr' : '';
+  if (!Object.keys(acc).length) throw new Error('no accepts for ' + r.city);
+  const m = { ...r, accepts: A(acc), accepts_source_url: r.source_url, checked_at: '2026-12-18' };
+  const empty = (k) => !m[k] || (Array.isArray(m[k]) && !m[k].length);
+  m.none = ['fees', 'limits', 'payment', 'phone', 'access', 'exceptions', 'holidays'].filter(empty);
+  return m;
+});

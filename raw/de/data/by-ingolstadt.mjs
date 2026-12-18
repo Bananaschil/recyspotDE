@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Stadt Ingolstadt: Wertstoffhöfe der Ingolstädter Kommunalbetriebe (INKB).
 const base = 'https://www.in-kb.de/Abfall/Abfallsammelstellen/';
 const flyer = 'https://www.in-kb.de/loadDocument.phtml?FID=3855.172.1&Ext=PDF';
@@ -16,6 +16,16 @@ const common = {
   phone: '0841 305-3721',
   hours_note: 'Annahme bis 15 Minuten vor Schließung. Faschingsdienstag nur 9:00–12:00 Uhr; Sonderschließungen z. B. an Brückentagen möglich.',
   fees, fees_source_url: base + 'Wertstoffhof-Fort-Hartmann/',
+  // Round 8: "An Ostern ist der Wertstoffhof, bis auf die Feiertage, geöffnet" -> closed on Feiertage.
+  holidays: 'closed', exceptions: X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 }), exceptions_source_url: base + 'Wertstoffhof-S%C3%BCd/',
+  checked_at: '2026-12-18',
+};
+const ACC = {
+  'grof-restafval': 'kostenlos', hout: 'Möbelholz, kostenlos', tuinafval: 'Grüngut und Baumschnitt in haushaltsüblichen Mengen, kostenlos (gewerblich € 12,00 je m³)',
+  metaal: 'kostenlos', papier: 'kostenlos', puin: 'sortiert nach Ytong, Rigips, Fliesenkleber, Putz; bis 10 Liter kostenfrei, sonst € 10,00 pauschal, max. 200 Liter',
+  gips: 'Rigips sortenrein als Bauschutt (€ 10,00 pauschal über 10 Liter)', grond: 'bis 10 Liter kostenfrei, sonst € 10,00 pauschal, max. 200 Liter',
+  mineralwolle: 'Stein- und Glaswolle: bis 10 Liter kostenfrei, sonst € 10,00 pauschal', glas: 'Flaschenglas', vlakglas: 'als Bauschutt', textiel: 'kostenlos',
+  pmd: 'Gelber Sack', frituurvet: 'in Plastikbehältern', restafval: '€ 3,00 je 50 Liter',
 };
 export default [
   L({
@@ -23,6 +33,7 @@ export default [
     hours: H('mo-fr 09:00-17:00; sa 09:00-14:00'),
     alt_hours: [{ label: 'Sommer (März bis Oktober)', hours: H('mo-fr 09:00-18:00; sa 09:00-14:00'), period: { from: '03-01', to: '10-31' } }],
     notes: ['Mit Gebrauchtwarenannahme der Caritas (am Karsamstag geschlossen).'],
+    accepts: A({ kringloop: 'Gebrauchtwaren zur Weiterverwendung', ...ACC, elektrisch: 'kostenlos' }),
     source_url: base + 'Wertstoffhof-S%C3%BCd/',
   }),
   L({
@@ -30,6 +41,7 @@ export default [
     hours: H('mo-fr 09:00-17:00'),
     alt_hours: [{ label: 'Sommer (März bis Oktober)', hours: H('mo,di,do,fr 09:00-18:00; sa 09:00-13:00'), period: { from: '03-01', to: '10-31' } }],
     notes: ['Im Sommer mittwochs geschlossen, im Winter samstags geschlossen.', 'Elektroschrott steht nicht in der Annahmeliste dieses Hofs.'],
+    accepts: A(ACC),
     source_url: base + 'Wertstoffhof-Fort-Hartmann/',
   }),
   L({
@@ -41,5 +53,7 @@ export default [
     fees: [{ item: 'Gebrauchtwaren, Sperrmüll, Möbelholz, Teppiche, Elektroschrott, Altkleider, Metall, Papier', price: 'kostenlos' }],
     notes: ['Gemeinsamer Wertstoffhof von INKB und Caritas für Ingolstädter Bürger; nebenan Caritas-Gebrauchtwarenmarkt. Nur die genannten Abfälle, kein Bauschutt oder Grüngut.'],
     source_url: base + 'Wertstoffhof-Caritas-Markt/', fees_source_url: base + 'Wertstoffhof-Caritas-Markt/',
+    accepts: A({ kringloop: 'Gebrauchtwaren', 'grof-restafval': 'kostenlos', hout: 'Möbelholz, kostenlos', tapijt: 'kostenlos', elektrisch: 'kostenlos', textiel: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos' }),
+    not_accepted: ['puin', 'tuinafval'], none: ['limits'],
   }),
 ];

@@ -1,11 +1,19 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Landkreis Mühldorf a. Inn: Wertstoffhöfe der Kommunalen Abfallwirtschaft.
 // Source: "Wertstoffhof Öffnungszeiten 2026" (Stand Januar 2026), linked from the LRA Wertstoffhöfe page.
 const src = 'https://www.lra-mue.de/fileadmin/user_upload/umwelt_klimaschutz_und_energie/abfallwirtschaft/merkblaetter/oeffnungszeiten_wsh.pdf';
 const SUMMER = { from: '03-01', to: '11-30' };
 // winter = 1.12. bis Ende Februar; summer = 1.3. bis 30.11.
+// Round 8 (2026-12-18): rules from the LRA page "Abfälle & Wertstoffe".
+const AW = 'https://www.lra-mue.de/umwelt-klimaschutz-und-energie/abfallwirtschaft/abfaelle-und-wertstoffe/';
+const PAP = ['Ampfing', 'Buchbach', 'Haag i. OB', 'Maitenbeth', 'Neumarkt-Sankt Veit', 'Polling', 'Mühldorf a. Inn', 'Waldkraiburg'];
+const accOf = (city) => A({ hout: 'haushaltsübliche Menge, max. 2 m³ pro Tag', tuinafval: 'max. 2 m³ pro Tag', elektrisch: 'Elektrokleingeräte an allen Höfen; Großgeräte nur an Höfen mit Elektroschrottcontainer',
+  batterijen: 'Pole von Hochenergiebatterien abkleben', ...(PAP.includes(city) ? { papier: 'Übermengen Pappe und Kartonage (grob zerkleinert)' } : {}) });
 const w = (city, site, address, winter, summer, extra = {}) => L({
-  checked_at: '2026-12-16', kreis: '09183', city, site, name: `Wertstoffhof ${city}`, operator: 'Landratsamt Mühldorf a. Inn (Kommunale Abfallwirtschaft)',
+  accepts: accOf(city), not_accepted: ['zonnepanelen'], accepts_source_url: AW, appointment: 'none', phone: '08631 699-752',
+  limits: 'Altholz und Grüngut je max. 2 m³ pro Anlieferung und Tag; bei Überschreitung kann die Anlieferung abgewiesen werden.',
+  none: ['fees', 'payment', 'access', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18', kreis: '09183', city, site, name: `Wertstoffhof ${city}`, operator: 'Landratsamt Mühldorf a. Inn (Kommunale Abfallwirtschaft)',
   address, hours: H(winter),
   ...(summer && summer !== winter ? { alt_hours: [{ label: '1. März bis 30. November', hours: H(summer), period: SUMMER }] } : {}),
   source_url: src, ...extra,

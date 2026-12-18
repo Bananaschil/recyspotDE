@@ -1,4 +1,4 @@
-import { H, L, X } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Landkreisbetriebe Neuburg-Schrobenhausen: 21 Wertstoffhöfe. Hours + coordinates from the official AWIDO app (embedded on landkreisbetriebe.de/oeffnungszeiten.html).
 const src = 'https://www.landkreisbetriebe.de/oeffnungszeiten.html';
 const pdf = 'https://www.landkreisbetriebe.de/files/lkb/dokumente/Merkblaetter/WSTH%20%C3%96ffnungszeiten_15.10.2025.pdf';
@@ -9,6 +9,23 @@ const common = {
   hours_note: 'Kurzfristige Schließungen werden auf landkreisbetriebe.de und in der Landkreisbetriebe-App bekanntgegeben.',
   exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }),
   exceptions_source_url: pdf,
+  // Round 8 (2026-12-18): Wertstoffhof fees and rules from the LKB "Preise und Gebühren" and "Sperrmüll" pages.
+  accepts: A({ 'grof-restafval': 'nur Privathaushalte, max. 1 m³ pro Öffnungstag', puin: 'mineralischer Bauschutt: 50 Liter frei, je weitere angefangene 50 Liter € 5,00, max. 200 Liter',
+    'c-hout': 'Altholz A IV aus Bau-/Außenbereich: € 3,00 je angefangene 100 Liter, max. 1 m³', restafval: '€ 5,00 je 60 Liter (auch Tapeten)',
+    tuinafval: 'Baum- und Strauchschnitt sortenrein bis 3 m³ kostenfrei; übrige Gartenabfälle 1 m³ frei, dann € 12,00 je m³', gips: 'als brennbarer Kleinmengen-Abfall: € 3,00 je angefangene 100 Liter',
+    dakleer: '€ 3,00 je angefangene 100 Liter', folie: 'Baufolien: € 3,00 je angefangene 100 Liter', glas: '', papier: '', textiel: 'Altkleider', metaal: 'Schrott', elektrisch: '' }),
+  accepts_source_url: 'https://www.landkreisbetriebe.de/entsorgung/preise-und-gebuehren.html',
+  fees: [
+    { item: 'Restmüll, Tapeten', price: '€ 5,00 je 60 Liter' }, { item: 'Altholz A IV (Bau-/Außenbereich)', price: '€ 3,00 je angefangene 100 Liter (bis 1 m³)' },
+    { item: 'Mineralischer Bauschutt', price: '50 Liter frei, je weitere angefangene 50 Liter € 5,00 (bis 200 Liter)' },
+    { item: 'Baum- und Strauchschnitt sortenrein (privat, bis 3 m³)', price: 'kostenfrei' }, { item: 'Übrige Gartenabfälle', price: '1 m³ frei (privat), dann € 12,00 je angefangenen m³' },
+    { item: 'Sonstige brennbare Kleinmengen (Gipskarton, Dachpappe, Baufolien u. a., bis 1 m³)', price: '€ 3,00 je angefangene 100 Liter' }, { item: 'Sperrmüll (privat, bis 1 m³ pro Öffnungstag)', price: 'kostenlos' },
+  ],
+  fees_source_url: 'https://www.landkreisbetriebe.de/entsorgung/preise-und-gebuehren.html',
+  limits: 'Freimengen gelten pro Öffnungstag; bei Überschreitung keine Teilabladung. Sperrmüll max. 1 m³, Bauschutt max. 200 Liter, Altholz A IV max. 1 m³, Gartenabfälle max. 3 m³.',
+  payment: 'Bar (keine Scheine über 50 Euro); bei unbarer Zahlung unter 50 Euro zusätzlich € 5,00 Bearbeitungsgebühr.',
+  access: 'Sperrmüll und Freimengen nur für Privathaushalte.',
+  none: ['phone', 'holidays'], checked_at: '2026-12-18',
 };
 const summer = (h) => [{ label: 'April bis November', hours: H(h), period: { from: '04-01', to: '11-30' } }];
 const w = (city, district, site, address, hours, lat, lng, extra = {}) => L({

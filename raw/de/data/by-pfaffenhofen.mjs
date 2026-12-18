@@ -1,4 +1,4 @@
-import { H, L, X } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Landkreis Pfaffenhofen a.d.Ilm: 20 Wertstoffhöfe (one per Gemeinde, two in the Stadt Pfaffenhofen; AWP Abfallbericht 2025).
 // The AWP list (awp-paf.de/abfall/entsorgungseinrichtungen/) only loads after cookie consent; it embeds the AWP portal
 // (abfuhrtermine.awp-paf.de, PORTAL below), which is readable directly and gives the full-year opening hours per Hof
@@ -9,16 +9,30 @@ const AWP = 'Abfallwirtschaftsbetrieb des Landkreises Pfaffenhofen a.d.Ilm (AWP)
 const PORTAL = (id) => `https://abfuhrtermine.awp-paf.de/WasteManagementPfaffenhofen/WasteManagementServlet?SubmitAction=Entsein&InFrameMode=TRUE&prefill_serviceid=${id}`;
 const OPV = '[quelle] Betreiber auf keiner offiziellen Seite genannt (Gemeinde-Wertstoffhof angenommen; die AWP führt ihn unter ihren Entsorgungseinrichtungen).';
 const WINTER = { wintertime: true, offset_days: 0 };
+// Round 8 (2026-12-18): AWP "Abfall- und Entsorgungsgebühren 01/2026" (Selbstanlieferung an den Wertstoffhöfen) and the AWP Bauschutt flyer (Stand 11/24).
+const FEESRC = 'https://www.awp-paf.de/media/18929/abfall-und-entsorgungsgebuehren-01_2026.pdf';
+const R8 = {
+  accepts: A({ glas: 'Verpackungsglas, gebührenfrei', metaal: 'haushaltsübliche Menge bis 2 m³, gebührenfrei', 'grof-restafval': 'haushaltsübliche Menge bis 2 m³, gebührenfrei',
+    hout: 'Möbelholz, bis 2 m³ gebührenfrei', tuinafval: 'haushaltsübliche Menge, gebührenfrei', elektrisch: 'gebührenfrei', papier: 'Papier und Kartonagen',
+    puin: 'nur Kleinmengen aus Privathaushalten (Fliesen, Ziegel, Steine, Keramik, Mörtel, Beton): max. 100 Liter pro Öffnungstag, gebührenfrei' }),
+  not_accepted: ['asbest', 'mineralwolle', 'gips', 'piepschuim'],
+  accepts_source_url: FEESRC, fees_source_url: FEESRC, fees_year: 2026,
+  fees: [{ item: 'Altmetall, Sperrmüll, Möbelholz (haushaltsübliche Menge bis 2 m³)', price: 'gebührenfrei' }, { item: 'Gartenabfälle (haushaltsübliche Menge)', price: 'gebührenfrei' },
+    { item: 'Elektro- und Elektronikschrott, Verpackungsglas', price: 'gebührenfrei' }, { item: 'Bauschutt (max. 100 Liter)', price: 'gebührenfrei' }, { item: 'Restabfallsack 70 l (Verkauf)', price: '€ 6,00 pro Stück' }],
+  limits: 'Altmetall, Sperrmüll und Möbelholz bis 2 m³; Bauschutt max. eine Schubkarrenladung (100 Liter) pro Öffnungstag, nur aus Privathaushalten.',
+  access: 'Nur für Abfälle aus dem Landkreis Pfaffenhofen a.d.Ilm (Haushalte und Kleingewerbe).',
+};
 const w = (city, site, operator, address, hours, src, extra = {}) => L({
-  checked_at: '2026-12-16', kreis: '09186', city, site, name: `Wertstoffhof ${city}`, operator,
+  ...R8, checked_at: '2026-12-18', kreis: '09186', city, site, name: `Wertstoffhof ${city}`, operator,
   address, appointment: 'none', hours: H(hours), source_url: src, ...extra,
+  none: ['payment', ...(extra.phone ? [] : ['phone']), ...(extra.exceptions ? [] : ['exceptions']), ...(extra.holidays ? [] : ['holidays'])],
 });
 const alt = (label, hours, from, to) => ({ alt_hours: [{ label, hours: H(hours), period: { from, to } }] });
 // Höfe added 2026-12-16 from the AWP list; full-year hours confirmed in the AWP portal on 2026-12-18
 // ("Dec 24, 31 off; PH off").
 const AWPX = { '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-06': 0 };
 const wa = (city, site, id, address, phone, hours, extra = {}) => w(city, site, AWP, address, hours, PORTAL(id),
-  { phone, checked_at: '2026-12-18', exceptions: X(AWPX), exceptions_source_url: PORTAL(id), ...extra });
+  { phone, checked_at: '2026-12-18', exceptions: X(AWPX), exceptions_source_url: PORTAL(id), holidays: 'closed', ...extra });
 export default [
   w('Pfaffenhofen a.d.Ilm', 'martin-binder-ring', AWP, 'Martin-Binder-Ring 4, 85276 Pfaffenhofen a. d. Ilm',
     'mo 16:00-18:00; di 09:00-12:00; do 16:00-18:00; fr 14:00-18:00; sa 09:00-14:00', 'https://pfaffenhofen.de/artikel/wertstoffhoefe/',

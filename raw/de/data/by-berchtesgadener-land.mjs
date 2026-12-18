@@ -1,7 +1,7 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A, WASTE } from '../lib.mjs';
 const common = {appointment: 'none'};
 const hof = (r) => L({ ...common, source_url: 'https://awido.cubefour.de/Customer/bgl/v3/Recycling.aspx', ...r });
-export default [
+const LIST = [
   hof({ kreis: '09172', city: 'Ainring', site: 'wertstoffhof', name: 'Wertstoffhof Ainring-Mitterfelden', operator: 'Landkreis Berchtesgadener Land (Abfallwirtschaft)', address: 'Gewerbestraße 30, Ainring', hours: H('mi 13:00-17:00; sa 09:00-12:00'), alt_hours: [{ label: '1. April bis 31. Oktober', hours: H('mi 14:00-18:00; fr 09:00-12:00,14:00-18:00; sa 09:00-12:00'), period: {from: '04-01',to: '10-31'} }], phone: '+49 8651 773 123', lat: 47.818445, lng: 12.959723, notes: ['Annahme u. a.: Elektrogeräte, Grüngut.'], district: 'Mitterfelden' }),
   hof({ kreis: '09172', city: 'Anger', site: 'wertstoffhof', name: 'Wertstoffhof Anger-Aufham', operator: 'Landkreis Berchtesgadener Land (Abfallwirtschaft)', address: 'Angerstraße 35, Anger-Aufham', hours: H('di 15:00-18:00; sa 09:00-12:00'), phone: '+49 8651 773 123', lat: 47.78914, lng: 12.865178, notes: ['Annahme u. a.: Bauschutt, Elektrogeräte, Grüngut.'], district: 'Aufham' }),
   hof({ kreis: '09172', city: 'Bad Reichenhall', site: 'wertstoffhof', name: 'Wertstoffhof Bad Reichenhall', operator: 'Landkreis Berchtesgadener Land (Abfallwirtschaft)', address: 'Loferer Str. 14 (Anfahrt über B 20 und Festplatz), Bad Reichenhall', hours: H('mo,sa 08:00-13:00; di,mi,fr 08:00-13:00,14:00-17:00; do 08:00-13:00,14:00-18:00'), phone: '+49 8651 71280', lat: 47.716527, lng: 12.876731, notes: ['Annahme u. a.: Grüngut, Elektrogeräte, Bauschutt.'] }),
@@ -18,3 +18,42 @@ export default [
   hof({ kreis: '09172', city: 'Schönau a.Königssee', site: 'wertstoffhof', name: 'Wertstoffhof Schönau a. Königssee (Maltan)', operator: 'Firma Maltan (im Auftrag des Landkreises Berchtesgadener Land)', address: 'Brandweg 13, 83471 Schönau am Königssee', hours: H('mo,di,do,fr 08:00-12:00,14:00-16:00; mi 08:00-12:00,14:00-17:00; sa 09:00-11:00'), phone: '+49 8652 4049', lat: 47.612949, lng: 12.949402, notes: ['Annahme u. a.: Bauschutt, Elektrogeräte, Grüngut.'] }),
   hof({ kreis: '09172', city: 'Teisendorf', site: 'wertstoffhof', name: 'Wertstoffhof Teisendorf', operator: 'Landkreis Berchtesgadener Land (Abfallwirtschaft)', address: 'Amtmannfeld, Teisendorf', hours: H('do,fr 14:00-17:00; sa 09:00-12:00'), alt_hours: [{ label: '1. April bis 31. Oktober', hours: H('do,fr 13:00-17:00; sa 09:00-12:00'), period: {from: '04-01',to: '10-31'} }], phone: '+49 8651 773 123', lat: 47.84809, lng: 12.815029, notes: ['Annahme u. a.: Bauschutt, Elektrogeräte, Grüngut.'] }),
 ];
+// Round 8 (2026-12-18): accepted items per Hof from the AWIDO detail view ("Gebührenfreie Annahme" / "Annahme gegen Gebühr";
+// the portal names no amounts). Limits only where the detail view states them.
+const ACC = {
+  'Ainring|wertstoffhof': { papier: '', pmd: '', cartridges: '', cd: '', elektrisch: '', metaal: '', frituurvet: '', tuinafval: '', batterijen: '', glas: '', lampen: '' },
+  'Anger|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '', frituurvet: '' },
+  'Bad Reichenhall|wertstoffhof': { papier: '', glas: '', piepschuim: '', pmd: 'Gelbe Säcke max. 5 Stück; Alu und Weißblech', textiel: '', metaal: '', tuinafval: '', frituurvet: '', cd: '', elektrisch: '', batterijen: '', kurk: '', puin: '', banden: 'gegen Gebühr', hout: 'gegen Gebühr', 'grof-restafval': 'gegen Gebühr, Kleinmenge bis 120 kg' },
+  'Bayerisch Gmain|wertstoffhof': { papier: '', pmd: '', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '' },
+  'Berchtesgaden|wertstoffhof': { papier: '', pmd: '', cartridges: '', cd: '', elektrisch: '', metaal: '', batterijen: '', glas: '', lampen: '' },
+  'Bischofswiesen|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', 'koel-vries': '', vlakglas: '', 'grof-restafval': 'gegen Gebühr', glas: '', lampen: '', restafval: 'gegen Gebühr', asbest: 'gegen Gebühr, nur nach Anmeldung', mineralwolle: 'gegen Gebühr, nur nach Anmeldung', 'bouw-sloopafval': 'gegen Gebühr, nur nach Anmeldung' },
+  'Freilassing|pletschacher': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', 'koel-vries': '', frituurvet: '', vlakglas: '', glas: '', lampen: '' },
+  'Freilassing|umladestation-hofham': { 'grof-restafval': 'gegen Gebühr', restafval: 'gegen Gebühr' },
+  'Laufen|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', 'koel-vries': '', glas: '', lampen: '' },
+  'Marktschellenberg|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '', hout: 'gegen Gebühr, Kleinmenge bis 120 kg', 'grof-restafval': 'gegen Gebühr, Kleinmenge bis 120 kg' },
+  'Piding|wertstoffhof': { papier: '', pmd: '', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '' },
+  'Saaldorf-Surheim|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '', frituurvet: '' },
+  'Schneizlreuth|wertstoffhof': { papier: '', pmd: '', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', glas: '', lampen: '' },
+  'Schönau a.Königssee|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', 'koel-vries': '', glas: '', lampen: '' },
+  'Teisendorf|wertstoffhof': { papier: '', pmd: '', puin: 'haushaltsübliche Menge', cartridges: '', cd: '', elektrisch: '', metaal: '', tuinafval: '', batterijen: '', frituurvet: '', glas: '', lampen: '' },
+};
+const LIMITS = {
+  'Bad Reichenhall|wertstoffhof': 'Nur haushaltsübliche Mengen; Sperrmüll als Kleinmenge bis max. 120 kg.',
+  'Marktschellenberg|wertstoffhof': 'Holzabfälle und Sperrmüll nur als Kleinmenge bis max. 120 kg; Bauschutt in haushaltsüblicher Menge.',
+};
+const NOT = { 'Bad Reichenhall|wertstoffhof': ['kca', 'altolie', 'restafval'] };
+export default LIST.map((r) => {
+  const key = r.city + '|' + r.site;
+  const acc = ACC[key];
+  if (!acc) throw new Error('no accepts for ' + key);
+  const paid = Object.entries(acc).filter(([, v]) => v.startsWith('gegen Gebühr'));
+  const fees = [...(r.fees || [])];
+  if (!fees.length) {
+    if (Object.values(acc).some((v) => !v.startsWith('gegen'))) fees.push({ item: 'Wertstoffe der Liste "Gebührenfreie Annahme"', price: 'gebührenfrei' });
+    if (paid.length) fees.push({ item: 'Annahme gegen Gebühr (' + paid.map(([k]) => WASTE[k]).join(', ') + ')', price: 'gebührenpflichtig (Betrag nicht angegeben)' });
+  }
+  const limits = r.limits || LIMITS[key] || (Object.values(acc).some((v) => /haushaltsüblich/.test(v)) ? 'Bauschutt nur in haushaltsüblicher Menge.' : undefined);
+  return { ...r, accepts: A(acc), ...(NOT[key] ? { not_accepted: NOT[key] } : {}), accepts_source_url: r.source_url, fees, fees_source_url: r.source_url,
+    ...(limits ? { limits } : {}), checked_at: '2026-12-18',
+    none: [...(limits ? [] : ['limits']), 'payment', 'access', 'exceptions', 'holidays'].filter((k) => !r[k] || (Array.isArray(r[k]) && !r[k].length)) };
+});

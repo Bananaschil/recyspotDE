@@ -1,4 +1,4 @@
-import { H, L, R, X } from '../lib.mjs';
+import { H, L, R, X, A } from '../lib.mjs';
 // Landkreis Bad Tölz-Wolfratshausen: Wertstoffhöfe ("Tölzer Konzept"), Abfallwirtschaft durch WGV Recycling GmbH / AWU.
 // Hours, addresses, notes and coordinates from the WGV AWIDO portal (Sammelstellen, Kategorie Wertstoffhof), linked from wgv-quarzbichl.de/toelzer-konzept/wertstoffhoefe/.
 // Not included: Wertstoffhof Wackersberg (Steinsäge 140) – seit 03.11.2025 wegen Baumaßnahmen auf längere Zeit geschlossen.
@@ -11,7 +11,7 @@ const w = (city, site, address, hours, lat, lng, extra = {}) => L({
   phone: '08179 933-33', lat, lng, source_url: src, ...extra,
 });
 const alt = (label, h, from, to) => ({ label, hours: H(h), period: { from, to } });
-export default [
+const LIST = [
   w('Bad Heilbrunn', 'bauhof', 'Schilcherholzweg 22 (im Bauhof), Bad Heilbrunn', 'mo 11:00-13:00; di 16:00-18:00; fr 15:00-18:00; sa 09:00-12:00', 47.750362, 11.465917,
     { hours_note: 'März bis Oktober.', alt_hours: [alt('November bis Februar', 'mo 11:00-13:00; fr 15:00-18:00; sa 09:00-12:00', '11-01', '02-28')] }),
   w('Bad Tölz', 'dietramszeller-strasse', 'Dietramszeller Str. 30 (vor dem Bauhof), Bad Tölz', 'di,mi,fr 08:00-12:00,12:30-16:30; sa 08:00-12:00', 47.763725, 11.569314,
@@ -54,3 +54,46 @@ export default [
   w('Wolfratshausen', 'geltinger-strasse', 'Geltinger Straße, Ecke Hans-Urmiller-Ring, Wolfratshausen', 'mo,di,do,fr 12:30-17:00; sa 10:00-13:00', 47.899667, 11.421705,
     { notes: ['Angenommen werden u. a. Papier, Kartons, Glas, Metallschrott, Elektrogeräte mittlerer Größe (keine Bildschirme), Lithium-Akkus aus Haushaltsgeräten, Batterien, Kleidung, Grünabfälle.'] }),
 ];
+// Round 8 (2026-12-18). Wertstoffhöfe: accepted/not accepted lists and the commercial 1 m³ rule from the WGV page "Wertstoffhöfe";
+// packaging containers only at Bad Tölz, Geretsried Malvenweg, Wolfratshausen, Kochel am See and the two Entsorgungszentren;
+// no green waste at Geretsried Malvenweg and Egling. Entsorgungszentren Quarzbichl and Am Vorberg: WGV "Preise Anlieferung von privat"
+// (gültig ab 01.08.2026) and the holiday hours on the same WGV site (24.12. bis 11:30, 31.12. bis 15:30).
+const WSH = 'https://wgv-quarzbichl.de/toelzer-konzept/wertstoffhoefe/';
+const PRICES = 'https://wgv-quarzbichl.de/gebuehrenpreise/preise-selbstanlieferung/';
+const PMD = ['Bad Tölz|dietramszeller-strasse', 'Geretsried|nord', 'Wolfratshausen|geltinger-strasse', 'Kochel am See|bauhof'];
+const NO_GREEN = ['Geretsried|nord', 'Egling|sauerlacher-strasse'];
+const MID_E = ['Geretsried|sued', 'Wolfratshausen|geltinger-strasse'];
+const wshAcc = (key) => A({ glas: 'Glasflaschen und Schraubgläser', papier: 'Papier und zerlegte Kartonagen', metaal: 'Grobschrott (keine Kfz-Teile)',
+  ...(NO_GREEN.includes(key) ? {} : { tuinafval: 'bis 1 m³' }), ...(PMD.includes(key) ? { pmd: 'Leichtverpackungen und Styroporverpackungen' } : {}),
+  elektrisch: MID_E.includes(key) ? 'auch Geräte mittlerer Größe (keine Bildschirme)' : 'nur Kleingeräte bis 30 cm', cartridges: '', cd: 'CDs/DVDs', lampen: 'Energiesparlampen, LED',
+  batterijen: 'Haushaltsbatterien und -akkus', kurk: 'Naturkork', textiel: 'Kleidung und Schuhe, sauber und verpackt' });
+const WSH_R8 = (key) => ({ accepts: wshAcc(key), accepts_source_url: WSH, not_accepted: ['harde-kunststof', 'grof-restafval', 'hout', 'bouw-sloopafval', 'kca'],
+  access: 'Privathaushalte; Gewerbebetriebe nur, wenn die Gesamtmenge aller Wertstoffe unter 1 m³ liegt.', appointment: 'none',
+  none: ['fees', 'payment', 'holidays'] });
+const EZ_FEES = [
+  { item: 'Kleinstmengen- / Kleinmengenpauschale ohne Verwiegung', price: '€ 5,00 / € 10,00' },
+  { item: 'Sperrmüll, Restabfall', price: '€ 28,56 / 100 kg' }, { item: 'Holz Klasse 1–3 (innen)', price: '€ 5,95 / 100 kg' },
+  { item: 'Holz Klasse 4 (außen, belastet)', price: '€ 11,90 / 100 kg' }, { item: 'Mineralische Abfälle (Bauschutt u. ä.)', price: '€ 17,85 / 100 kg' },
+  { item: 'Grünabfälle ab dem dritten m³', price: '€ 7,14 / 100 kg' }, { item: 'Bioabfall', price: '€ 9,52 / 100 kg' },
+  { item: 'Polystyrol-Dämmstoffe', price: '€ 59,50 / 100 kg' }, { item: 'Altreifen (nur Pkw)', price: '€ 6,00 pro Stück' },
+  { item: 'Haushaltsübliche Elektrogeräte, Grobschrott, Papier, Glas, Flachglas, Verkaufsverpackungen', price: 'kostenfrei' },
+];
+const EZ_ACC = { 'grof-restafval': '€ 28,56 / 100 kg', restafval: '€ 28,56 / 100 kg', hout: 'Klasse 1–3: € 5,95 / 100 kg', 'c-hout': 'Klasse 4: € 11,90 / 100 kg',
+  puin: '€ 17,85 / 100 kg', tuinafval: 'ab dem dritten m³ € 7,14 / 100 kg', gft: '€ 9,52 / 100 kg', piepschuim: 'Polystyrol-Dämmstoffe € 59,50 / 100 kg',
+  banden: 'nur Pkw, € 6,00 pro Stück', elektrisch: 'haushaltsüblich kostenfrei', metaal: 'kostenfrei', papier: 'kostenfrei', glas: 'kostenfrei', vlakglas: 'kostenfrei', pmd: 'kostenfrei' };
+const EZ = {
+  'Eurasburg|quarzbichl': { accepts: A({ ...EZ_ACC, kca: 'nur samstags; Haushaltsmengen kostenfrei', altolie: 'nur samstags, € 1,50 pro Liter' }), not_accepted: ['asbest', 'mineralwolle'],
+    fees: [...EZ_FEES, { item: 'Problemstoffe über Haushaltsmenge (je 120-Liter-Fass, nur samstags)', price: '€ 91,27' }, { item: 'Altöl (nur samstags)', price: '€ 1,50 pro Liter' }] },
+  'Greiling|am-vorberg': { accepts: A({ ...EZ_ACC, asbest: 'korrekt verpackt, € 28,56 / 100 kg', mineralwolle: 'korrekt verpackt, € 49,98 / 100 kg' }), not_accepted: ['kca', 'altolie'],
+    fees: [...EZ_FEES, { item: 'Asbestabfälle (verpackt)', price: '€ 28,56 / 100 kg' }, { item: 'Mineralfaserabfälle (verpackt)', price: '€ 49,98 / 100 kg' }] },
+};
+const EZ_COMMON = { accepts_source_url: PRICES, fees_source_url: PRICES, fees_year: 2026, appointment: 'none',
+  payment: 'Beträge bis 50 € sofort zahlbar; EC-Karte/Girocard und Kreditkarte möglich.', access: 'Nur Abfälle aus dem Landkreis Bad Tölz-Wolfratshausen.',
+  limits: 'Kleinmengen ohne Verwiegung per Pauschale; größere Mengen nach Gewicht (Mindestlast der Waage 100 kg).',
+  exceptions: X({ '2026-12-24': '11:30', '2026-12-31': '15:30' }), exceptions_source_url: WSH, none: ['holidays'] };
+export default LIST.map((r) => {
+  const key = r.city + '|' + r.site;
+  const o = EZ[key] ? { ...EZ_COMMON, ...EZ[key] } : WSH_R8(key);
+  if (!EZ[key] && !(r.exceptions || []).length) o.none = [...o.none, 'exceptions'];
+  return { ...r, ...o, checked_at: '2026-12-18' };
+});

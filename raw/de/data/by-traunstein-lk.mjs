@@ -1,10 +1,10 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Traunstein: 25 kommunale + 9 private Wertstoffhöfe. Addresses from the Landkreis list
 // "Wertstoffhöfe im Landkreis Traunstein" (Wertstoffhof-Angebot, also printed in the Abfuhrkalender 2026),
 // hours from the Gemeinde (or operator) pages.
 const LIST = 'https://www.schleching.de/storage/sites/4/2023/11/Wertstoffhof.pdf';
 const W = (o) => L({ kreis: '09189', appointment: 'none', checked_at: '2026-12-16', ...o });
-export default [
+const RECS = [
   W({
     city: 'Engelsberg', site: 'emertshamer-strasse', name: 'Wertstoffhof Engelsberg', operator: 'Gemeinde Engelsberg',
     address: 'Emertshamer Str. 1, Engelsberg', phone: '08634 688023',
@@ -258,3 +258,57 @@ export default [
     source_url: 'https://www.altenmarkt.de/buergerservice/wichtige-adressen',
   }),
 ];
+// Round 8 (2026-12-18). Accepted lists only where the Hof's own source page lists them (Gemeinde or operator page);
+// large electrical appliances, cooling devices and PV modules per the LRA sheet "Entsorgung von Elektroaltgeräten" for the Höfe it names.
+// The other Gemeinde pages give hours only; their accepts stay open (no Landkreis-wide list is published as text).
+const ELEKTRO = 'https://www.traunstein.com/assets/abfallwirtschaft/sammelgruppenuebersicht-elektro.pdf';
+const BIG = ['Chieming|engfeldstrasse', 'Traunreut|kolpingstrasse', 'Traunstein|schaumaier-industriestrasse', 'Grassau|achental', 'Obing|fabrikstrasse', 'Tittmoning|muehlbachstrasse', 'Trostberg|soeldenhofstrasse'];
+const ACC = {
+  'Grabenstätt|gewerbestrasse': { papier: 'Kartons zerlegt', puin: 'haushaltsübliche Mengen', elektrisch: 'bis 50 cm', piepschuim: 'nur sauberes weißes Verpackungsstyropor', pmd: 'Alu, Weißblech, Kunststoffflaschen, Verbund- und Leichtverpackungen',
+    folie: '', 'harde-kunststof': 'Hartplastik, Mischkunststoffe', glas: '', vlakglas: '', tuinafval: 'haushaltsübliche Mengen', lampen: 'LED-, Leuchtstoff-, Energiespar- und Entladungslampen',
+    batterijen: 'Haushaltsbatterien und Akkus, keine E-Bike- oder Autobatterien', textiel: 'Altkleidercontainer' },
+  'Palling|feichtner-strasse': { pmd: 'Alu, Becher, Schalen, Flaschen, Kanister, Papierverbund, Weißblech', batterijen: '', puin: '', cd: '', frituurvet: 'Fette und Öle', folie: 'PE-Folien', glas: 'Grün-, Braun- und Weißglas',
+    tuinafval: 'Grüngut und Häckselgut bis 0,5 m Länge', textiel: 'Kleider und Schuhe', kurk: '', lampen: 'haushaltsübliche Menge', papier: '', metaal: 'Schrott', piepschuim: '' },
+  'Schnaitsee|rumering': { batterijen: '', puin: '', cd: '', frituurvet: 'Fettbox', pmd: 'Flaschen, Kanister, Becher, Schalen, Papierverbund, Weißblech', folie: '', glas: 'Grün-, Braun- und Weißglas', tuinafval: '',
+    textiel: 'nur in Plastiksack verpackt', kurk: '', lampen: 'haushaltsübliche Menge', papier: '', metaal: 'Schrott', piepschuim: '' },
+  'Seeon-Seebruck|truchtlaching': { tuinafval: '', papier: '', glas: '', vlakglas: '', frituurvet: 'Altfett und Öl', piepschuim: '', pmd: 'Tetrapak, Weißblech/Dosen, Alu', folie: '', metaal: 'Metallschrott', puin: '',
+    batterijen: 'keine Industriebatterien wie E-Bike-Akkus', textiel: 'über das Rote Kreuz', lampen: 'Leuchtstoffröhren', elektrisch: 'bis 50 cm', 'harde-kunststof': 'Mischkunststoffe' },
+  'Traunreut|kolpingstrasse': { frituurvet: 'Altfett', metaal: '', batterijen: '', cd: '', puin: '', elektrisch: 'Kleingeräte, IT-Geräte; Großgeräte laut Landratsamt', lampen: 'Energiesparlampen', glas: 'Hohlglas', tuinafval: 'ebenerdig',
+    pmd: 'Leichtverpackungen', papier: '', 'harde-kunststof': 'sonstige Kunststoffe', 'grof-restafval': 'kostenpflichtig', hout: 'kostenpflichtig' },
+  'Traunstein|schaumaier-industriestrasse': { frituurvet: '', textiel: '', pmd: 'Alu, Weißblech, Verbund- und sonstige Verpackungen, Flaschen bis 5 l', batterijen: '', puin: '0,5 m³ pro Monat frei', cd: '',
+    elektrisch: 'Klein- und Großgeräte', lampen: 'Energiesparlampen, Neonröhren', vlakglas: 'kleine Mengen', glas: '', tuinafval: 'Freimenge pro Monat', 'harde-kunststof': 'Hartplastik', papier: '', folie: 'PE-Folien',
+    metaal: 'Schrott', piepschuim: 'nur Verpackung', cartridges: 'Toner', hout: 'kostenpflichtig', banden: 'kostenpflichtig, mit oder ohne Felge', restafval: 'kostenpflichtig', kca: 'Sonderstoffe kostenpflichtig' },
+  'Vachendorf|am-schwimmbad': { papier: '', glas: 'Hohlglas', metaal: '', elektrisch: 'Kleingeräte, IT-Geräte', lampen: 'Energiesparlampen', tuinafval: 'ebenerdig, Container', puin: '', batterijen: '', cd: '' },
+  'Wonneberg|am-sportplatz': { glas: 'nach Farben getrennt', textiel: 'tragbare Straßenschuhe', papier: '', cd: 'nur unverpackt', tuinafval: 'kein Bio-Hausmüll', 'harde-kunststof': 'Becher, Schalen, Flaschen und Kanister aus PP/PS/PE',
+    kurk: '', pmd: 'Papierverbunde, Alu, Weißblech', folie: 'PE-Folien', metaal: 'Schrott', elektrisch: 'IT-, Telekommunikations- und Unterhaltungsgeräte, Elektrowerkzeug' },
+  'Siegsdorf|am-hochgatter': { tuinafval: 'Gartenabfälle', puin: 'Kleinmengen', papier: 'Kartonagen zusammengelegt', glas: 'nach Farben sortiert', textiel: 'Altkleider und Schuhe', folie: 'Weichplastik',
+    piepschuim: '', pmd: 'Alu, Verpackungen mit dem Grünen Punkt, PET-Flaschen, Getränkekartons', metaal: 'Alteisen', kurk: 'Naturkork', elektrisch: 'Kleingeräte' },
+  'Engelsberg|emertshamer-strasse': { tuinafval: 'mittwochs abends nur Grüngut' },
+  'Trostberg|soeldenhofstrasse': { tuinafval: '' },
+};
+const PAGE_SRC = { 'Traunreut|kolpingstrasse': null };
+const NOT = { 'Übersee|waldweg': ['elektrisch'], 'Traunstein|schaumaier-industriestrasse': [] };
+const FEES = { 'Traunstein|schaumaier-industriestrasse': [
+  { item: 'Altglas, Papier, Verpackungen, Elektrogeräte, Schrott, Batterien u. a.', price: 'kostenlos' },
+  { item: 'Bauschutt / Grüngut über der monatlichen Freimenge, Altholz, Reifen, Müll, Sonderstoffe', price: 'kostenpflichtig (Betrag nicht angegeben)' }] };
+const LIMITS = { 'Traunstein|schaumaier-industriestrasse': 'Bauschutt 0,5 m³ pro Monat frei; Grüngut laut Betreiberseite "2 m²" pro Monat frei.',
+  'Grabenstätt|gewerbestrasse': 'Bauschutt und Grüngut nur in haushaltsüblichen Mengen; Elektrogeräte bis 50 cm.',
+  'Siegsdorf|am-hochgatter': 'Bauschutt nur in Kleinmengen.' };
+const ACCESS = { 'Siegsdorf|am-hochgatter': 'Anlieferungen von Gewerbebetrieben nur montags und mittwochs.' };
+const HOL = { 'Übersee|waldweg': 'closed', 'Reit im Winkl|loferaustrasse': 'closed', 'Seeon-Seebruck|truchtlaching': 'closed', 'Grabenstätt|gewerbestrasse': 'closed' };
+export default RECS.map((r) => {
+  const key = r.city + '|' + r.site;
+  const o = { checked_at: '2026-12-18' };
+  let acc = ACC[key] ? { ...ACC[key] } : null;
+  if (BIG.includes(key)) { acc = { ...(acc || {}), elektrisch: (acc && acc.elektrisch) || 'Klein- und Großgeräte', 'koel-vries': '', zonnepanelen: '' }; }
+  if (acc) { o.accepts = A(acc); o.accepts_source_url = ACC[key] ? r.source_url : ELEKTRO; }
+  if (NOT[key] && NOT[key].length) o.not_accepted = NOT[key];
+  if (FEES[key]) { o.fees = FEES[key]; o.fees_source_url = r.source_url; }
+  if (LIMITS[key]) o.limits = LIMITS[key];
+  if (ACCESS[key]) o.access = ACCESS[key];
+  if (HOL[key]) o.holidays = HOL[key];
+  const m = { ...r, ...o };
+  const empty = (k) => !m[k] || (Array.isArray(m[k]) && !m[k].length);
+  m.none = ['fees', 'limits', 'payment', 'phone', 'access', 'exceptions', 'holidays'].filter(empty);
+  return m;
+});

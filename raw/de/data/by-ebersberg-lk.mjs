@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Landkreis Ebersberg: 22 gemeindliche Wertstoffhöfe (Übersicht der AVIVE KU, Abfall-App-Webversion) + Entsorgungszentrum An der Schafweide.
 const src = 'https://avive-ebe.de/wertstoffhoefe/';
 const so = { from: '04-01', to: '10-31' };
@@ -9,7 +9,7 @@ const hof = (city, site, operator, address, hours, lat, lng, { title, ...extra }
   lat, lng, source_url: src, fees_source_url: extra.fees ? src : undefined, ...extra,
 });
 const S = (label, hours, period) => [{ label, hours: H(hours), period }];
-export default [
+const LIST = [
   hof('Anzing', 'wertstoffhof', 'Gemeinde Anzing', 'Hirnerstraße, Anzing', 'fr 15:00-17:00; sa 10:00-14:00', 48.154819, 11.858631, {
     alt_hours: S('April bis Oktober', 'mo 16:00-18:00; fr 15:00-18:00; sa 10:00-15:00', so), phone: '08121 474411',
     fees: [{ item: 'Sperrmüll, Altholz', price: '€ 2,00 pro 10 kg' }, { item: 'Bauschutt', price: '€ 0,50 pro 10 Liter' }],
@@ -168,3 +168,41 @@ export default [
     source_url: 'https://avive-ebe.de/entsorgungszentrum-a-d-schafsweide/',
   }),
 ];
+// Round 8 (2026-12-18): accepted fractions per Hof from the AVIVE Wertstoffhof list (AWIDO portal, "Angenommen wird"; prices there stay in fees).
+// The list gives no limits, payment, holiday rules or exceptions; those are marked as checked-not-published.
+const AWIDO = 'https://portal.awido.de/Customer/ebe/v3/recycling.aspx?category=ab5d9fd4-eced-49fe-991c-8d8c9274586d';
+const ACC = {
+  'Anzing': ['grof-restafval', 'hout', 'puin', 'metaal', 'textiel', 'pmd', 'cd', 'batterijen', 'elektrisch', 'glas', 'kurk', 'folie', 'piepschuim', 'cartridges', 'lampen', 'papier'],
+  'Aßling': ['grof-restafval', 'hout', 'metaal', 'elektrisch', 'batterijen', 'cd', 'frituurvet', 'pmd', 'papier', 'puin', 'cartridges'],
+  'Baiern': ['metaal', 'papier', 'glas', 'elektrisch', 'cd', 'lampen', 'grof-restafval'],
+  'Bruck': ['metaal', 'elektrisch', 'cd', 'lampen', 'puin', 'tuinafval', 'batterijen', 'grof-restafval', 'hout'],
+  'Ebersberg': ['metaal', 'papier', 'harde-kunststof', 'glas', 'batterijen', 'vlakglas', 'textiel', 'cd', 'pmd', 'frituurvet', 'kurk', 'elektrisch', 'lampen', 'cartridges', 'banden', 'tuinafval', 'puin', 'grof-restafval', 'hout'],
+  'Egmating': ['metaal', 'tuinafval', 'papier', 'puin', 'batterijen', 'textiel', 'elektrisch', 'cd', 'lampen', 'grof-restafval', 'hout'],
+  'Emmering': ['grof-restafval', 'hout', 'metaal', 'elektrisch'],
+  'Forstinning': ['grof-restafval', 'hout', 'papier', 'glas', 'batterijen', 'metaal', 'puin', 'elektrisch', 'lampen', 'tuinafval', 'textiel', 'kurk', 'cd', 'cartridges', 'piepschuim'],
+  'Frauenneuharting': ['tuinafval', 'piepschuim', 'metaal'],
+  'Glonn': ['metaal', 'tuinafval', 'papier', 'puin', 'batterijen', 'textiel', 'elektrisch', 'cd', 'lampen', 'grof-restafval', 'hout', 'frituurvet', 'vlakglas'],
+  'Grafing b. München|jahnstrasse': ['grof-restafval', 'hout', 'puin', 'metaal', 'tuinafval', 'papier', 'glas', 'vlakglas', 'pmd', 'batterijen', 'elektrisch', 'lampen', 'textiel', 'kurk', 'cd', 'piepschuim', 'cartridges', 'frituurvet'],
+  'Hohenlinden': ['papier', 'glas', 'textiel', 'batterijen', 'metaal', 'tuinafval', 'puin', 'elektrisch', 'kurk', 'piepschuim', 'lampen', 'frituurvet', 'cd', 'grof-restafval', 'hout'],
+  'Kirchseeon': ['tuinafval', 'metaal', 'papier', 'hout', 'grof-restafval', 'batterijen', 'cd', 'kurk', 'glas', 'frituurvet', 'elektrisch', 'puin', 'harde-kunststof', 'textiel', 'pmd', 'piepschuim', 'kringloop', 'cartridges'],
+  'Markt Schwaben': ['elektrisch', 'puin', 'vlakglas', 'glas', 'metaal', 'grof-restafval', 'hout', 'frituurvet', 'textiel', 'tuinafval', 'harde-kunststof', 'kurk', 'cd', 'banden', 'papier', 'pmd', 'batterijen', 'cartridges', 'lampen'],
+  'Moosach': ['metaal', 'tuinafval', 'papier', 'batterijen', 'textiel', 'elektrisch', 'cd', 'lampen', 'grof-restafval', 'hout'],
+  'Oberpframmern': ['metaal', 'tuinafval', 'papier', 'batterijen', 'textiel', 'elektrisch', 'cd', 'cartridges', 'piepschuim', 'frituurvet', 'lampen', 'grof-restafval', 'hout', 'puin'],
+  'Vaterstetten|parsdorf': ['glas', 'metaal', 'batterijen', 'textiel', 'puin', 'cd', 'elektrisch', 'lampen', 'vlakglas', 'tuinafval', 'hout', 'papier', 'kurk', 'pmd', 'mineralwolle', 'gips', 'grof-restafval', 'cartridges'],
+  'Pliening': ['metaal', 'tuinafval', 'papier', 'glas', 'pmd', 'batterijen', 'textiel', 'puin', 'hout', 'elektrisch', 'kurk', 'cd', 'cartridges', 'lampen', 'harde-kunststof'],
+  'Poing': ['metaal', 'tuinafval', 'papier', 'glas', 'elektrisch', 'lampen', 'batterijen', 'kurk', 'textiel', 'banden', 'cd', 'cartridges', 'pmd', 'hout', 'grof-restafval', 'puin'],
+  'Steinhöring': ['grof-restafval', 'hout', 'metaal', 'puin', 'papier', 'tuinafval', 'piepschuim', 'elektrisch', 'cd', 'kurk', 'batterijen', 'frituurvet'],
+  'Vaterstetten|foehrenweg': ['glas', 'metaal', 'batterijen', 'puin', 'cd', 'elektrisch', 'lampen', 'vlakglas', 'tuinafval', 'hout', 'papier', 'kurk', 'pmd', 'mineralwolle', 'gips', 'grof-restafval', 'cartridges'],
+  'Zorneding': ['papier', 'glas', 'metaal', 'batterijen', 'pmd', 'piepschuim', 'kurk', 'textiel', 'tuinafval', 'cd', 'cartridges', 'elektrisch', 'grof-restafval', 'hout', 'puin'],
+};
+const NOTE = { 'Emmering|pfarrbach': { 'grof-restafval': 'nur Kleinstmengen' } };
+const SCHAFWEIDE = ['grof-restafval', 'restafval', 'papier', 'pmd', 'glas', 'metaal', 'hout', 'elektrisch', 'batterijen', 'asbest', 'mineralwolle'];
+export default LIST.map((r) => {
+  const key = r.city + '|' + r.site;
+  const own = r.site === 'an-der-schafweide' ? null : ACC[key] || ACC[r.city];
+  const keys = own || (r.site === 'an-der-schafweide' ? SCHAFWEIDE : null);
+  if (!keys) throw new Error('no accepts for ' + key);
+  const acc = A(Object.fromEntries(keys.map((k) => [k, (NOTE[key] || {})[k] || ''])));
+  const none = ['limits', 'payment', 'fees'].filter((k) => !(Array.isArray(r[k]) ? r[k].length : r[k]));
+  return { ...r, accepts: acc, accepts_source_url: own ? AWIDO : r.source_url, checked_at: '2026-12-18', none: [...none, 'exceptions', 'holidays'] };
+});

@@ -1,9 +1,16 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Landkreis Altötting: Wertstoffhöfe Plus E (mit Elektrogeräte-Annahme) und Wertstoffhöfe ohne E-Annahme.
 // Sources: LRA Altötting Abfallinfo PDFs (Stand 2024), linked from the Abfallwirtschaft page.
 const srcE = 'https://www.lra-aoe.de/wp-content/uploads/abfallinfo_wertstoffhoefe_plus_e_2024.pdf';
 const srcO = 'https://www.lra-aoe.de/wp-content/uploads/abfallinfo_wertstoffhoefe_ohnee_2024.pdf';
-const base = { checked_at: '2026-12-16', kreis: '09171', operator: 'Landratsamt Altötting (Abfallwirtschaft)' };
+const base = { checked_at: '2026-12-18', kreis: '09171', operator: 'Landratsamt Altötting (Abfallwirtschaft)', appointment: 'none',
+  none: ['fees', 'limits', 'payment', 'phone', 'access', 'exceptions', 'holidays'] };
+// Round 8 (2026-12-18): accepts derived from each Hof's "Angenommen" list (LRA Abfallinfo PDFs); the PDFs publish no fees, limits or contact.
+const KW = [[/Elektro- und Elektronikgeräte/, 'elektrisch', ''], [/Altglas/, 'glas', 'farbsortiert'], [/Altmetall/, 'metaal', ''], [/Altkleider/, 'textiel', 'Altkleider und Schuhe'],
+  [/Batterien/, 'batterijen', ''], [/CDs/, 'cd', ''], [/Leuchtstoffröhren|Energiesparlampen|LEDs/, 'lampen', ''], [/Kunststoffgegenstände/, 'harde-kunststof', 'PE/PP/PS'],
+  [/Bleiakkus/, 'batterijen', 'auch Bleiakkus'], [/Motorenöle/, 'altolie', 'Motorenöle'], [/Speiseöle/, 'frituurvet', ''], [/Küchenabfälle/, 'gft', 'Küchenabfälle'],
+  [/Grüngut|Baum- und Strauchschnitt/, 'tuinafval', ''], [/Bauschutt/, 'puin', ''], [/Papier/, 'papier', '']];
+const accOf = (notes) => { const t = notes.filter((n) => /^Angenommen|Nur hier/.test(n)).join(' '); const o = {}; for (const [re, k, v] of KW) if (re.test(t) && (!(k in o) || v)) o[k] = v; return A(o); };
 // Plus-E-Höfe open every other week (gerade/ungerade KW laut PDF): all their hours are `rules`.
 const EH = (weeks) => [...['di', 'mi', 'do', 'fr'].map((d) => R(`${d} 08:30-12:00,13:00-18:00`, { weeks })), R('sa 08:00-13:00', { weeks })];
 const E_ACC = 'Angenommen: Elektro- und Elektronikgeräte, Altglas (farbsortiert), Altmetall, Altkleider, Schuhe, Batterien, CDs, LEDs, Leuchtstoffröhren, Energiesparlampen, Kunststoffgegenstände (PE/PP/PS), Bleiakkus, Motorenöle, Speiseöle und -fette, Küchenabfälle (biologisch abbaubar).';
@@ -11,10 +18,12 @@ const e = (city, site, address, week, extra = {}) => L({
   ...base, city, site, name: `Wertstoffhof Plus E ${city}`, address, hours: H(''), rules: EH(week === 'geraden' ? 'even' : 'odd'),
   hours_note: `Nur in den ${week} Kalenderwochen geöffnet (Di–Fr 8:30–12:00 und 13:00–18:00, Sa 8:00–13:00 Uhr). Montag geschlossen.`,
   notes: [E_ACC], source_url: srcE, ...extra,
+  accepts: accOf(extra.notes || [E_ACC]),
 });
 const o = (city, site, address, hours, accepted, extra = {}) => L({
   ...base, city, site, name: `Wertstoffhof ${city}`, address, hours: H(hours),
   notes: [`Angenommen: ${accepted}.`, 'Keine Annahme von Elektrogeräten.'], source_url: srcO, ...extra,
+  accepts: accOf([`Angenommen: ${accepted}.`]), not_accepted: ['elektrisch'],
 });
 export default [
   e('Altötting', 'hans-sachs-strasse', 'Hans-Sachs-Straße 10, Altötting', 'geraden'),

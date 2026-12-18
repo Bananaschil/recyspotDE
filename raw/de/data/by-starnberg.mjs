@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Starnberg: Wertstoffhöfe of AWISTA Starnberg KU. Hours/addresses from the AWISTA Wertstoffhof list
 // (iframe on https://www.awista-starnberg.de/wertstoffhoefe, served by xmlcall.awista-starnberg.de; detail per Hof via the form).
 // Not included: Gauting-Königswiesen (closed until further notice), Kompostieranlage Hadorf and Grüngutsammelstelle Krailling (Grüngut only).
@@ -6,14 +6,44 @@ const SRC = 'https://www.awista-starnberg.de/wertstoffhoefe';
 const LIST = 'https://xmlcall.awista-starnberg.de/WasteManagementStarnberg/WasteManagementServlet?SubmitAction=Entsein&ID=Wertstoffh%C3%B6fe&InFrameMode=TRUE';
 const FLYER = 'https://www.awista-starnberg.de/fileadmin/PDF/Flyer/Anlieferung_Wertstoffhof.pdf';
 const XMAS = 'https://www.awista-starnberg.de/das-unternehmen/aktuelles/details/geaenderte-abfuhrzeiten-an-weihnachten-und-zum-jahreswechsel-2026-2027-wertstoffhoefe-an-feiertagen-geschlossen';
+const FEES = 'https://www.awista-starnberg.de/fileadmin/PDF/Informationen/Gebuehrenuebersicht_2026-01-01.pdf';
+// Round 8: per-Hof lists (AWISTA list, kept in notes) mapped to WASTE keys; conditions from the flyer "Anlieferung Wertstoffhof" (Stand 09/2026).
+const MAP = {
+  'Akkus': ['batterijen', 'keine beschädigten Akkus über 500 g'], 'Batterien': ['batterijen', 'keine Autobatterien'], 'Batterien inkl. Starterbatterien': ['batterijen', 'inkl. Starterbatterien'],
+  'Altglas': ['glas', 'Weiß-, Grün- und Braunglas'], 'Asbest': ['asbest', 'max. 50 kg oder 3 Platten, angefeuchtet in Säcken'],
+  'Elektrogeräte': ['elektrisch', ''], 'Elektrokleingeräte': ['elektrisch', 'nur Kleingeräte'], 'Energiesparlampen': ['lampen', ''],
+  'Gelber Sack': ['pmd', ''], 'Gipskarton': ['gips', 'Gipskarton, Rigips, Fermacell bis 100 l'], 'Grüngut': ['tuinafval', 'bis 1 m³'],
+  'Holz innen': ['hout', 'Holz aus dem Innenbereich, bis 1 m³'], 'Kartonagen': ['papier', 'Kartonagen, Pappe'], 'Kunststoff': ['harde-kunststof', 'PE/PP'],
+  'Metalle': ['metaal', ''], 'Mineralwolle': ['mineralwolle', 'bis 0,5 m³, angefeuchtet in transparenten Säcken'], 'PV-Module': ['zonnepanelen', 'bis 20 Stück, mit Voranmeldung'],
+  'Sperrabfall': ['grof-restafval', 'bis 2 m³'], 'Textilien': ['textiel', ''], 'Toner': ['cartridges', ''], 'Bauschutt': ['puin', 'bis 100 l, keine pulverförmigen Stoffe'],
+  'Schadstoffe': ['kca', ''],
+};
+const accFrom = (list) => {
+  const o = {};
+  for (const raw of list.split(', ')) {
+    const t = raw.trim();
+    if (t === 'Holz') { o.hout = 'Holz aus dem Innenbereich, bis 1 m³'; o['c-hout'] = 'Holz aus dem Außenbereich, bis 1 m³'; continue; }
+    if (t === 'Elektrogeräte inkl. Kühlgeräte') { o.elektrisch = ''; o['koel-vries'] = ''; continue; }
+    if (t === 'Papier') { o.papier = ''; continue; }
+    if (t === 'Elektrospeicherheizgeräte' || t === 'Brillen') continue; // no WASTE key
+    const m = MAP[t]; if (!m) throw new Error('unmapped ' + t);
+    if (!(m[0] in o)) o[m[0]] = m[1];
+  }
+  return A(o);
+};
+const NOT = ['restafval', 'banden', 'altolie', 'gasflessen', 'grond', 'dakleer', 'bouw-sloopafval', 'vlakglas'];
 const EXC = { '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-06': 0 };
 const W = (o) => L({
   kreis: '09188', operator: 'AWISTA Starnberg KU', appointment: 'none', checked_at: '2026-12-16',
-  phone: '08151 2726-0', source_url: SRC,
-  access: 'Für Einwohner des Landkreises Starnberg. Bei Fahrzeugen ohne STA-Kennzeichen Personalausweis als Wohnsitznachweis mitbringen.',
+  phone: '08151 2726-0', source_url: SRC, accepts_source_url: FLYER,
+  payment: 'Bargeldlos mit girocard, Visa, Mastercard, Apple Pay oder Google Pay.', holidays: 'closed', not_accepted: NOT,
+  none: ['fees'],
+  access: 'Für Einwohner des Landkreises Starnberg. Bei Fahrzeugen ohne STA-Kennzeichen Personalausweis als Wohnsitznachweis mitbringen. Zweitwohnsitz: befristete Anliefergenehmigung in der Geschäftsstelle. Restabfall wird nicht angenommen.',
   limits: 'Mengen pro Öffnungstag und Anlieferer: Sperrabfall bis 2 m³, Grüngut und Holz bis 1 m³, Bauschutt und Gipskarton bis 100 l, Mineralwolle bis 0,5 m³. Feiertags geschlossen.',
   exceptions: X(EXC), exceptions_source_url: XMAS,
   ...o,
+  accepts: accFrom(o.notes[0].replace(/^Angenommen laut AWISTA-Liste: /, '').replace(/.$/, '')),
+  checked_at: '2026-12-18',
 });
 const acc = (s) => [`Angenommen laut AWISTA-Liste: ${s}.`];
 export default [
@@ -36,7 +66,8 @@ export default [
     hours: H('di,mi 08:30-12:00; fr 14:00-18:00; sa 08:30-13:00'), lat: 48.07793, lng: 11.39637,
     notes: acc('Akkus, Altglas, Batterien, Elektrogeräte inkl. Kühlgeräte, Energiesparlampen, Gelber Sack, Gipskarton, Grüngut, Holz, Kartonagen, Kunststoff, Metalle, Mineralwolle, Sperrabfall, Textilien, Toner, Bauschutt') }),
   W({ city: 'Gilching', site: 'gilching', name: 'Wertstoffzentrum Gilching', address: 'Nicolaus-Otto-Str. 5, Gilching',
-    hours: H('mo 13:30-18:00; di-fr 09:00-18:00; sa 08:30-13:00'), lat: 48.0989, lng: 11.30802, hazardous: true,
+    hours: H('mo 13:30-18:00; di-fr 09:00-18:00; sa 08:30-13:00'), lat: 48.0989, lng: 11.30802, hazardous: true, none: [],
+    fees: [{ item: 'BigBag für Asbest oder Mineralfasern (für Mengen über 0,5 m³, nur mit Genehmigung)', price: '€ 10,00 pro Sack' }], fees_source_url: FEES,
     notes: acc('Akkus, Altglas, Asbest, Batterien inkl. Starterbatterien, Elektrogeräte inkl. Kühlgeräte, Energiesparlampen, Gelber Sack, Gipskarton, Grüngut, Holz, Kartonagen, Kunststoff, Metalle, Mineralwolle, Papier, Schadstoffe, Sperrabfall, Textilien, Toner, Bauschutt') }),
   W({ city: 'Herrsching', site: 'herrsching', name: 'Wertstoffhof Herrsching', address: 'Gewerbestraße 1, Herrsching',
     hours: H('di 10:00-12:00,13:00-17:30; mi 13:00-17:30; do 13:30-18:30; fr 10:00-12:00,13:00-17:30; sa 08:00-13:00'), lat: 48.00182, lng: 11.17225,

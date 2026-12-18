@@ -1,6 +1,24 @@
-import { H, X, L } from '../lib.mjs';
-const common = {appointment: 'none',limits: 'Sperrmüll nur haushaltsübliche Mengen (max. 2 m³ pro Monat); Altholz aus dem Außenbereich max. 0,5 m³ pro Monat, max. 3 m lang; Gartenabfälle bis 1 m³ pro Tag kostenlos.',fees: [{item: 'Gartenabfälle über 1 m³ pro Tag',price: '€ 10,00 pro angefangenem m³'},{item: 'Bauschutt, Dachpappe, Flachglas',price: '€ 4,00 pro angefangene 0,25 m³ (15 Liter frei), max. 0,5 m³ pro Monat'}],fees_source_url: 'https://www.awb-ffb.de/wertstoffhoefe/grosse-wertstoffhoefe/'};
-const hof = (r) => L({ ...common, source_url: 'https://www.awb-ffb.de/fileadmin/user_upload/awb-ffb/dokumente/broschueren_faltblaetter/AWB-25-3252_OEffnungszeiten_Grosse_Wertstoffhoefe_12_2025_web.pdf', ...r });
+import { H, X, L, A } from '../lib.mjs';
+const common = {appointment: 'none',limits: 'Sperrmüll nur haushaltsübliche Mengen (max. 2 m³ pro Monat); Altholz aus dem Außenbereich max. 0,5 m³ pro Monat, max. 3 m lang; Gartenabfälle bis 1 m³ pro Tag kostenlos.',fees: [{item: 'Gartenabfälle über 1 m³ pro Tag',price: '€ 10,00 pro angefangenem m³'},{item: 'Bauschutt, Dachpappe, Flachglas',price: '€ 4,00 pro angefangene 0,25 m³ (15 Liter frei), max. 0,5 m³ pro Monat'},{item: 'Asbestzement (nur an vier Höfen)',price: '€ 4,00 pro Anlieferung (15 Liter frei)'},{item: 'Gartenabfälle aus anderen Herkunftsbereichen',price: '€ 10,00 pro angefangenem m³'}],fees_source_url: 'https://www.awb-ffb.de/wertstoffhoefe/grosse-wertstoffhoefe/'};
+// Round 8 (2026-12-18): accepted list from the AWB page "Große Wertstoffhöfe" (some streams only at named Höfe).
+const BAU = '€ 4,00 pro angefangene 0,25 m³ (15 Liter frei), max. 0,5 m³ pro Monat';
+const ACC = {
+  textiel: 'saubere Bekleidung und Haushaltswäsche', papier: '', batterijen: 'auch Autobatterien', puin: BAU, gips: 'Gips und Gipskarton als Bauschutt: ' + BAU, cd: 'ohne Hüllen',
+  elektrisch: '', vlakglas: BAU, tuinafval: 'bis 1 m³ pro Tag kostenlos, darüber € 10,00 pro angefangenem m³', glas: 'nach Farben sortiert',
+  hout: 'Möbel und Innenholz, max. 2 m³ pro Monat (Bauholz innen max. 0,5 m³), max. 3 m lang', 'c-hout': 'Holz aus dem Außenbereich, max. 0,5 m³ pro Monat, max. 3 m lang',
+  kurk: 'Naturkorken', 'harde-kunststof': 'max. 2 m³ pro Monat', pmd: 'Kunststoffverpackungen sortiert (Becher, Flaschen, Folien, Mischkunststoffe), Dosen', folie: 'Verpackungsfolien',
+  lampen: 'Leuchtstoffröhren, Energiesparlampen, LED', metaal: '', 'grof-restafval': 'max. 2 m³ pro Monat', matrassen: 'als Sperrmüll', tapijt: 'als Sperrmüll, gebündelt',
+  piepschuim: 'Formteile, weiß und sauber', cartridges: '',
+};
+const ASB = ['Fürstenfeldbruck|wertstoffhof', 'Germering|starnberger-weg', 'Gröbenzell|wertstoffhof', 'Mammendorf|wertstoffhof'];
+const DACH = [...ASB, 'Maisach|wertstoffhof'];
+const KUEHL = ['Fürstenfeldbruck|wertstoffhof', 'Germering|starnberger-weg', 'Germering|landsberger-strasse', 'Gröbenzell|wertstoffhof', 'Jesenwang|wertstoffhof', 'Puchheim|wertstoffhof', 'Egenhofen|wertstoffhof', 'Maisach|wertstoffhof', 'Olching|josef-kistler-weg', 'Mammendorf|wertstoffhof'];
+const accOf = (k) => A({ ...ACC,
+  ...(ASB.includes(k) ? { asbest: 'in Kunststoff verpackt, max. 1–2 Teile pro Monat; € 4,00 je Anlieferung (15 Liter frei)' } : {}),
+  ...(DACH.includes(k) ? { dakleer: BAU } : {}), ...(KUEHL.includes(k) ? { 'koel-vries': '' } : {}) });
+const notOf = (k) => [...(ASB.includes(k) ? [] : ['asbest']), ...(DACH.includes(k) ? [] : ['dakleer']), ...(KUEHL.includes(k) ? [] : ['koel-vries']), 'boomstronken'];
+const hof = (r) => L({ ...common, accepts: accOf(r.city + '|' + r.site), not_accepted: notOf(r.city + '|' + r.site),
+  accepts_source_url: 'https://www.awb-ffb.de/wertstoffhoefe/grosse-wertstoffhoefe/', none: ['payment', 'phone', 'access', 'holidays'], checked_at: '2026-12-18', source_url: 'https://www.awb-ffb.de/fileadmin/user_upload/awb-ffb/dokumente/broschueren_faltblaetter/AWB-25-3252_OEffnungszeiten_Grosse_Wertstoffhoefe_12_2025_web.pdf', ...r });
 export default [
   hof({ kreis: '09179', city: 'Alling', site: 'wertstoffhof', name: 'Großer Wertstoffhof Alling', operator: 'Abfallwirtschaftsbetrieb des Landkreises Fürstenfeldbruck (AWB)', address: 'Zötzelgrube, 82239 Alling', hours: H('do 16:00-19:00; sa 09:00-12:00'), lat: 48.146302, lng: 11.298878, exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-02-09': 0 }), hours_note: 'An Heiligabend, Silvester und Faschingsdienstag geschlossen.' }),
   hof({ kreis: '09179', city: 'Althegnenberg', site: 'wertstoffhof', name: 'Großer Wertstoffhof Althegnenberg', operator: 'Abfallwirtschaftsbetrieb des Landkreises Fürstenfeldbruck (AWB)', address: 'Bahnhofstraße, 82278 Althegnenberg', hours: H('mo 16:30-19:30; mi 09:00-12:00,14:00-18:00; sa 08:00-12:00'), lat: 48.23575, lng: 11.063879, exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-02-09': 0 }), hours_note: 'An Heiligabend, Silvester und Faschingsdienstag geschlossen.' }),

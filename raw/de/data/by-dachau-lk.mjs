@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Dachau: 20 Recyclinghöfe, betrieben von der Kommunalen Abfallwirtschaft des Landratsamts.
 // Quelle der Öffnungszeiten/Adressen: Abfall-App-Webversion (AWIDO), eingebunden auf der Landkreis-Seite "Alle Entsorgungsanlagen im Landkreis".
 const src = 'https://www.landratsamt-dachau.de/Abfall-Naturschutz-Umwelt/Kommunale-Abfallwirtschaft/Recyclingh%C3%B6fe-Entsorgungsanlagen/Alle-Entsorgungsanlagen-im-Landkreis/';
@@ -19,11 +19,30 @@ const common = {
   exceptions_source_url: src,
   hours_note: 'An allen Feiertagen sowie am 24.12. und 31.12. geschlossen.',
   source_url: src,
+  // Round 8 (2026-12-18): accepted list from the Landratsamt page "Recyclinghöfe & Entsorgungsanlagen"; fees incl. 2027 from the Abfallgebühren page.
+  fees_year: 2027, holidays: 'closed', accepts_source_url: 'https://www.landratsamt-dachau.de/Abfall-Naturschutz-Umwelt/Kommunale-Abfallwirtschaft/Recyclingh%C3%B6fe-Entsorgungsanlagen/',
+  none: ['payment', 'access'], checked_at: '2026-12-18',
+};
+const PAIDTXT = 'gebührenpflichtig nach Menge (alle Gebührenabfälle zusammen): 2027 bis ¼ m³ € 5,00, bis 1 m³ € 20,00; max. 1 m³ pro Woche';
+const FREE = { batterijen: 'kostenlos', cd: 'kostenlos', elektrisch: 'kostenlos', kurk: 'Flaschenkorken', tuinafval: 'kostenlos', glas: 'kostenlos', textiel: 'Kleider und Schuhe', metaal: 'kostenlos', papier: 'kostenlos', cartridges: 'Tonerkartuschen', pmd: 'Verpackungen, kostenlos' };
+const PAIDMAP = { Bauschutt: 'puin', Flachglas: 'vlakglas', Holz: 'hout', Kunststoffe: 'harde-kunststof', Rigips: 'gips', Sperrmüll: 'grof-restafval' };
+const accOf = (notes = []) => {
+  const o = { ...FREE };
+  const m = (notes[0] || '').match(/^Gebührenpflichtig an diesem Hof: (.*).$/);
+  if (m) for (const t of m[1].split(', ')) {
+    if (t === 'Reifen') o.banden = 'Pkw- und Motorradreifen ohne Felgen: € 2,50 pro Stück (ab 01.01.2027: € 5,00)';
+    else if (PAIDMAP[t]) o[PAIDMAP[t]] = PAIDTXT;
+  }
+  const x = notes.join(' ');
+  if (/Kühlgeräte/.test(x)) o['koel-vries'] = '';
+  if (/Leuchtstoffröhren/.test(x)) o.lampen = '';
+  if (/Photovoltaik/.test(x)) o.zonnepanelen = '';
+  return A(o);
 };
 const full = 'di-fr 09:00-12:00,13:00-18:00; sa 09:00-14:00';
 const std = 'di-fr 15:00-18:00; sa 09:00-14:00';
 const paid = (s) => `Gebührenpflichtig an diesem Hof: ${s}.`;
-const hof = (city, site, name, address, hours, lat, lng, extra = {}) => L({ ...common, city, site, name, address, hours: H(hours), lat, lng, ...extra });
+const hof = (city, site, name, address, hours, lat, lng, extra = {}) => L({ ...common, city, site, name, address, hours: H(hours), lat, lng, accepts: accOf(extra.notes), ...extra });
 export default [
   hof('Altomünster', 'recyclinghof', 'Recyclinghof Altomünster', 'Stumpfenbacher Straße 51, 85250 Altomünster', 'di-fr 15:00-18:00; do 10:00-12:00,15:00-18:00; sa 09:00-14:00', 48.379179, 11.261167, { notes: [paid('Bauschutt, Flachglas, Holz, Kunststoffe, Porenbeton, Reifen, Rigips, Sperrmüll')] }),
   hof('Bergkirchen', 'guending', 'Recyclinghof Bergkirchen', 'Günding, Neufeldstraße, am Bauhof, 85232 Bergkirchen', 'mi,fr 15:00-18:00; sa 09:00-13:00', 48.250681, 11.39509, { district: 'Günding', notes: [paid('Bauschutt, Flachglas, Holz, Reifen, Sperrmüll')] }),
@@ -36,7 +55,7 @@ export default [
   hof('Hilgertshausen-Tandern', 'gumpersdorf', 'Recyclinghof Hilgertshausen-Tandern', 'Gumpersdorf, Freisinger Straße, 86567 Hilgertshausen-Tandern', 'di,fr 16:00-18:00; sa 09:00-13:00', 48.429761, 11.369362, { district: 'Gumpersdorf', notes: [paid('Bauschutt, Flachglas, Holz, Kunststoffe, Reifen, Rigips, Sperrmüll')] }),
   hof('Karlsfeld', 'wehrstaudenstrasse', 'Recyclinghof Karlsfeld (Wehrstaudenstraße)', 'Wehrstaudenstraße 81, 85757 Karlsfeld', 'mi 16:00-18:00; fr 15:00-18:00; sa 09:00-13:30', 48.22199, 11.456721, { notes: [paid('Bauschutt, Flachglas, Holz, Reifen, Sperrmüll')] }),
   hof('Karlsfeld', 'rothschwaige', 'Recyclinghof Karlsfeld (Rothschwaige)', 'Alte Münchner Straße, Rothschwaige, Karlsfeld', full, 48.230651, 11.461751, { district: 'Rothschwaige', notes: [paid('Bauschutt, Flachglas, Holz, Reifen, Rigips, Sperrmüll')] }),
-  hof('Karlsfeld', 'feldstrasse', 'Recyclinghof Karlsfeld Feldstraße', 'Feldstraße, 85757 Karlsfeld', 'di,fr 16:00-18:00; sa 10:00-13:00', 48.239738, 11.479038, { notes: ['Kleiner Hof: nur kostenlose Wertstoffe (u. a. Batterien, Elektroschrott, Gartenabfälle, Glas, Papier, Metalle, Verpackungen); kein Sperrmüll, Bauschutt oder Holz. Keine Müllsäcke erhältlich.'], fees: [] }),
+  hof('Karlsfeld', 'feldstrasse', 'Recyclinghof Karlsfeld Feldstraße', 'Feldstraße, 85757 Karlsfeld', 'di,fr 16:00-18:00; sa 10:00-13:00', 48.239738, 11.479038, { accepts: A({ batterijen: 'kostenlos', elektrisch: 'kostenlos', tuinafval: 'kostenlos', glas: 'kostenlos', papier: 'kostenlos', metaal: 'kostenlos', pmd: 'Verpackungen, kostenlos' }), not_accepted: ['grof-restafval', 'puin', 'hout'], fees: [{ item: 'Wertstoffe', price: 'kostenlos' }], notes: ['Kleiner Hof: nur kostenlose Wertstoffe (u. a. Batterien, Elektroschrott, Gartenabfälle, Glas, Papier, Metalle, Verpackungen); kein Sperrmüll, Bauschutt oder Holz. Keine Müllsäcke erhältlich.'] }),
   hof('Markt Indersdorf', 'recyclinghof', 'Recyclinghof Markt Indersdorf', 'Heinrich-Lanz-Straße 12, Gewerbegebiet, 85229 Markt Indersdorf', full, 48.352101, 11.376583, { notes: [paid('Bauschutt, Flachglas, Holz, Porenbeton, Reifen, Rigips, Sperrmüll')] }),
   hof('Petershausen', 'recyclinghof', 'Recyclinghof Petershausen', 'Heimweg, 85238 Petershausen', std, 48.408458, 11.479861, { notes: [paid('Bauschutt, Flachglas, Holz, Kunststoffe, Reifen, Rigips, Sperrmüll')] }),
   hof('Pfaffenhofen an der Glonn', 'recyclinghof', 'Recyclinghof Pfaffenhofen a.d.Glonn', 'Gerda-Hasselfeldt-Ring, 85235 Pfaffenhofen an der Glonn', std, 48.302066, 11.18018, { notes: [paid('Bauschutt, Flachglas, Holz, Kunststoffe, Porenbeton, Reifen, Rigips, Sperrmüll')] }),

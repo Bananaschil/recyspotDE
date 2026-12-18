@@ -1,9 +1,20 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A as AW } from '../lib.mjs';
 // Landkreis Eichstätt: the 30 Wertstoffhöfe listed by the Landkreis on
 // https://www.landkreis-eichstaett.de/buergerservice/themen/abfallwirtschaft/wertstoffhoefe
 // (the page does not name an operator per Hof; operator set to the Landkreis). The Caritas-Markt Gaimersheim (INKB) is in by-ingolstadt.mjs.
 const SRC = 'https://www.landkreis-eichstaett.de/buergerservice/themen/abfallwirtschaft/wertstoffhoefe';
-const W = (o) => L({ kreis: '09176', operator: 'Landkreis Eichstätt', appointment: 'none', checked_at: '2026-12-16', source_url: SRC, ...o });
+// Round 8 (2026-12-18): accepts derived from each Hof's list (Landkreis page); Sperrmüll/Altholz rules from the Landkreis Sperrmüll page.
+const SPM = 'https://www.landkreis-eichstaett.de/buergerservice/themen/abfallwirtschaft/sperrmuell';
+const KW = [[/Altfett/, 'frituurvet', ''], [/Batterien/, 'batterijen', ''], [/CDs/, 'cd', ''], [/Dosen/, 'metaal', ''], [/Elektrogeräte/, 'elektrisch', ''],
+  [/Flachglas/, 'vlakglas', ''], [/Flaschenglas/, 'glas', ''], [/Altholz A I/, 'hout', ''], [/A I–A IV|A IV/, 'c-hout', 'Altholz aus dem Außenbereich, max. 1 m³'], [/Kartonagen/, 'papier', 'Kartonagen'],
+  [/Korken/, 'kurk', ''], [/Neonröhren/, 'lampen', 'Neonröhren'], [/Schrott/, 'metaal', ''], [/Sperrmüll/, 'grof-restafval', 'bis 3 m³ kostenlos'], [/Tonerpatronen/, 'cartridges', ''],
+  [/Hartkunststoffe/, 'harde-kunststof', ''], [/Gebrauchtwaren/, 'kringloop', 'funktionsfähige Gebrauchtwaren'], [/Grüngut|Gartenabf/, 'tuinafval', ''], [/Bauschutt/, 'puin', ''], [/Altkleider|Textil/, 'textiel', '']];
+const accOf = (notes = []) => { const t = notes.join(' '); const o = {}; for (const [re, k, v] of KW) if (re.test(t) && !(k in o)) o[k] = v; return AW(o); };
+const W = (o) => L({ kreis: '09176', operator: 'Landkreis Eichstätt', appointment: 'none', source_url: SRC, ...o,
+  accepts: accOf(o.notes), accepts_source_url: SRC, checked_at: '2026-12-18',
+  fees: /Sperrmüll/.test((o.notes || []).join(' ')) ? [{ item: 'Sperrmüll in haushaltsüblichen Mengen (bis 3 m³)', price: 'kostenlos' }] : [], fees_source_url: SPM,
+  limits: 'Sperrmüll in haushaltsüblichen Mengen bis 3 m³; Altholz aus dem Außenbereich max. 1 m³.',
+  none: ['payment', 'phone', 'access', 'exceptions', 'holidays', ...(/Sperrmüll/.test((o.notes || []).join(' ')) ? [] : ['fees'])] });
 const P = (label, hours, from, to) => ({ label, hours: H(hours), period: { from, to } });
 const WT = (hours) => ({ label: 'Winterzeit', hours: H(hours), period: { wintertime: true, offset_days: 0 } });
 const DEZFEB = (hours) => P('Dezember bis Februar', hours, '12-01', '02-29');

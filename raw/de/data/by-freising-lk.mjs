@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Source: Landratsamt Freising, "Adressen und Öffnungszeiten der Wertstoffhöfe im Landkreis Freising" (Stand 02/2025),
 // linked as "Öffnungszeiten der Wertstoffhöfe" on the Abfallberatung page.
 const src = 'https://www.kreis-freising.de/fileadmin/user_upload/Aktuelles_News/2024/Abfall/250305_WSH_OEffnungszeiten_2025.pdf';
@@ -8,7 +8,16 @@ const N = {
   flach: 'Annahme von Flachglas.',
   pv: 'Annahme von Photovoltaikmodulen.',
 };
+// Round 8 (2026-12-18): accepts from the Landkreis Abfall-ABC (Stand 11/2021), Sperrmüll fee from the Gebührensatzung ab 01.01.2026 (§ 4 Abs. 8).
+const ABC = 'https://www.kreis-freising.de/fileadmin/user_upload/Aemter/Amt_fuer_Umweltschutz_und_Abfall/Abfallberatung/LRA_Freising_Abfall-ABC_22-11.pdf';
+const SATZUNG = 'https://www.kreis-freising.de/fileadmin/user_upload/Aktuelles_News/2023/Abfall/Abfallgeb%C3%BChrensatzung_LK_Freising_ab_01.01.26_A.pdf';
+const BASE = { 'grof-restafval': 'haushaltsübliche Mengen, € 7,00 je angefangene 1/4 m³', elektrisch: 'kostenlos', lampen: 'Energiesparlampen und Leuchtstoffröhren', cd: '', cartridges: '',
+  frituurvet: 'Speiseöle und -fette im Fass', batterijen: 'beim Personal abgeben', 'harde-kunststof': 'nur PE und PP (kein PVC)', papier: '', metaal: 'Schrottcontainer' };
+const EXTRA = { batt: { batterijen: 'beim Personal abgeben, auch Kfz-Batterien' }, kuehl: { 'koel-vries': '' }, flach: { vlakglas: '' }, pv: { zonnepanelen: 'Kleinmengen' } };
 const hof = (city, street, hours, phone, notes = [], extra = {}) => L({
+  accepts: A(Object.assign({}, BASE, ...notes.map((n) => EXTRA[n]))), not_accepted: ['kca'], hazardous: false, accepts_source_url: ABC,
+  fees: [{ item: 'Sperrmüll', price: '€ 7,00 je angefangene 1/4 m³' }, { item: 'Elektro- und Elektronikschrott', price: 'kostenlos' }], fees_source_url: SATZUNG, fees_year: 2026,
+  limits: 'Sperrmüll nur in haushaltsüblichen Mengen.', none: ['payment', 'access', 'exceptions', 'holidays'], checked_at: '2026-12-18',
   kreis: '09178', city, site: 'wertstoffhof', name: `Wertstoffhof ${city}`, operator: 'Landkreis Freising (Landratsamt, Abfallwirtschaft)',
   address: `${street}, ${city}`, hours: H(hours), phone, appointment: 'none',
   hours_note: 'Montags sind alle Wertstoffhöfe geschlossen. Problemmüll wird nicht an den Wertstoffhöfen, sondern zu eigenen Sammelterminen angenommen.',

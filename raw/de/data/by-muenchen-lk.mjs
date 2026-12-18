@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis München: the Gemeinden/Städte (and the Zweckverband München-Südost for Aying, Brunnthal, Hohenbrunn,
 // Höhenkirchen-Siegertsbrunn, Neubiberg, Putzbrunn) run their own Wertstoffhöfe. List of Gemeinde pages:
 // https://www.landkreis-muenchen.de/themen/umwelt/abfall/abfallsystem-im-landkreis/abfallwirtschaftliche-informationen-der-gemeinden-staedte-und-des-zvmso/
@@ -6,7 +6,7 @@ const W = (o) => L({ kreis: '09184', appointment: 'none', checked_at: '2026-12-1
 // "an Feiertagen geschlossen" -> Christmas/New Year public holidays
 const FT = { '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0, '2027-01-06': 0 };
 const WINTER = { wintertime: true, offset_days: 0 };
-export default [
+const LIST = [
   W({
     city: 'Aschheim', site: 'kopernikusstrasse', name: 'Wertstoffhof der Gemeinde Aschheim', operator: 'Gemeinde Aschheim',
     address: 'Kopernikusstraße 10, 85609 Aschheim', phone: '089 90198287',
@@ -226,3 +226,109 @@ export default [
     source_url: 'https://www.schaeftlarn.de/adressen/wertstoffhof-beim-rathaus/',
   }),
 ];
+// Round 8 (2026-12-18): accepted waste, fees and other fields per Hof, from each Hof's source page (keyed by city|site).
+const K = 'kostenlos';
+const R8 = {
+  'Aschheim|kopernikusstrasse': {
+    accepts: A({ papier: K, glas: 'farbsortiert, ' + K, 'grof-restafval': 'bis 2 m³ pro Tag, ' + K, metaal: K, elektrisch: K, puin: 'nur inerter Bauschutt, max. 50 Liter, ' + K, batterijen: K, hout: 'leicht behandelt und unbehandelt, bis 2 m³ pro Tag, ' + K, cd: K, cartridges: 'leer, ' + K, lampen: 'Leuchtstoffröhren, ' + K, piepschuim: K, banden: 'max. 4 Altreifen pro Monat' }),
+    not_accepted: ['c-hout', 'gips', 'mineralwolle'],
+    fees: [{ item: 'Papier, Glas, Sperrmüll, Metalle, Elektrogeräte, inerter Bauschutt, Batterien, Holz, CDs, Druckerpatronen, Leuchtstoffröhren, Styropor', price: 'gebührenfrei' }],
+    limits: 'Sperrmüll und Holz max. 2 m³ pro Tag; Altreifen max. 4 pro Monat; Bauschutt max. 50 Liter. Kein Altholz A4, kein Gasbeton, Schamott, Dämmwolle oder Rigips.',
+    none: ['payment', 'holidays', 'exceptions'],
+  },
+  'Baierbrunn|buchenhain': { none: ['fees', 'payment', 'phone', 'holidays', 'limits'] },
+  'Feldkirchen|kapellenstrasse': {
+    accepts: A({ 'grof-restafval': '€ 10,00 je angefangenen halben m³' }),
+    fees: [{ item: 'Sperrmüll', price: '€ 10,00 je angefangenen 1/2 m³' }], fees_source_url: 'https://www.feldkirchen.de/umwelt/abfallwirtschaft',
+    none: ['payment', 'phone', 'holidays', 'limits', 'access'],
+  },
+  'Garching b. München|bauhof': { holidays: 'closed', none: ['fees', 'payment', 'phone'] },
+  'Gräfelfing|lochhamer-schlag': {
+    accepts: A({ papier: '', metaal: 'Buntmetalle, Schrott und Alteisen (auch Fahrräder), Autofelgen ohne Reifen', tuinafval: 'Äste, frisches Gras, Laub', puin: 'Steine, Keramik, Porzellan, Ton', textiel: '', pmd: 'saubere Kunststoffverpackungen', batterijen: 'Auto- und Motorradbatterien', piepschuim: 'Form- und Festteile, keine Verpackungschips', 'grof-restafval': '', 'koel-vries': '', elektrisch: '', glas: 'Weiß-, Braun- und Grünglas', cartridges: '' }),
+    not_accepted: ['banden'], none: ['fees', 'payment', 'holidays', 'exceptions'],
+  },
+  'Grasbrunn|neukeferloh': {
+    accepts: A({ 'grof-restafval': 'bis 1 m³ kostenfrei, jeder weitere m³ € 12,00', tuinafval: '' }),
+    fees: [{ item: 'Sperrmüll bis 1 m³', price: 'kostenfrei' }, { item: 'Sperrmüll je weiteren m³', price: '€ 12,00' }], fees_source_url: 'https://www.grasbrunn.de/wertstoffmanagement',
+    none: ['payment', 'phone', 'holidays', 'exceptions', 'limits'],
+  },
+  'Grasbrunn|harthausen': {
+    accepts: A({ 'grof-restafval': 'bis 1 m³ kostenfrei, jeder weitere m³ € 12,00', tuinafval: '' }),
+    fees: [{ item: 'Sperrmüll bis 1 m³', price: 'kostenfrei' }, { item: 'Sperrmüll je weiteren m³', price: '€ 12,00' }], fees_source_url: 'https://www.grasbrunn.de/wertstoffmanagement',
+    access: 'Nur für Gemeindebürger (Ausweispflicht).',
+    none: ['payment', 'holidays', 'exceptions', 'limits'],
+  },
+  'Grünwald|toelzer-strasse': {
+    accepts: A({ puin: '', 'c-hout': 'behandeltes Altholz', metaal: '', 'grof-restafval': '' }),
+    fees: [{ item: 'Straßlach-Dingharting: Anlieferung bis 1 m³', price: 'kostenlos' }, { item: 'Bauschutt', price: '€ 20,00 pro m³' }, { item: 'Altholz, behandelt', price: '€ 20,00 pro m³' }, { item: 'Altmetall', price: '€ 5,00 pro m³' }, { item: 'Sperrmüll', price: '€ 20,00 pro m³' }],
+    limits: 'Für Bürger aus Straßlach-Dingharting bis 1 m³ kostenfrei, größere Mengen gebührenpflichtig.',
+    none: ['payment', 'phone', 'holidays', 'exceptions'],
+  },
+  'Haar|keferloher-strasse': {
+    accepts: A({ glas: K, vlakglas: K, textiel: 'Altkleider, Schuhe und Textilien, ' + K, puin: 'Bauschutt und Erde, ' + K, grond: 'mit Bauschutt, ' + K, elektrisch: K, tuinafval: K, kurk: K, papier: K, metaal: 'Schrott und Buntmetalle, ' + K, frituurvet: K, 'grof-restafval': 'haushaltsübliche Menge, ' + K, hout: 'haushaltsübliche Menge, ' + K, batterijen: 'Kleinbatterien und Lithiumakkus', cartridges: '' }),
+    not_accepted: ['banden', 'altolie'], hazardous: false,
+    limits: 'Haushaltsübliche Mengen.', none: ['payment', 'phone', 'holidays', 'exceptions'],
+  },
+  'Ismaning|osterfeldstrasse': {
+    accepts: A({ textiel: K, puin: 'bis 50 Liter, ' + K, batterijen: K, cd: K, elektrisch: K, tuinafval: K, glas: K, vlakglas: K, hout: K, kurk: K, 'koel-vries': K, metaal: K, papier: K, zonnepanelen: 'bis 10 m³, vorher telefonisch anmelden', 'grof-restafval': K, piepschuim: K }),
+    hazardous: false, phone: '089 960900-191', limits: 'Haushaltsübliche Mengen; Bauschutt bis 50 Liter; PV-Module bis 10 m³.',
+    none: ['payment', 'holidays', 'exceptions', 'access'],
+  },
+  'Neuried|muenchner-strasse': {
+    accepts: A({ 'grof-restafval': 'max. 1 m³ pro Tag', puin: 'max. 30 Liter pro Tag', tuinafval: 'max. 2 m³ pro Tag', elektrisch: 'haushaltsübliche Mengen' }),
+    notes: ['Keine gewerblichen Abfälle und keine Haushaltsauflösungen.'], none: ['fees', 'payment', 'phone', 'holidays', 'exceptions'],
+  },
+  'Oberhaching|gruenwalder-weg': {
+    accepts: A({ glas: 'blau, grün, rot, weiß, braun', papier: '', pmd: 'nur in begründeten Ausnahmefällen', hout: 'unbehandelt und behandelt', metaal: 'Metallschrott, Buntmetalle, Aluminium', 'grof-restafval': 'haushaltsübliche Menge', puin: 'bis 100 Liter je Baumaßnahme', piepschuim: 'Großteile', textiel: '', cd: '', kurk: '', batterijen: '' }),
+    limits: 'Sperrmüll in haushaltsüblicher Menge; Bauschutt bis 100 Liter je Baumaßnahme.', none: ['fees', 'payment', 'phone', 'holidays'],
+  },
+  'Oberschleißheim|mittenheimer-strasse': { holidays: 'closed', none: ['fees', 'payment', 'limits'] },
+  'Ottobrunn|haidgraben': {
+    accepts: A({ asbest: 'Kleinmenge, angefeuchtet und staubdicht in Folie verpackt', banden: 'max. 4 Stück, € 3,00 pro Reifen', puin: 'max. 0,5 m³', metaal: '', cd: '', elektrisch: '', tuinafval: 'max. 1,5 m³', glas: '', hout: 'max. 2,5 m³, max. 2 m lang', kurk: '', 'koel-vries': '', pmd: 'Kunststoff- und Metallverpackungen', papier: '', 'grof-restafval': 'max. 2,5 m³, max. 2 m lang', piepschuim: 'Styroporverpackungen', textiel: 'in transparenten Säcken', cartridges: '', kca: 'Dauersammelstelle, haushaltsübliche Kleinmengen' }),
+    holidays: 'closed',
+    limits: 'Haushaltsübliche Mengen; keine Wohnungsauflösungen. Sperrmüll und Holz je max. 2,5 m³, Gartenabfälle max. 1,5 m³, Bauschutt max. 0,5 m³ (einmal pro Maßnahme), Reifen max. 4 Stück.',
+    none: ['payment'],
+  },
+  'Planegg|muenchner-strasse': {
+    accepts: A({ 'grof-restafval': '', hout: 'Altholz', puin: '5 Eimer à 10 Liter', metaal: '', elektrisch: '', tuinafval: '', papier: '', asbest: 'Asbestzement, luftdicht verpackt', mineralwolle: 'luftdicht verpackt', banden: '€ 3,00 ohne Felge, € 6,00 mit Felge', batterijen: '', lampen: 'Leuchtstoffröhren', kringloop: 'Wertstoffbörse für gut erhaltene Gegenstände' }),
+    holidays: 'closed', none: ['payment'],
+  },
+  'Pullach i. Isartal|zugspitzstrasse': {
+    accepts: A({ elektrisch: K, 'c-hout': 'lose; ab dem zweiten angefangenen m³ gebührenpflichtig', gips: 'Rigips und Ytong, getrennt; über 0,25 m³ gebührenpflichtig', piepschuim: 'HBCD-haltiges Dämmmaterial; über 0,5 m³ gebührenpflichtig', tuinafval: 'ab dem dritten angefangenen m³ gebührenpflichtig', kringloop: 'Wertstoffbörse für gut erhaltene Gegenstände' }),
+    not_accepted: ['asbest', 'mineralwolle'], holidays: 'closed',
+    fees: [{ item: 'Holz der Kategorie IV, lose', price: 'gebührenpflichtig ab dem zweiten angefangenen m³' }, { item: 'Gipskarton und Ytong-Steine', price: 'gebührenpflichtig über 0,25 m³' }, { item: 'HBCD-haltiges Dämmmaterial', price: 'gebührenpflichtig über 0,5 m³' }, { item: 'Gartenabfälle', price: 'gebührenpflichtig ab dem dritten angefangenen m³' }],
+    fees_source_url: 'https://www.pullach.de/wp-content/uploads/2020/06/Annahmegeb-am-Wsth-f%C3%BCr-priv-Hh.-ab-Januar-2020.pdf',
+    verify: '[quelle] Gebührenliste (gültig ab 2020) als PDF ohne lesbare Beträge; nur die Freimengen sind sicher.',
+    none: ['payment', 'phone'],
+  },
+  'Sauerlach|muehlweg': { none: ['fees', 'payment', 'phone', 'limits', 'access', 'holidays', 'exceptions'] },
+  'Unterföhring|birkenhofstrasse': {
+    accepts: A({ 'grof-restafval': 'max. 2 m³', tuinafval: '', hout: 'Altholz, max. 2 m³', metaal: '', pmd: 'Dosen und Verpackungen mit Grünem Punkt', elektrisch: '', 'koel-vries': '', glas: '', papier: '', textiel: '', puin: 'nur reiner Bauschutt, max. 50 Liter', kurk: '', cd: 'mitsamt Hüllen', cartridges: '' }),
+    not_accepted: ['restafval', 'banden', 'boomstronken'],
+    limits: 'Sperrmüll und Altholz max. 2 m³; reiner Bauschutt max. 50 Liter; keine Haushaltsauflösungen, kein gemischter Bauschutt.',
+    none: ['payment', 'holidays', 'phone'],
+  },
+  'Unterhaching|biberger-strasse': {
+    accepts: A({ hout: 'gewerbeähnliches Holz (z. B. Obstkisten, Paletten), max. 4 Stück', textiel: 'gut erhalten, in Tüten; Schuhe paarweise', batterijen: '', puin: 'Kleinstmengen bis 100 Liter (auch Fensterglas, Fliesen, Keramik)', gips: 'Rigips, Gipskarton, Ytong als Bauschutt bis 100 Liter', cd: '', elektrisch: '', 'koel-vries': '', zonnepanelen: '', lampen: 'Energiesparlampen, Leuchtstoffröhren, LED', tuinafval: 'max. 150 cm lang, Ø max. 10 cm', kurk: '', metaal: '', papier: '', gasflessen: 'nur restentleerte Helium-Ballongasflaschen', 'grof-restafval': 'max. 3 m x 2 m x 1 m', cartridges: '', pmd: 'Verpackungen für die Gelbe Tonne', piepschuim: 'nur Verpackungsstyropor', glas: '', restafval: 'volle Restmüllsäcke', luiers: 'volle Windelsäcke' }),
+    not_accepted: ['banden', 'kca'], hazardous: false,
+    fees: [{ item: 'Anlieferung in haushaltsüblichen Mengen', price: 'kostenlos' }],
+    limits: 'Max. 2 m³ pro Tag (etwa eine Pkw-Kombi-Ladung); größere Mengen vorher mit der Gemeinde abstimmen. Sanitärkeramik max. 2 Stück, Dispersionsfarbe max. 20 Liter.',
+    holidays: 'closed', none: ['payment', 'phone'],
+  },
+  'Unterschleißheim|landshuter-strasse': { none: ['fees', 'payment', 'access', 'holidays', 'exceptions'] },
+  'Kirchheim b. München|aschheimer-weg': {
+    accepts: A({ tuinafval: 'bis 4 m³ je Anliefertag kostenlos', 'grof-restafval': '' }),
+    fees: [{ item: 'Anlieferung im Rahmen der Freimengen', price: 'kostenfrei' }], fees_source_url: 'https://kirchheim-heimstetten.de/abfall',
+    limits: 'Freimengen je Anliefertag, z. B. Grüngut bis 4 m³; Äste gebündelt, max. 1,5 m lang.', holidays: 'closed', none: ['payment'],
+  },
+  'Schäftlarn|rathaus': {
+    accepts: A({ papier: '', lampen: 'Leuchtstoffröhren, Energiesparlampen', piepschuim: '', kurk: '', batterijen: '', textiel: '', glas: '', elektrisch: 'nur samstags' }),
+    none: ['fees', 'payment', 'phone', 'limits', 'access', 'holidays'],
+  },
+};
+export default LIST.map((r) => {
+  const o = R8[r.city + '|' + r.site];
+  if (!o) return r;
+  const none = [...new Set([...(r.none || []), ...(o.none || [])])].filter((k) => !(k in o) || k === 'none');
+  return { ...r, ...o, notes: [...(r.notes || []), ...(o.notes || [])], none, checked_at: '2026-12-18' };
+});
