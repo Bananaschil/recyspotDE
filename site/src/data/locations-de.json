@@ -87747,19 +87747,55 @@
      "price": "kostenlos"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 0,5 m³",
-     "price": "7,00 €"
+     "item": "Restsperrmüll und Altholz (A I–A III) ohne Berechtigungsschein",
+     "price": "bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 1,0 m³",
-     "price": "14,00 €"
+     "item": "Brennbarer Gewerbemüll, brennbare Bauabfälle",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
     },
     {
-     "item": "Sperrmüll, jeder weitere Kubikmeter",
-     "price": "14,00 €"
+     "item": "Brennbarer Hausmüll",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
+    },
+    {
+     "item": "Bioabfall",
+     "price": "233,45 € je Tonne über 100 kg; unter 100 kg pauschal 23,40 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen (Bauschutt)",
+     "price": "110,32 € je Tonne über 100 kg; unter 100 kg pauschal 11,00 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen asbesthaltig",
+     "price": "209,62 € je Tonne über 100 kg; unter 100 kg pauschal 21,00 €"
+    },
+    {
+     "item": "Mineralische Dämmmaterialien",
+     "price": "606,78 € je Tonne über 100 kg; unter 100 kg pauschal 60,70 €"
+    },
+    {
+     "item": "Erdaushub (unbelastet)",
+     "price": "15,50 € je Tonne über 100 kg; unter 100 kg pauschal 10,00 €"
+    },
+    {
+     "item": "Ohne Waage (Ausfall oder Annahmestelle ohne Waage), je m³",
+     "price": "Gewerbe-/Hausmüll und brennbare Bauabfälle 27,00 €, Sperrmüll/Altholz über 3 m³ 14,00 €, Bioabfall 23,40 €, Baurestmassen 11,00 €, asbesthaltig 21,00 €, Dämmmaterial 60,70 €, Erdaushub 10,00 €"
+    },
+    {
+     "item": "Pkw-Altreifen mit Felge / ohne Felge",
+     "price": "5,00 € / 3,00 € je Stück"
+    },
+    {
+     "item": "Grüngut aus Haushaltungen",
+     "price": "kostenlos"
+    },
+    {
+     "item": "Mehraufwand (z. B. nicht korrekt verpackter Asbest)",
+     "price": "25,00 € Pauschale"
     }
    ],
-   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/sperrmuell-1",
+   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1",
    "accepts_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "exceptions": [
     {
@@ -87773,7 +87809,6 @@
    ],
    "exceptions_source_url": "https://www.abfallwirtschaft-pforzheim.de/",
    "hazardous": false,
-   "verify": "[blocked] Gebühren für Altholz, Bauschutt, Asbest, KMF, Reifen u. a. (§ 23 Selbstanlieferung) nicht lesbar: Gebührenseite leer (https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1), Satzung nur als Scan (https://www.abfallwirtschaft-pforzheim.de/fileadmin/user_upload/user_upload/Abfallwirtschaftssatzung_2025.pdf).",
    "checked_at": "2026-12-18",
    "source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "district": "Hohberg",
@@ -87810,7 +87845,7 @@
     {
      "type": "grof-restafval",
      "label": "Sperrmüll",
-     "price": "gebührenpflichtig; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos"
+     "price": "mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos; sonst bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
      "type": "matrassen",
@@ -87825,7 +87860,7 @@
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), gebührenpflichtig"
+     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich); bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
      "type": "metaal",
@@ -87869,42 +87904,42 @@
     {
      "type": "restafval",
      "label": "Restmüll",
-     "price": "brennbarer Haus- und Gewerbemüll, gebührenpflichtig"
+     "price": "brennbarer Haus- und Gewerbemüll: 268,59 € je Tonne über 100 kg, unter 100 kg pauschal 27,00 €"
     },
     {
      "type": "gft",
      "label": "Bioabfall",
-     "price": "gebührenpflichtig"
+     "price": "233,45 € je Tonne über 100 kg, unter 100 kg pauschal 23,40 €"
     },
     {
      "type": "puin",
      "label": "Bauschutt",
-     "price": "mineralischer Bauschutt, gebührenpflichtig, max. 1,5 t pro Anlieferung"
+     "price": "mineralischer Bauschutt, max. 1,5 t pro Anlieferung; 110,32 € je Tonne über 100 kg, unter 100 kg pauschal 11,00 €"
     },
     {
      "type": "gips",
      "label": "Gips / Gipskarton",
-     "price": "gipshaltiger Bauschutt, gebührenpflichtig, max. 1,5 t pro Anlieferung"
+     "price": "gipshaltiger Bauschutt, max. 1,5 t pro Anlieferung, gebührenpflichtig (eigener Satz nicht genannt)"
     },
     {
      "type": "asbest",
      "label": "Asbest",
-     "price": "gebührenpflichtig, max. 1,5 t pro Anlieferung, nur staubdicht in zugelassenen Big-Bags"
+     "price": "max. 1,5 t pro Anlieferung, nur staubdicht in zugelassenen Big-Bags; 209,62 € je Tonne über 100 kg, unter 100 kg pauschal 21,00 €"
     },
     {
      "type": "mineralwolle",
      "label": "Mineralwolle (KMF)",
-     "price": "gebührenpflichtig, max. 0,5 t pro Anlieferung, nur staubdicht in zugelassenen Big-Bags"
+     "price": "max. 0,5 t pro Anlieferung, nur staubdicht in zugelassenen Big-Bags; 606,78 € je Tonne über 100 kg, unter 100 kg pauschal 60,70 €"
     },
     {
      "type": "banden",
      "label": "Altreifen",
-     "price": "Pkw-Altreifen mit und ohne Felge, gebührenpflichtig"
+     "price": "Pkw-Altreifen mit Felge 5,00 €, ohne Felge 3,00 € je Stück"
     },
     {
      "type": "grond",
      "label": "Erdaushub / Boden",
-     "price": "unbelasteter Erdaushub, gebührenpflichtig"
+     "price": "unbelasteter Erdaushub: 15,50 € je Tonne über 100 kg, unter 100 kg pauschal 10,00 €"
     },
     {
      "type": "koel-vries",
@@ -87948,19 +87983,55 @@
      "price": "kostenlos"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 0,5 m³",
-     "price": "7,00 €"
+     "item": "Restsperrmüll und Altholz (A I–A III) ohne Berechtigungsschein",
+     "price": "bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 1,0 m³",
-     "price": "14,00 €"
+     "item": "Brennbarer Gewerbemüll, brennbare Bauabfälle",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
     },
     {
-     "item": "Sperrmüll, jeder weitere Kubikmeter",
-     "price": "14,00 €"
+     "item": "Brennbarer Hausmüll",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
+    },
+    {
+     "item": "Bioabfall",
+     "price": "233,45 € je Tonne über 100 kg; unter 100 kg pauschal 23,40 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen (Bauschutt)",
+     "price": "110,32 € je Tonne über 100 kg; unter 100 kg pauschal 11,00 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen asbesthaltig",
+     "price": "209,62 € je Tonne über 100 kg; unter 100 kg pauschal 21,00 €"
+    },
+    {
+     "item": "Mineralische Dämmmaterialien",
+     "price": "606,78 € je Tonne über 100 kg; unter 100 kg pauschal 60,70 €"
+    },
+    {
+     "item": "Erdaushub (unbelastet)",
+     "price": "15,50 € je Tonne über 100 kg; unter 100 kg pauschal 10,00 €"
+    },
+    {
+     "item": "Ohne Waage (Ausfall oder Annahmestelle ohne Waage), je m³",
+     "price": "Gewerbe-/Hausmüll und brennbare Bauabfälle 27,00 €, Sperrmüll/Altholz über 3 m³ 14,00 €, Bioabfall 23,40 €, Baurestmassen 11,00 €, asbesthaltig 21,00 €, Dämmmaterial 60,70 €, Erdaushub 10,00 €"
+    },
+    {
+     "item": "Pkw-Altreifen mit Felge / ohne Felge",
+     "price": "5,00 € / 3,00 € je Stück"
+    },
+    {
+     "item": "Grüngut aus Haushaltungen",
+     "price": "kostenlos"
+    },
+    {
+     "item": "Mehraufwand (z. B. nicht korrekt verpackter Asbest)",
+     "price": "25,00 € Pauschale"
     }
    ],
-   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/sperrmuell-1",
+   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1",
    "accepts_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "exceptions": [
     {
@@ -87974,7 +88045,6 @@
    ],
    "exceptions_source_url": "https://www.abfallwirtschaft-pforzheim.de/",
    "hazardous": false,
-   "verify": "[blocked] Gebühren für Altholz, Bauschutt, Asbest, KMF, Reifen u. a. (§ 23 Selbstanlieferung) nicht lesbar: Gebührenseite leer (https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1), Satzung nur als Scan (https://www.abfallwirtschaft-pforzheim.de/fileadmin/user_upload/user_upload/Abfallwirtschaftssatzung_2025.pdf).",
    "checked_at": "2026-12-18",
    "source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "district": "Huchenfeld",
@@ -88005,7 +88075,7 @@
     {
      "type": "grof-restafval",
      "label": "Sperrmüll",
-     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst 7,00 € je 0,5 m³ bzw. 14,00 € je m³"
+     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "matrassen",
@@ -88020,7 +88090,7 @@
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), gebührenpflichtig, max. 3 m³"
+     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), max. 3 m³; bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "metaal",
@@ -88103,19 +88173,55 @@
      "price": "kostenlos"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 0,5 m³",
-     "price": "7,00 €"
+     "item": "Restsperrmüll und Altholz (A I–A III) ohne Berechtigungsschein",
+     "price": "bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 1,0 m³",
-     "price": "14,00 €"
+     "item": "Brennbarer Gewerbemüll, brennbare Bauabfälle",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
     },
     {
-     "item": "Sperrmüll, jeder weitere Kubikmeter",
-     "price": "14,00 €"
+     "item": "Brennbarer Hausmüll",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
+    },
+    {
+     "item": "Bioabfall",
+     "price": "233,45 € je Tonne über 100 kg; unter 100 kg pauschal 23,40 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen (Bauschutt)",
+     "price": "110,32 € je Tonne über 100 kg; unter 100 kg pauschal 11,00 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen asbesthaltig",
+     "price": "209,62 € je Tonne über 100 kg; unter 100 kg pauschal 21,00 €"
+    },
+    {
+     "item": "Mineralische Dämmmaterialien",
+     "price": "606,78 € je Tonne über 100 kg; unter 100 kg pauschal 60,70 €"
+    },
+    {
+     "item": "Erdaushub (unbelastet)",
+     "price": "15,50 € je Tonne über 100 kg; unter 100 kg pauschal 10,00 €"
+    },
+    {
+     "item": "Ohne Waage (Ausfall oder Annahmestelle ohne Waage), je m³",
+     "price": "Gewerbe-/Hausmüll und brennbare Bauabfälle 27,00 €, Sperrmüll/Altholz über 3 m³ 14,00 €, Bioabfall 23,40 €, Baurestmassen 11,00 €, asbesthaltig 21,00 €, Dämmmaterial 60,70 €, Erdaushub 10,00 €"
+    },
+    {
+     "item": "Pkw-Altreifen mit Felge / ohne Felge",
+     "price": "5,00 € / 3,00 € je Stück"
+    },
+    {
+     "item": "Grüngut aus Haushaltungen",
+     "price": "kostenlos"
+    },
+    {
+     "item": "Mehraufwand (z. B. nicht korrekt verpackter Asbest)",
+     "price": "25,00 € Pauschale"
     }
    ],
-   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/sperrmuell-1",
+   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1",
    "accepts_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "exceptions": [
     {
@@ -88129,7 +88235,6 @@
    ],
    "exceptions_source_url": "https://www.abfallwirtschaft-pforzheim.de/",
    "hazardous": false,
-   "verify": "[blocked] Gebühren für Altholz, Bauschutt, Asbest, KMF, Reifen u. a. (§ 23 Selbstanlieferung) nicht lesbar: Gebührenseite leer (https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1), Satzung nur als Scan (https://www.abfallwirtschaft-pforzheim.de/fileadmin/user_upload/user_upload/Abfallwirtschaftssatzung_2025.pdf).",
    "checked_at": "2026-12-18",
    "source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "district": "Büchenbronn",
@@ -88153,7 +88258,7 @@
     {
      "type": "grof-restafval",
      "label": "Sperrmüll",
-     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst 7,00 € je 0,5 m³ bzw. 14,00 € je m³"
+     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "matrassen",
@@ -88168,7 +88273,7 @@
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), gebührenpflichtig, max. 3 m³"
+     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), max. 3 m³; bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "metaal",
@@ -88245,19 +88350,55 @@
      "price": "kostenlos"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 0,5 m³",
-     "price": "7,00 €"
+     "item": "Restsperrmüll und Altholz (A I–A III) ohne Berechtigungsschein",
+     "price": "bis 3 m³ bzw. unter 100 kg: bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €; über 3 m³ 438,20 € je Tonne"
     },
     {
-     "item": "Sperrmüll ohne Berechtigungsschein, 1,0 m³",
-     "price": "14,00 €"
+     "item": "Brennbarer Gewerbemüll, brennbare Bauabfälle",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
     },
     {
-     "item": "Sperrmüll, jeder weitere Kubikmeter",
-     "price": "14,00 €"
+     "item": "Brennbarer Hausmüll",
+     "price": "268,59 € je Tonne über 100 kg; unter 100 kg pauschal 27,00 €"
+    },
+    {
+     "item": "Bioabfall",
+     "price": "233,45 € je Tonne über 100 kg; unter 100 kg pauschal 23,40 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen (Bauschutt)",
+     "price": "110,32 € je Tonne über 100 kg; unter 100 kg pauschal 11,00 €"
+    },
+    {
+     "item": "Mineralische Baurestmassen asbesthaltig",
+     "price": "209,62 € je Tonne über 100 kg; unter 100 kg pauschal 21,00 €"
+    },
+    {
+     "item": "Mineralische Dämmmaterialien",
+     "price": "606,78 € je Tonne über 100 kg; unter 100 kg pauschal 60,70 €"
+    },
+    {
+     "item": "Erdaushub (unbelastet)",
+     "price": "15,50 € je Tonne über 100 kg; unter 100 kg pauschal 10,00 €"
+    },
+    {
+     "item": "Ohne Waage (Ausfall oder Annahmestelle ohne Waage), je m³",
+     "price": "Gewerbe-/Hausmüll und brennbare Bauabfälle 27,00 €, Sperrmüll/Altholz über 3 m³ 14,00 €, Bioabfall 23,40 €, Baurestmassen 11,00 €, asbesthaltig 21,00 €, Dämmmaterial 60,70 €, Erdaushub 10,00 €"
+    },
+    {
+     "item": "Pkw-Altreifen mit Felge / ohne Felge",
+     "price": "5,00 € / 3,00 € je Stück"
+    },
+    {
+     "item": "Grüngut aus Haushaltungen",
+     "price": "kostenlos"
+    },
+    {
+     "item": "Mehraufwand (z. B. nicht korrekt verpackter Asbest)",
+     "price": "25,00 € Pauschale"
     }
    ],
-   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/sperrmuell-1",
+   "fees_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1",
    "accepts_source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "exceptions": [
     {
@@ -88271,7 +88412,6 @@
    ],
    "exceptions_source_url": "https://www.abfallwirtschaft-pforzheim.de/",
    "hazardous": false,
-   "verify": "[blocked] Gebühren für Altholz, Bauschutt, Asbest, KMF, Reifen u. a. (§ 23 Selbstanlieferung) nicht lesbar: Gebührenseite leer (https://www.abfallwirtschaft-pforzheim.de/abfallwirtschaft/deponiegebuehren-1), Satzung nur als Scan (https://www.abfallwirtschaft-pforzheim.de/fileadmin/user_upload/user_upload/Abfallwirtschaftssatzung_2025.pdf).",
    "checked_at": "2026-12-18",
    "source_url": "https://www.abfallwirtschaft-pforzheim.de/abfallannahmestellen",
    "district": "Eutingen",
@@ -88301,7 +88441,7 @@
     {
      "type": "grof-restafval",
      "label": "Sperrmüll",
-     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst 7,00 € je 0,5 m³ bzw. 14,00 € je m³"
+     "price": "max. 3 m³; mit Berechtigungsschein bis 3 m³ einmal jährlich kostenlos, sonst bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "matrassen",
@@ -88316,7 +88456,7 @@
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), gebührenpflichtig, max. 3 m³"
+     "price": "Altholz A I–A III (ohne Holz aus dem Außenbereich), max. 3 m³; bis 0,5 m³ 7,00 €, bis 1 m³ 14,00 €, jeder weitere m³ 14,00 €"
     },
     {
      "type": "metaal",
@@ -193995,9 +194135,9 @@
     "Keine Leichtverpackungen."
    ],
    "source_url": "https://lra-fo.de/Aufgabenbereiche/Abfallwirtschaft/Wertstoffh%C3%B6fe-Glascontainer/",
-   "verify": "[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).",
+   "verify": "[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403, auch im Browser am 18.12.2026).",
+   "checked_at": "2026-12-18",
    "fees": [],
-   "checked_at": "2026-12-06",
    "kreis_name": "Forchheim",
    "land": "Bayern",
    "id": "forchheim-fritsche-steinbuehlstrasse"
@@ -194030,9 +194170,9 @@
     "Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht."
    ],
    "source_url": "https://lra-fo.de/Aufgabenbereiche/Abfallwirtschaft/Wertstoffh%C3%B6fe-Glascontainer/",
-   "verify": "[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).",
+   "verify": "[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403, auch im Browser am 18.12.2026).",
+   "checked_at": "2026-12-18",
    "fees": [],
-   "checked_at": "2026-12-06",
    "kreis_name": "Forchheim",
    "land": "Bayern",
    "id": "ebermannstadt-fritsche-grasiger-weg"
@@ -423923,6 +424063,15 @@
    "appointment": "none",
    "source_url": "https://www.best-bottrop.de/Donnerberg-2225374954.html",
    "checked_at": "2026-12-18",
+   "fees_year": 2027,
+   "fees_source_url": "https://www.best-bottrop.de/assets/mime/-UTQ3ZSybJi31fkxoWjVqfFf5xTWJPPuZ6XOgUFkflkb0O0PMa3pTvDCXG9+drA,WgIq2/Abfallgebuehrensatzung-2027.pdf",
+   "exceptions": [
+    {
+     "date": "2026-12-24",
+     "closed": true
+    }
+   ],
+   "exceptions_source_url": "https://www.best-bottrop.de/News/Feiertagsverschiebung-Weihnachten-2026-0105192344.html",
    "name": "Recyclinghof Donnerberg",
    "address": "Südring 73, 46242 Bottrop",
    "phone": "02041 7969-97",
@@ -423954,11 +424103,219 @@
    },
    "hazardous": true,
    "access": "Annahme von allen Abfällen aus Privathaushalten und Gewerbebetrieben.",
-   "notes": [
-    "Schadstoffannahme dienstags und samstags (außer am 1. Samstag im Monat)."
+   "limits": "Sperrmüll aus Bottroper Haushalten 2 Anlieferungen pro Jahr gebührenfrei, Altreifen 5 Stück pro Jahr; gemischte Anlieferungen werden zur höchsten Einzelgebühr berechnet.",
+   "accepts": [
+    {
+     "type": "puin",
+     "label": "Bauschutt",
+     "price": "unter 200 kg pauschal 7,40 €; ab 200 kg 37,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 6,00 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "type": "grond",
+     "label": "Erdaushub / Boden",
+     "price": "unter 200 kg pauschal 9,50 €; ab 200 kg 47,50 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 6,50 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "type": "gips",
+     "label": "Gips / Gipskarton",
+     "price": "unter 200 kg pauschal 29,00 €; ab 200 kg 145,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 21,00 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "type": "hout",
+     "label": "Altholz (A I–A III)",
+     "price": "unter 200 kg pauschal 9,60 €; ab 200 kg 48,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 5,50 €, mit Fahrgastzelle (6 Säcke) 10,00 €, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "type": "c-hout",
+     "label": "Altholz A IV (behandelt, z. B. Zäune, Bahnschwellen)",
+     "price": "Bahnschwellen, belastetes Außenbereichsholz (A IV): unter 200 kg pauschal 21,00 €; ab 200 kg 105,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "type": "dakleer",
+     "label": "Dachpappe / Bitumen",
+     "price": "Teerpappe: kohlenteerhaltige Bitumengemische unter 200 kg pauschal 32,00 €; ab 200 kg 160,00 € je Tonne; nach Verwiegung; Kohlenteer und teerhaltige Produkte unter 200 kg 116,00 €, ab 200 kg 580,00 € je Tonne"
+    },
+    {
+     "type": "mineralwolle",
+     "label": "Mineralwolle (KMF)",
+     "price": "Dämmmaterial in Big Bags: unter 200 kg pauschal 185,00 €; ab 200 kg 925,00 € je Tonne; nach Verwiegung; HBCD-haltige Dämmung nur privat: 1 Kofferraum (3 Säcke à 70 l) 30,00 €, mit Fahrgastzelle (6 Säcke) 60,00 €, Innenraum komplett (9 Säcke) 90,00 €"
+    },
+    {
+     "type": "asbest",
+     "label": "Asbest",
+     "price": "asbesthaltige Baustoffe in Big Bags: unter 200 kg pauschal 78,00 €; ab 200 kg 405,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "type": "vlakglas",
+     "label": "Flachglas",
+     "price": "Flachglas und Hohlglas außerhalb des Gelben Sacks/Glascontainers: unter 200 kg pauschal 32,00 €; ab 200 kg 160,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "type": "tuinafval",
+     "label": "Grüngut / Gartenabfälle",
+     "price": "unter 200 kg pauschal 9,50 €; ab 200 kg 65,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 4,00 €, mit Fahrgastzelle (6 Säcke) 6,00 €, Innenraum komplett (9 Säcke) 8,00 €"
+    },
+    {
+     "type": "grof-restafval",
+     "label": "Sperrmüll",
+     "price": "private Anlieferung aus Bottroper Haushalten max. 2-mal pro Jahr gebührenfrei; sonst unter 200 kg pauschal 53,20 €; ab 200 kg 266,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 10,00 €, mit Fahrgastzelle (6 Säcke) 17,00 €, Innenraum komplett (9 Säcke) 24,00 €"
+    },
+    {
+     "type": "restafval",
+     "label": "Restmüll",
+     "price": "gemischte Siedlungsabfälle: unter 200 kg pauschal 44,00 €; ab 200 kg 220,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 9,00 €, mit Fahrgastzelle (6 Säcke) 16,00 €, Innenraum komplett (9 Säcke) 23,00 €"
+    },
+    {
+     "type": "banden",
+     "label": "Altreifen",
+     "price": "max. 5 Stück pro Jahr gebührenfrei (private Bottroper Haushalte), ab dem 6. Stück 2,50 € je Stück; bei Verwiegung unter 200 kg 59,00 €, ab 200 kg 295,00 € je Tonne"
+    },
+    {
+     "type": "papier",
+     "label": "Papier, Pappe, Kartonagen",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "textiel",
+     "label": "Altkleider und Schuhe",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "metaal",
+     "label": "Schrott / Metalle",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "elektrisch",
+     "label": "Elektro- und Elektronikgeräte",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "koel-vries",
+     "label": "Kühl- und Gefriergeräte",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "harde-kunststof",
+     "label": "Hartkunststoffe",
+     "price": "nur PVC, sauber ohne Glas (Türen, Fenster, Rollläden), gebührenfrei"
+    },
+    {
+     "type": "kca",
+     "label": "Problemabfälle / Schadstoffe",
+     "price": "Schadstoffannahme; haushaltsübliche Kleinmengen ohne Gebühr bei Anschluss an die Restmüllabfuhr"
+    },
+    {
+     "type": "gft",
+     "label": "Bioabfall"
+    },
+    {
+     "type": "glas",
+     "label": "Altglas",
+     "price": "Glasverpackungen (Gläser und Flaschen)"
+    },
+    {
+     "type": "kurk",
+     "label": "Korken"
+    },
+    {
+     "type": "cartridges",
+     "label": "Druckerpatronen und Toner",
+     "price": "Tonerkartuschen"
+    },
+    {
+     "type": "pmd",
+     "label": "Leichtverpackungen (Gelber Sack)",
+     "price": "Wertstoffe mit dem Grünen Punkt"
+    }
    ],
-   "verify": "[blocked] https://www.best-bottrop.de/Donnerberg-2225374954.html (JS-Sicherheitsprüfung): Annahmeliste, Gebühren, Zahlung, Feiertage, Weihnachten/Neujahr fehlen; Stadtseite nennt nur Zeiten und Zugang.",
-   "fees": [],
+   "fees": [
+    {
+     "item": "Bauschutt (Beton, Ziegel, Fliesen, Keramik)",
+     "price": "unter 200 kg pauschal 7,40 €; ab 200 kg 37,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 6,00 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "item": "Boden und Steine",
+     "price": "unter 200 kg pauschal 9,50 €; ab 200 kg 47,50 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 6,50 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "item": "Gipsbaustoffe",
+     "price": "unter 200 kg pauschal 29,00 €; ab 200 kg 145,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 21,00 €, mit Fahrgastzelle (6 Säcke) nach Verwiegung, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "item": "Altholz A I–A III",
+     "price": "unter 200 kg pauschal 9,60 €; ab 200 kg 48,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 5,50 €, mit Fahrgastzelle (6 Säcke) 10,00 €, Innenraum komplett (9 Säcke) nach Verwiegung"
+    },
+    {
+     "item": "Altholz A IV",
+     "price": "unter 200 kg pauschal 21,00 €; ab 200 kg 105,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Kohlenteerhaltige Bitumengemische",
+     "price": "unter 200 kg pauschal 32,00 €; ab 200 kg 160,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Kohlenteer und teerhaltige Produkte (z. B. Teerpappe)",
+     "price": "unter 200 kg pauschal 116,00 €; ab 200 kg 580,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Dämmmaterial mit gefährlichen Stoffen (Big Bag)",
+     "price": "unter 200 kg pauschal 185,00 €; ab 200 kg 925,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "HBCD-haltiges Dämmmaterial (nur privat)",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 30,00 €, mit Fahrgastzelle (6 Säcke) 60,00 €, Innenraum komplett (9 Säcke) 90,00 €"
+    },
+    {
+     "item": "Asbesthaltige Baustoffe (Big Bag)",
+     "price": "unter 200 kg pauschal 78,00 €; ab 200 kg 405,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Glas außerhalb der Wertstoffsammlung (Hohlglas, Flachglas)",
+     "price": "unter 200 kg pauschal 32,00 €; ab 200 kg 160,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Grünabfälle",
+     "price": "unter 200 kg pauschal 9,50 €; ab 200 kg 65,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 4,00 €, mit Fahrgastzelle (6 Säcke) 6,00 €, Innenraum komplett (9 Säcke) 8,00 €"
+    },
+    {
+     "item": "Sperrmüll",
+     "price": "private Anlieferung aus Bottroper Haushalten max. 2-mal pro Jahr gebührenfrei; sonst unter 200 kg pauschal 53,20 €; ab 200 kg 266,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 10,00 €, mit Fahrgastzelle (6 Säcke) 17,00 €, Innenraum komplett (9 Säcke) 24,00 €"
+    },
+    {
+     "item": "Gemischte Siedlungsabfälle",
+     "price": "unter 200 kg pauschal 44,00 €; ab 200 kg 220,00 € je Tonne; Kleinanlieferung: 1 Kofferraum (3 Säcke à 70 l) 9,00 €, mit Fahrgastzelle (6 Säcke) 16,00 €, Innenraum komplett (9 Säcke) 23,00 €"
+    },
+    {
+     "item": "Straßenkehricht",
+     "price": "unter 200 kg pauschal 24,80 €; ab 200 kg 124,00 € je Tonne; nach Verwiegung"
+    },
+    {
+     "item": "Altreifen",
+     "price": "max. 5 Stück pro Jahr gebührenfrei (private Bottroper Haushalte), ab dem 6. Stück 2,50 € je Stück; bei Verwiegung unter 200 kg 59,00 €, ab 200 kg 295,00 € je Tonne"
+    },
+    {
+     "item": "Nachtspeicheröfen (Geräte mit freiem Asbest)",
+     "price": "100,00 € je Stück"
+    },
+    {
+     "item": "Papier, Pappe, Bekleidung, Textilien, Metalle, Elektro- und Kühlgeräte, PVC-Kunststoffe",
+     "price": "gebührenfrei"
+    },
+    {
+     "item": "Problemabfälle in haushaltsüblichen Kleinmengen",
+     "price": "keine Gebühr bei Anschluss an die Restmüllabfuhr"
+    },
+    {
+     "item": "Wägebescheinigung",
+     "price": "5,00 € je Wägung"
+    }
+   ],
+   "notes": [
+    "Schadstoffannahme dienstags und samstags (außer am 1. Samstag im Monat).",
+    "Big Bags für Dämmwolle und Asbest sind vor Ort erhältlich (laut Hofseite 8,50 € bis 15,50 € je Stück).",
+    "Abfall kann direkt aus dem Kofferraum in Unterflurcontainer geworfen werden."
+   ],
    "kreis_name": "Bottrop, Stadt",
    "land": "Nordrhein-Westfalen",
    "id": "bottrop-donnerberg"
@@ -423971,9 +424328,19 @@
    "appointment": "none",
    "source_url": "https://www.best-bottrop.de/Kirchhellen-0410235254.html",
    "checked_at": "2026-12-18",
+   "fees_year": 2027,
+   "fees_source_url": "https://www.best-bottrop.de/assets/mime/-UTQ3ZSybJi31fkxoWjVqfFf5xTWJPPuZ6XOgUFkflkb0O0PMa3pTvDCXG9+drA,WgIq2/Abfallgebuehrensatzung-2027.pdf",
+   "exceptions": [
+    {
+     "date": "2026-12-24",
+     "closed": true
+    }
+   ],
+   "exceptions_source_url": "https://www.best-bottrop.de/News/Feiertagsverschiebung-Weihnachten-2026-0105192344.html",
    "district": "Kirchhellen",
    "name": "Recyclinghof Kirchhellen",
    "address": "Raiffeisenstr. 2b, 46244 Bottrop",
+   "phone": "02041 7969-0",
    "hours": {
     "mon": [],
     "tue": [],
@@ -423990,12 +424357,113 @@
    },
    "hazardous": true,
    "access": "Abfälle aus Privathaushalten in Kofferraummengen.",
+   "limits": "Nur Kleinanlieferungen bis Kofferraumgröße (keine Waage vor Ort). Sperrmüll aus Bottroper Haushalten 2 Anlieferungen pro Jahr gebührenfrei, Altreifen 5 Stück pro Jahr.",
+   "accepts": [
+    {
+     "type": "banden",
+     "label": "Altreifen",
+     "price": "max. 5 Stück pro Jahr gebührenfrei (private Bottroper Haushalte), ab dem 6. Stück 2,50 € je Stück"
+    },
+    {
+     "type": "puin",
+     "label": "Bauschutt",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 6,00 €, größere Mengen nach Volumen"
+    },
+    {
+     "type": "grond",
+     "label": "Erdaushub / Boden",
+     "price": "Boden und Steine: 1 Kofferraum (3 Säcke à 70 l) 6,50 €, größere Mengen nach Volumen"
+    },
+    {
+     "type": "bouw-sloopafval",
+     "label": "Baumischabfälle"
+    },
+    {
+     "type": "metaal",
+     "label": "Schrott / Metalle",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "papier",
+     "label": "Papier, Pappe, Kartonagen",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "textiel",
+     "label": "Altkleider und Schuhe",
+     "price": "Bekleidung und Textilien, gebührenfrei"
+    },
+    {
+     "type": "hout",
+     "label": "Altholz (A I–A III)",
+     "price": "A I–A III: 1 Kofferraum (3 Säcke à 70 l) 5,50 €, mit Fahrgastzelle (6 Säcke) 10,00 €, größere Mengen nach Volumen"
+    },
+    {
+     "type": "harde-kunststof",
+     "label": "Hartkunststoffe",
+     "price": "Kunststoffe (in der Gebührensatzung 2027 ohne eigenen Satz)"
+    },
+    {
+     "type": "tuinafval",
+     "label": "Grüngut / Gartenabfälle",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 4,00 €, mit Fahrgastzelle (6 Säcke) 6,00 €, Innenraum komplett (9 Säcke) 8,00 €"
+    },
+    {
+     "type": "restafval",
+     "label": "Restmüll",
+     "price": "gemischte Siedlungsabfälle: 1 Kofferraum (3 Säcke à 70 l) 9,00 €, mit Fahrgastzelle (6 Säcke) 16,00 €, Innenraum komplett (9 Säcke) 23,00 €"
+    },
+    {
+     "type": "grof-restafval",
+     "label": "Sperrmüll",
+     "price": "private Anlieferung aus Bottroper Haushalten max. 2-mal pro Jahr gebührenfrei; sonst 1 Kofferraum (3 Säcke à 70 l) 10,00 €, mit Fahrgastzelle (6 Säcke) 17,00 €, Innenraum komplett (9 Säcke) 24,00 €"
+    },
+    {
+     "type": "kca",
+     "label": "Problemabfälle / Schadstoffe",
+     "price": "nur am 1. Samstag im Monat 10:00-13:30 Uhr"
+    }
+   ],
+   "fees": [
+    {
+     "item": "Bauschutt",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 6,00 €, größere Mengen nach Volumen"
+    },
+    {
+     "item": "Boden und Steine",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 6,50 €, größere Mengen nach Volumen"
+    },
+    {
+     "item": "Altholz A I–A III",
+     "price": "A I–A III: 1 Kofferraum (3 Säcke à 70 l) 5,50 €, mit Fahrgastzelle (6 Säcke) 10,00 €, größere Mengen nach Volumen"
+    },
+    {
+     "item": "Grünabfälle",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 4,00 €, mit Fahrgastzelle (6 Säcke) 6,00 €, Innenraum komplett (9 Säcke) 8,00 €"
+    },
+    {
+     "item": "Gemischte Siedlungsabfälle",
+     "price": "1 Kofferraum (3 Säcke à 70 l) 9,00 €, mit Fahrgastzelle (6 Säcke) 16,00 €, Innenraum komplett (9 Säcke) 23,00 €"
+    },
+    {
+     "item": "Sperrmüll",
+     "price": "private Anlieferung aus Bottroper Haushalten max. 2-mal pro Jahr gebührenfrei; sonst 1 Kofferraum (3 Säcke à 70 l) 10,00 €, mit Fahrgastzelle (6 Säcke) 17,00 €, Innenraum komplett (9 Säcke) 24,00 €"
+    },
+    {
+     "item": "Altreifen",
+     "price": "max. 5 Stück pro Jahr gebührenfrei (private Bottroper Haushalte), ab dem 6. Stück 2,50 € je Stück"
+    },
+    {
+     "item": "Metalle, Papier, Pappe, Bekleidung, Textilien",
+     "price": "gebührenfrei"
+    }
+   ],
    "notes": [
     "Zufahrt über den Getränkemarkt.",
-    "Schadstoffe nur am 1. Samstag im Monat 10:00-13:30 Uhr."
+    "Schadstoffe nur am 1. Samstag im Monat 10:00-13:30 Uhr.",
+    "Telefon: allgemeine Servicenummer der BEST."
    ],
-   "verify": "[blocked] https://www.best-bottrop.de/Kirchhellen-0410235254.html (JS-Sicherheitsprüfung): Annahmeliste, Gebühren, Zahlung, Feiertage, Weihnachten/Neujahr fehlen.",
-   "fees": [],
+   "verify": "[quelle] Hofseite nennt Samstag 08:30-13:30 Uhr (jeden Samstag), das Hilfe-Center (https://www.best-bottrop.de/Hilfe-Center-0809335052.html) nur „jeden 1. Samstag“ 08:30-13:30 Uhr.",
    "kreis_name": "Bottrop, Stadt",
    "land": "Nordrhein-Westfalen",
    "id": "bottrop-kirchhellen"
@@ -436735,10 +437203,32 @@
      "price": "kostenlos"
     },
     {
-     "item": "Bauschutt, Sanitärkeramik, Fliesen, Baumischabfälle, Türen/Fenster, Folien, Flachglas, Altreifen, Bauholz",
-     "price": "Entgelt laut Preisliste 2026"
+     "item": "Bauschutt, Sanitärkeramik, Fliesen, Baumischabfälle, Türen/Fenster, Folien, Flachglas, Altreifen, Bauholz (kostenpflichtig, bis 200 kg): Pkw",
+     "price": "23,00 € mit EC-Karte, 28,00 € bar"
+    },
+    {
+     "item": "dto., Kombi",
+     "price": "43,00 € mit EC-Karte, 48,00 € bar"
+    },
+    {
+     "item": "dto., Van/Kleinbus/Pickup",
+     "price": "95,00 € mit EC-Karte, 100,00 € bar"
+    },
+    {
+     "item": "dto., zusätzlich 1-Achser-Anhänger",
+     "price": "45,00 € mit EC-Karte, 50,00 € bar"
+    },
+    {
+     "item": "dto., zusätzlich 2-Achser-Anhänger",
+     "price": "62,00 € mit EC-Karte, 67,00 € bar"
+    },
+    {
+     "item": "Papier, Pappe und Kartonagen",
+     "price": "kostenlos"
     }
    ],
+   "fees_year": 2026,
+   "payment": "EC-Karte oder bar (bar jeweils 5 € teurer)",
    "accepts": [
     {
      "type": "grof-restafval",
@@ -436778,38 +437268,42 @@
     {
      "type": "puin",
      "label": "Bauschutt",
-     "price": "gegen Entgelt"
+     "price": "kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
     },
     {
      "type": "bouw-sloopafval",
      "label": "Baumischabfälle",
-     "price": "gegen Entgelt"
+     "price": "kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
     },
     {
      "type": "folie",
      "label": "Folien",
-     "price": "gegen Entgelt"
+     "price": "kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
     },
     {
      "type": "vlakglas",
      "label": "Flachglas",
-     "price": "gegen Entgelt"
+     "price": "kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
     },
     {
      "type": "banden",
      "label": "Altreifen",
-     "price": "gegen Entgelt"
+     "price": "kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
     },
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "Bauholz gegen Entgelt"
+     "price": "Bauholz, kostenpflichtig, Pauschale je Fahrzeug bis 200 kg (Pkw 23,00 € EC / 28,00 € bar)"
+    },
+    {
+     "type": "papier",
+     "label": "Papier, Pappe, Kartonagen",
+     "price": "Papier, Pappe und Kartonagen kostenlos"
     }
    ],
    "limits": "Sperrgut max. 3 m³; Anlieferung bis 15 Minuten vor Schließung.",
    "hazardous": false,
-   "verify": "[blocked] https://www.geldern.de/system/files/2026-07/Wertstoffhof%20Preisliste%20Schild-2026.pdf (Preisliste-PDF nicht als Text lesbar, Beträge fehlen).",
-   "fees_source_url": "https://www.geldern.de/rathaus-aktuelles/muell-und-entsorgung/wertstoffhof",
+   "fees_source_url": "https://www.geldern.de/system/files/2026-07/Wertstoffhof%20Preisliste%20Schild-2026.pdf",
    "exceptions": [
     {
      "date": "2026-12-24",
@@ -445171,7 +445665,7 @@
    "city": "Meerbusch",
    "district": "Strümp",
    "name": "Städtischer Wertstoffhof Meerbusch",
-   "operator": "Stadt Meerbusch",
+   "operator": "Schönmackers im Auftrag der Stadt Meerbusch",
    "address": "Berta-Benz-Straße 10, 40670 Meerbusch",
    "appointment": "none",
    "phone": "02150 916-191",
@@ -445206,10 +445700,48 @@
      "price": "kostenlos"
     },
     {
-     "item": "Holz, Baumischabfall, Bauschutt, Altreifen",
-     "price": "kostenpflichtig laut Preisliste 2026"
+     "item": "Saubere Folien, Kabel",
+     "price": "kostenlos"
+    },
+    {
+     "item": "Kostenpflichtige Abfälle (z. B. Bauabfälle, schadstofffreies Holz): Kleinmengen je Anlieferung (z. B. 1 Eimer, 1 Tür, 1 Sack)",
+     "price": "10,00 € mit EC-Karte, 11,00 € bar"
+    },
+    {
+     "item": "Altreifen mit oder ohne Felge",
+     "price": "7,50 € mit EC-Karte, 9,00 € bar je Stück"
+    },
+    {
+     "item": "Pkw, Kofferraum voll beladen",
+     "price": "22,00 € mit EC-Karte, 25,00 € bar"
+    },
+    {
+     "item": "Kombi, Kofferraum / Sitzbank umgeklappt",
+     "price": "30,00 € / 42,00 € mit EC-Karte, 33,00 € / 45,00 € bar"
+    },
+    {
+     "item": "Van/Kleinbus/Pickup, bis Unterkante Fenster / voll beladen",
+     "price": "72,00 € / 96,00 € mit EC-Karte, 75,00 € / 99,00 € bar"
+    },
+    {
+     "item": "1-Achser-Anhänger, voll beladen",
+     "price": "36,00 € mit EC-Karte, 39,00 € bar"
+    },
+    {
+     "item": "2-Achser-Anhänger, voll beladen",
+     "price": "60,00 € mit EC-Karte, 63,00 € bar"
+    },
+    {
+     "item": "Verkauf: Rindenmulch (70 l) / Blumenerde (40 l) / Komposterde (40 l)",
+     "price": "7,00 € / 4,20 € / 3,80 € je Sack"
+    },
+    {
+     "item": "Verkauf: Restabfallsack",
+     "price": "4,00 €"
     }
    ],
+   "fees_year": 2026,
+   "payment": "EC-Karte oder bar (EC-Zahlung günstiger)",
    "fees_source_url": "https://meerbusch.de/fileadmin/Dateien/Buergerservice/Abfallberatung/Preisliste_Wertstoffhof_2026.pdf",
    "limits": "Sperrgut und Grünabfall je max. 1,5 m³ pro Tag; Sperrgut-Mehrmengen nicht zugelassen, Grünabfall-Mehrmengen als gewerbliche Anlieferung kostenpflichtig.",
    "accepts": [
@@ -445271,22 +445803,32 @@
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "kostenpflichtig"
+     "price": "schadstofffreies Holz, kostenpflichtig: Kleinmenge 10,00 € (EC) / 11,00 € (bar), Pkw-Kofferraum 22,00 € / 25,00 €, mehr je nach Fahrzeug"
     },
     {
      "type": "bouw-sloopafval",
      "label": "Baumischabfälle",
-     "price": "kostenpflichtig"
+     "price": "kostenpflichtig: Kleinmenge 10,00 € (EC) / 11,00 € (bar), Pkw-Kofferraum 22,00 € / 25,00 €, mehr je nach Fahrzeug"
     },
     {
      "type": "puin",
      "label": "Bauschutt",
-     "price": "kostenpflichtig"
+     "price": "kostenpflichtig: Kleinmenge 10,00 € (EC) / 11,00 € (bar), Pkw-Kofferraum 22,00 € / 25,00 €, mehr je nach Fahrzeug"
     },
     {
      "type": "banden",
      "label": "Altreifen",
-     "price": "kostenpflichtig"
+     "price": "mit oder ohne Felge 7,50 € (EC) / 9,00 € (bar) je Stück"
+    },
+    {
+     "type": "folie",
+     "label": "Folien",
+     "price": "nur saubere Folien, kostenlos"
+    },
+    {
+     "type": "matrassen",
+     "label": "Matratzen",
+     "price": "als Sperrgut, bis 1,5 m³ pro Tag kostenlos"
     },
     {
      "type": "kca",
@@ -445295,14 +445837,15 @@
     }
    ],
    "not_accepted": [
-    "koel-vries"
+    "koel-vries",
+    "mineralwolle"
    ],
    "hazardous": false,
    "holidays": "closed",
-   "verify": "[blocked] https://meerbusch.de/fileadmin/Dateien/Buergerservice/Abfallberatung/Preisliste_Wertstoffhof_2026.pdf (PDF ohne Textebene, Preise für Holz, Bauschutt, Baumischabfall, Altreifen nicht lesbar)",
    "notes": [
     "Problemstoffe nur zu den Standzeiten des Schadstoffmobils (je ein Freitag und Samstag pro Monat) auf dem Gelände.",
-    "Weitere Abfälle laut Preisliste Wertstoffhof 2026 gegen Entgelt."
+    "Keine Annahme von Dämmstoffen.",
+    "Kabel (Elektrokabel) kostenlos."
    ],
    "exceptions": [
     {
@@ -445656,7 +446199,6 @@
    "checked_at": "2026-12-18",
    "phone": "02761 923-345",
    "hazardous": false,
-   "verify": "[blocked] https://www.remondis-rheinland.de/olpe/ (Betreiberseite nur per JavaScript lesbar; Zahlung und Feiertage dort nicht prüfbar).",
    "hours_note": "Zeiten der kostenfreien Annahme für Bürger; außerhalb dieser Zeiten ist die Anlieferung kostenpflichtig.",
    "city": "Olpe",
    "name": "Wertstoffhof REMONDIS Olpe",
@@ -445749,7 +446291,6 @@
    "checked_at": "2026-12-18",
    "phone": "02761 923-345",
    "hazardous": false,
-   "verify": "[blocked] https://www.remondis-rheinland.de/olpe/ (Betreiberseite nur per JavaScript lesbar; Zahlung und Feiertage dort nicht prüfbar).",
    "hours_note": "Zeiten der kostenfreien Annahme für Bürger; außerhalb dieser Zeiten ist die Anlieferung kostenpflichtig.",
    "city": "Lennestadt",
    "district": "Meggen",
@@ -445853,7 +446394,6 @@
    "checked_at": "2026-12-18",
    "phone": "02761 923-345",
    "hazardous": false,
-   "verify": "[blocked] https://www.remondis-rheinland.de/olpe/ nur per JavaScript lesbar. [quelle] Nur im Abfallsortierungsblatt der Gemeinde Kirchhundem (Stand 2025) genannt; Stadt Lennestadt (Hinweise 2026) und Finnentrop nennen nur Meggen; Kirchhundem 2027 nicht online.",
    "city": "Lennestadt",
    "district": "Altenhundem",
    "name": "Wertstoffhof REMONDIS Lennestadt-Altenhundem",
@@ -445938,6 +446478,7 @@
    ],
    "fees_source_url": "https://www.kirchhundem.de/PDF/Abfallsortierung_Kirchhundem.PDF?ObjSvrID=4085&ObjID=434&ObjLa=1&Ext=PDF&WTR=1&_ts=1756275711",
    "source_url": "https://www.kirchhundem.de/PDF/Abfallsortierung_Kirchhundem.PDF?ObjSvrID=4085&ObjID=434&ObjLa=1&Ext=PDF&WTR=1&_ts=1756275711",
+   "verify": "[quelle] Nur im Abfallsortierungsblatt der Gemeinde Kirchhundem (Stand 2025) genannt; Stadt Lennestadt (Hinweise 2026) und Finnentrop nennen nur Meggen; Kirchhundem 2027 nicht online.",
    "kreis_name": "Olpe",
    "land": "Nordrhein-Westfalen",
    "id": "lennestadt-altenhundem"
@@ -447934,17 +448475,117 @@
     "sat": [],
     "sun": []
    },
+   "rules": [
+    {
+     "dates": [
+      "2026-12-19"
+     ],
+     "label": "Service-Samstag",
+     "spans": [
+      "09:00-13:00"
+     ]
+    }
+   ],
+   "hours_note": "Zusätzlich an Service-Samstagen 09:00-13:00 Uhr (2026 meist 1. und 3. Samstag im Monat; letzter Termin 2026: 19.12.). Termine 2027 noch nicht veröffentlicht.",
    "phone": "02043 99 27 99",
    "lat": 51.571431,
    "lng": 6.998491,
    "checked_at": "2026-12-18",
-   "verify": "[blocked] https://www.zb-gladbeck.de/ (Annahmeliste und Gebühren des Wertstoffhofs nicht automatisiert lesbar; Stadtseite nennt nur Zeiten und Telefon).",
-   "notes": [
-    "Gleiche Zeiten gelten für die Sperrmüll-Hotline; das Kundencenter hat abweichende Zeiten."
+   "appointment": "none",
+   "access": "Nur private Gladbecker Haushalte; Personalausweis unaufgefordert vorzeigen. Nur haushaltsübliche Mengen (etwa eine Kofferraumladung); Anlieferungen mit Anhänger oder Transporter können abgelehnt werden.",
+   "limits": "Haushaltsübliche Mengen (ca. Kofferraumladung); Grünabfälle über 1 m³ pro Tag gebührenpflichtig.",
+   "fees": [
+    {
+     "item": "Sperrmüll, Papier/Pappe, Wertstofftonnen-Abfälle, Altglas, Keramik, Elektrogeräte, Altreifen (mit oder ohne Felge), Grünabfälle bis 1 m³ pro Tag, Altlampen (private Gladbecker Haushalte)",
+     "price": "gebührenfrei"
+    },
+    {
+     "item": "Restabfall",
+     "price": "6,20 € pro 70-Liter-Sack"
+    },
+    {
+     "item": "Tapeten",
+     "price": "3,00 € pro 70-Liter-Sack"
+    },
+    {
+     "item": "Zimmertüren inkl. Zargen",
+     "price": "6,00 € pro Stück"
+    },
+    {
+     "item": "Waschbecken und Toilettentopf aus Keramik",
+     "price": "5,00 € pro Stück"
+    },
+    {
+     "item": "Grünabfälle über 1 m³ pro Tag",
+     "price": "3,70 € pro 100-Liter-Sack"
+    }
    ],
-   "source_url": "https://www.gladbeck.de/inhalt/zbg",
-   "appointment": "unknown",
-   "fees": [],
+   "accepts": [
+    {
+     "type": "grof-restafval",
+     "label": "Sperrmüll",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "papier",
+     "label": "Papier, Pappe, Kartonagen",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "pmd",
+     "label": "Leichtverpackungen (Gelber Sack)",
+     "price": "Verpackungen und stoffgleiche Nichtverpackungen (Wertstofftonne), gebührenfrei"
+    },
+    {
+     "type": "glas",
+     "label": "Altglas",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "puin",
+     "label": "Bauschutt",
+     "price": "Keramik wie Teller, Tassen, Blumentöpfe gebührenfrei; Waschbecken und Toilettentopf 5,00 € pro Stück"
+    },
+    {
+     "type": "elektrisch",
+     "label": "Elektro- und Elektronikgeräte",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "banden",
+     "label": "Altreifen",
+     "price": "mit oder ohne Felge, gebührenfrei"
+    },
+    {
+     "type": "tuinafval",
+     "label": "Grüngut / Gartenabfälle",
+     "price": "bis 1 m³ pro Tag gebührenfrei, darüber 3,70 € pro 100-Liter-Sack"
+    },
+    {
+     "type": "lampen",
+     "label": "Energiesparlampen und Leuchtstoffröhren",
+     "price": "gebührenfrei"
+    },
+    {
+     "type": "restafval",
+     "label": "Restmüll",
+     "price": "6,20 € pro 70-Liter-Sack"
+    },
+    {
+     "type": "kca",
+     "label": "Problemabfälle / Schadstoffe",
+     "price": "nur zu den Annahmezeiten des Umweltbrummi"
+    }
+   ],
+   "hazardous": true,
+   "verify": "[2027] Service-Samstage 2027 noch nicht veröffentlicht (Wertstoffhof-Seite nennt nur Termine 2026).",
+   "notes": [
+    "Gleiche Zeiten gelten für die Sperrmüll-Hotline; das Kundencenter hat abweichende Zeiten.",
+    "Tapeten 3,00 € und Zimmertüren inkl. Zargen 6,00 € (jeweils gebührenpflichtig)."
+   ],
+   "accepts_source_url": "https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html",
+   "fees_source_url": "https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html",
+   "source_url": "https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html",
    "kreis_name": "Recklinghausen",
    "land": "Nordrhein-Westfalen",
    "id": "gladbeck-wilhelmstrasse"
@@ -455968,7 +456609,7 @@
     ],
     "sun": []
    },
-   "hours_note": "An Sonn- und Feiertagen sowie Heiligabend und Silvester geschlossen.",
+   "hours_note": "An Sonn- und Feiertagen sowie Heiligabend und Silvester geschlossen. Zusätzliche Self-Service-Zeiten (auch abends) nur mit Termin über die MAEX App.",
    "exceptions": [
     {
      "date": "2026-12-24",
@@ -455991,11 +456632,13 @@
      "closed": true
     }
    ],
-   "access": "Für Selmer Haushalte; Ausweis vorzeigen. Bei größeren Mengen Benutzungsgebühr.",
+   "access": "Für Selmer Haushalte in haushaltsüblichen Mengen; Ausweis vorzeigen. Bei größeren Mengen Benutzungsgebühr.",
    "limits": "Max. zwei Anlieferungen pro Haushalt und Tag; Gartenabfälle und Sperrgut bis 1 m³, Bauschutt/Altholz bis 0,1 m³.",
    "notes": [
-    "Keine Schadstoffe, kein Restmüll, keine Baumischabfälle (dafür Wertstoffdeponie Lünen-Brückenkamp).",
-    "Zentrale Sammelstelle der Stadt für Elektroaltgeräte."
+    "Keine Schadstoffe, kein Restmüll, keine Baumischabfälle (dafür Wertstoffdeponie Lünen-Brückenkamp bzw. Umweltbrummi).",
+    "Zentrale Sammelstelle der Stadt für Elektroaltgeräte; keine Nachtspeicheröfen, Blutzuckermessgeräte oder CDs.",
+    "Gebühren stehen nur in der MAEX App (dort auch Bezahlung bei gebuchten Terminen), nicht auf der Webseite.",
+    "Gartenabfallsäcke der GWA vor Ort erhältlich."
    ],
    "holidays": "closed",
    "hazardous": false,
@@ -456003,34 +456646,65 @@
     {
      "type": "tuinafval",
      "label": "Grüngut / Gartenabfälle",
-     "price": "bis 1 m³"
+     "price": "bis 1 m³, getrennt nach Rasenschnitt/Laub/Stauden und Baum-, Gehölz- und Heckenschnitt; Laub kostenlos"
     },
     {
      "type": "grof-restafval",
      "label": "Sperrmüll",
-     "price": "bis 1 m³"
+     "price": "kleine Mengen bis 1 m³ (Kofferraum); Schränke und Kommoden nur zerlegt"
     },
     {
      "type": "puin",
      "label": "Bauschutt",
-     "price": "bis 0,1 m³"
+     "price": "Steine, Fliesen, Sanitärkeramik; kleine Mengen bis 0,1 m³"
     },
     {
      "type": "hout",
      "label": "Altholz (A I–A III)",
-     "price": "bis 0,1 m³"
+     "price": "kleine Mengen bis 0,1 m³"
     },
     {
      "type": "elektrisch",
-     "label": "Elektro- und Elektronikgeräte"
+     "label": "Elektro- und Elektronikgeräte",
+     "price": "kostenlos (private Haushalte)"
+    },
+    {
+     "type": "koel-vries",
+     "label": "Kühl- und Gefriergeräte",
+     "price": "kostenlos"
+    },
+    {
+     "type": "lampen",
+     "label": "Energiesparlampen und Leuchtstoffröhren",
+     "price": "Leuchtstoffröhren und Energiesparlampen, kostenlos"
+    },
+    {
+     "type": "kurk",
+     "label": "Korken",
+     "price": "Naturkorken"
+    },
+    {
+     "type": "piepschuim",
+     "label": "Styropor (EPS)",
+     "price": "aus privaten Haushalten"
+    },
+    {
+     "type": "papier",
+     "label": "Papier, Pappe, Kartonagen",
+     "price": "haushaltsübliche Mengen, keine Transportverpackungen"
+    },
+    {
+     "type": "textiel",
+     "label": "Altkleider und Schuhe",
+     "price": "Altkleider"
     }
    ],
    "not_accepted": [
     "kca",
     "restafval",
-    "bouw-sloopafval"
+    "bouw-sloopafval",
+    "cd"
    ],
-   "verify": "[blocked] https://www.stadtwerke-selm.de/entsorgung/wertstoffhof/ (Bot-Abfrage seit 18.12.2026; Annahmeliste und Gebühren nicht automatisiert lesbar).",
    "source_url": "https://www.stadtwerke-selm.de/entsorgung/wertstoffhof/",
    "checked_at": "2026-12-18",
    "fees": [],
@@ -512836,7 +513510,8 @@
    "limits": "Max. 2 m³ pro Anlieferung, Sperrmüll max. 4 m³, Grünschnitt max. 2 m³; Asbest max. 2 t jährlich.",
    "notes": [
     "Schadstoffhaltige Haushaltsabfälle nur zu den Annahmezeiten des Schadstoffsammelcontainers.",
-    "Wertstoffhof des Landkreises Nordsachsen auf Leipziger Stadtgebiet; nur für Gebührenzahler aus Nordsachsen."
+    "Wertstoffhof des Landkreises Nordsachsen auf Leipziger Stadtgebiet; nur für Gebührenzahler aus Nordsachsen.",
+    "Winterzeiten (Mi und Fr 09:00-16:00 Uhr, Sa 09:00-12:00 Uhr) im Standort-Widget auf kwdz.de bestätigt (Wochen 14.12.2026 bis 24.01.2027); Sommerzeiten laut ASG-Kalender."
    ],
    "operator": "Kreiswerke Delitzsch GmbH (im Auftrag des Landkreises Nordsachsen)",
    "phone": "034202 33510",
@@ -512961,8 +513636,38 @@
      ]
     }
    ],
-   "hours_note": "Zusätzlich samstags in ungeraden Kalenderwochen: Dezember bis Februar 09:00-12:00 Uhr, März bis November 08:30-14:00 Uhr.",
-   "verify": "[blocked] Aktuelle Zeiten nur im JS-Widget (api.abfall.io) auf https://www.kwdz.de/entsorgung/entsorgungsstandorte.html, das erst nach Cookie-Zustimmung für externe Inhalte lädt (Zustimmung durch Herbert nötig); Mi/Fr laut Flyer 2024 und Schadstofftermine 2026, ASG-Kalender 2027 ohne Zeiten.",
+   "hours_note": "Zusätzlich samstags in ungeraden Kalenderwochen: Dezember bis Februar 09:00-12:00 Uhr, März bis November 08:30-14:00 Uhr. Laut Standort-Widget der KWD (gelesen 18.12.2026) sind Samstag 19.12.2026 und 02.01.2027 geschlossen; geöffnet 09.01. und 23.01.2027. Vom 21.12.2026 bis 03.01.2027 ganz geschlossen.",
+   "exceptions": [
+    {
+     "date": "2026-12-19",
+     "closed": true
+    },
+    {
+     "date": "2026-12-23",
+     "closed": true
+    },
+    {
+     "date": "2026-12-25",
+     "closed": true
+    },
+    {
+     "date": "2026-12-26",
+     "closed": true
+    },
+    {
+     "date": "2026-12-30",
+     "closed": true
+    },
+    {
+     "date": "2027-01-01",
+     "closed": true
+    },
+    {
+     "date": "2027-01-02",
+     "closed": true
+    }
+   ],
+   "exceptions_source_url": "https://www.kwdz.de/entsorgung/entsorgungsstandorte.html",
    "kreis_name": "Leipzig, Stadt",
    "land": "Sachsen",
    "id": "leipzig-radefeld-seilerweg"
