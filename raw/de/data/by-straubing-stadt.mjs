@@ -1,7 +1,11 @@
-import { H, L, X } from '../lib.mjs';
+import { A, H, L, X } from '../lib.mjs';
 // Stadt Straubing: Entsorgungszentrum + 2 Wertstoffhöfe of the Zweckverband Abfallwirtschaft Straubing Stadt und Land (ZAW-SR).
+// Round 8 (2026-12-18): accepted groups and prices from the station pages zaw-sr.de/uebersichtskarte/<slug>.
+// The Preisliste 2026 PDF is image-only (not machine-readable); prices below come from the station pages.
 const op = 'Zweckverband Abfallwirtschaft Straubing Stadt und Land (ZAW-SR)';
 const xmas = X({ '2026-12-24': 0, '2026-12-31': 0 });
+const ezUrl = 'https://www.zaw-sr.de/uebersichtskarte/entsorgungszentrum-straubing-1';
+const whAccess = 'Wertstoffe aus privaten Haushalten in haushaltsüblichen Mengen; Abgabe nur während der Öffnungszeiten.';
 export default [
   L({
     kreis: '09263', city: 'Straubing', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Straubing', operator: op,
@@ -9,29 +13,88 @@ export default [
     hours: H('mo-mi 08:00-16:30; do 08:00-18:00; fr 08:00-16:30; sa 08:00-12:00'), appointment: 'none',
     access: 'Zentrale Einrichtung für die Bürgerinnen und Bürger des Verbandsgebiets (Stadt Straubing und Landkreis Straubing-Bogen).',
     serves: ['09278'], hazardous: true,
+    accepts: A({
+      'grof-restafval': 'kostenlos (Teile max. 200 × 100 × 80 cm; keine Elektrogeräte, kein reines Metall oder Hartplastik)',
+      restafval: '€ 0,40 je kg (kleine Mengen)',
+      puin: 'bis 0,5 m³ pro Monat kostenlos, darüber € 60,00 je t; max. 1 m³',
+      mineralwolle: '€ 0,80 je kg im Foliensack, € 0,60 je kg im Gewebesack; max. 50 kg, keine lose Glaswolle',
+      gips: '€ 0,20 je kg (Gipskartonplatten; keine Gipsfaserplatten)',
+      hout: '€ 0,20 je kg (A I bis A III, nur Holz aus dem Innenbereich)',
+      tuinafval: 'bis 5 m³ pro Monat kostenlos (darüber Kompostwerk, € 60,00 je t)',
+      glas: '', vlakglas: '€ 0,10 je kg; Flachglas aus Möbeln kostenlos', papier: '', textiel: '',
+      metaal: 'kostenlos (auch Kabelreste)', elektrisch: '', 'koel-vries': '', zonnepanelen: 'kostenlos, bis 20 Stück (ab 10 Stück auf Palette)',
+      lampen: '', batterijen: 'kostenlos (auch Autobatterien)', 'harde-kunststof': 'bis 50 kg pro Monat kostenlos, darüber € 0,30 je kg (nur PP, PS, PVC, PE)',
+      pmd: 'kostenlos', banden: 'kostenpflichtig laut Preisliste (mit/ohne Felge), max. 12 Stück; keine Traktor- oder Lkw-Reifen',
+      kca: 'bis 10 kg pro Monat und Haushalt kostenlos (Dispersionsfarben bis 20 kg), Mehrmengen laut Preisliste',
+      altolie: 'kostenpflichtig laut Preisliste', frituurvet: 'kostenlos (5-Liter-Eimer zum Tausch)', cd: '', cartridges: '',
+    }),
+    accepts_source_url: ezUrl,
     fees: [
-      { item: 'Sperrmüll, Elektroaltgeräte, Schrott, Papier, Grüngut, Verpackungen u. a.', price: 'kostenlos' },
+      { item: 'Sperrmüll, Elektroaltgeräte, Schrott, Papier, Verpackungen, Kühlgeräte, PV-Module (bis 20 Stück) u. a.', price: 'kostenlos' },
       { item: 'Bauschutt bis 0,5 m³ pro Monat', price: 'kostenlos' },
+      { item: 'Bauschutt über 0,5 m³ (max. 1 m³)', price: '60,00 € / t' },
       { item: 'Gefährliche Abfälle bis 10 kg pro Monat und Haushalt', price: 'kostenlos' },
-      { item: 'Altholz (Innenbereich), Altöl, Feuerlöscher, Flachglas, Gips, Mineralwolle, Ölfilter, Restmüll', price: 'kostenpflichtig laut Preisliste' },
+      { item: 'Hartkunststoffe über 50 kg pro Monat', price: '0,30 € / kg' },
+      { item: 'Restmüll (kleine Mengen)', price: '0,40 € / kg' },
+      { item: 'Altholz A I bis A III', price: '0,20 € / kg' },
+      { item: 'Gipskartonplatten', price: '0,20 € / kg' },
+      { item: 'Porenbeton (Ytong)', price: '0,20 € / kg' },
+      { item: 'Flachglas', price: '0,10 € / kg' },
+      { item: 'Mineralwolle im Foliensack', price: '0,80 € / kg' },
+      { item: 'Mineralwolle im Gewebesack', price: '0,60 € / kg' },
+      { item: 'Nachtspeicherofen bei mangelhafter Verpackung', price: '50,00 € / St.' },
+      { item: 'Altreifen, Altöl, Feuerlöscher, Ölfilter, gefährliche Abfälle über Freimenge', price: 'laut Preisliste' },
     ],
-    fees_source_url: 'https://www.zaw-sr.de/fileadmin/user_upload/Downloads/Preise/Preisliste_2026_Stand_01.01.26.pdf',
-    limits: 'Bauschutt kostenlos bis 0,5 m³/Monat; gefährliche Abfälle kostenlos bis 10 kg/Monat; Mineralwolle max. 200 kg in Gewebesäcken.',
-    notes: ['Nachtspeicheröfen nur mit Freigabeschein (vorher beim ZAW melden).', 'Keine Munition und Feuerwerkskörper.', 'Mit Flohmarkt; Speisefett-Eimer kostenlos erhältlich.'],
-    exceptions: xmas, exceptions_source_url: 'https://www.zaw-sr.de/entsorgungszentrum',
-    source_url: 'https://www.zaw-sr.de/entsorgungszentrum', checked_at: '2026-12-08',
+    fees_source_url: ezUrl,
+    limits: 'Bauschutt max. 1 m³ (0,5 m³ pro Monat frei); gefährliche Abfälle 10 kg pro Monat frei; Hartkunststoffe 50 kg pro Monat frei; Altreifen max. 12 Stück; PV-Module ab 20 Stück nur nach Absprache.',
+    notes: ['Nachtspeicheröfen nur mit Freigabeschein (vorher beim ZAW melden), unzerlegt und verpackt.', 'Keine Munition und Feuerwerkskörper.', 'Mit Sperrmüll-Flohmarkt; Speisefett-Eimer kostenlos erhältlich.', 'Größere Mengen Restmüll besser zur Müllumladestation des ZMS.'],
+    exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-02-09': '12:00' }), exceptions_source_url: ezUrl,
+    hours_note: 'An Heiligabend und Silvester geschlossen; am Faschingsdienstag nur bis 12:00 Uhr geöffnet.',
+    verify: '[quelle] Mineralwolle: Stationsseite nennt max. 50 kg, Seite zaw-sr.de/entsorgungszentrum max. 200 kg',
+    none: ['payment', 'holidays'],
+    source_url: 'https://www.zaw-sr.de/entsorgungszentrum', checked_at: '2026-12-18',
   }),
   L({
     kreis: '09263', city: 'Straubing', site: 'alfred-dick-ring', name: 'Wertstoffhof Straubing, Alfred-Dick-Ring', operator: op,
-    address: 'Alfred-Dick-Ring 6, 94315 Straubing',
+    address: 'Alfred-Dick-Ring 6, 94315 Straubing', phone: '09421 9902-19',
     hours: H('mo-mi 08:00-16:30; do 08:00-18:00; fr 08:00-16:30; sa 08:00-12:00'), appointment: 'none',
+    access: whAccess,
+    accepts: A({
+      glas: '', textiel: '', papier: '', puin: 'bis 0,5 m³ pro Monat kostenlos', cd: '', pmd: 'kostenlos (Dosen und Verkaufsverpackungen)',
+      cartridges: '', elektrisch: '', 'koel-vries': '', lampen: '', tuinafval: 'bis 5 m³ pro Monat kostenlos',
+      'harde-kunststof': 'bis 50 kg pro Monat kostenlos (nur PP, PS, PVC, PE)', batterijen: 'auch Autobatterien', metaal: '',
+      frituurvet: 'auch Tausch von Speisefett-Eimern', kringloop: 'Tauschregal',
+    }),
+    fees: [
+      { item: 'Wertstoffe (Papier, Glas, Verpackungen, Metall, Elektrogeräte u. a.)', price: 'kostenlos' },
+      { item: 'Bauschutt bis 0,5 m³ pro Monat', price: 'kostenlos' },
+      { item: 'Grüngut bis 5 m³ pro Monat', price: 'kostenlos' },
+      { item: 'Hartkunststoffe bis 50 kg pro Monat', price: 'kostenlos' },
+    ],
+    fees_source_url: 'https://www.zaw-sr.de/wertstoffhoefe',
+    limits: 'Bauschutt bis 0,5 m³ pro Monat, Grüngut bis 5 m³ pro Monat, Hartkunststoffe bis 50 kg pro Monat kostenlos; größere Mengen am Entsorgungszentrum.',
+    notes: ['Außerdem PU-Schaumdosen.'],
     exceptions: xmas, exceptions_source_url: 'https://www.zaw-sr.de/uebersichtskarte/wertstoffhof-straubing-alfred-dick-ring',
-    source_url: 'https://www.zaw-sr.de/uebersichtskarte/wertstoffhof-straubing-alfred-dick-ring', checked_at: '2026-12-08',
+    none: ['payment', 'holidays'],
+    source_url: 'https://www.zaw-sr.de/uebersichtskarte/wertstoffhof-straubing-alfred-dick-ring', checked_at: '2026-12-18',
   }),
   L({
     kreis: '09263', city: 'Straubing', site: 'pandurengasse', name: 'Wertstoffhof Straubing, Pandurengasse', operator: op,
-    address: 'Pandurengasse 21, 94315 Straubing',
+    address: 'Pandurengasse 21, 94315 Straubing', phone: '09421 9902-19',
     hours: H('mo 09:00-12:00; fr 13:00-17:00; sa 09:00-12:00'), appointment: 'none',
-    source_url: 'https://www.zaw-sr.de/uebersichtskarte/wertstoffhof-straubing-pandurengasse', checked_at: '2026-12-08',
+    access: whAccess,
+    accepts: A({
+      glas: '', textiel: '', papier: '', cd: '', pmd: 'kostenlos (Dosen und Verkaufsverpackungen)', cartridges: '', elektrisch: '',
+      lampen: 'nur Energiesparlampen', tuinafval: 'bis 5 m³ pro Monat kostenlos', batterijen: '', metaal: '', frituurvet: '',
+    }),
+    fees: [
+      { item: 'Wertstoffe (Papier, Glas, Verpackungen, Metall, Elektrogeräte u. a.)', price: 'kostenlos' },
+      { item: 'Grüngut bis 5 m³ pro Monat', price: 'kostenlos' },
+    ],
+    fees_source_url: 'https://www.zaw-sr.de/wertstoffhoefe',
+    limits: 'Grüngut bis 5 m³ pro Monat kostenlos; kein Bauschutt an diesem Hof gelistet.',
+    notes: ['Außerdem PU-Schaumdosen.'],
+    none: ['payment', 'holidays', 'exceptions'],
+    source_url: 'https://www.zaw-sr.de/uebersichtskarte/wertstoffhof-straubing-pandurengasse', checked_at: '2026-12-18',
   }),
 ];

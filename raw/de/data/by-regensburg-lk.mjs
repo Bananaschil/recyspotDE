@@ -1,14 +1,30 @@
-import { H, L } from '../lib.mjs';
+import { A, H, L, R } from '../lib.mjs';
 // Generated from the AWIDO Sammelstellen data embedded on the Kreis page (source_url).
+// Round 8 (2026-12-18): hours re-checked against the AWIDO details (portal.awido.de getRecyclingDetails, client lra-regensburg);
+// accepted list ("Angenommen wird") is identical on all Höfe that list it. Leichtverpackungen (Aluminium, Becher, Folien,
+// Hohlkörper, PET, Styropor, Tetra-Paks, Weißblech) are dropped: from 1.1.2027 only via Gelbe Tonne (Kreis page Gelbe Tonne).
 const w = (city, site, name, address, hours, alt, lat, lng, extra = {}) => L({
   ...common, city, site, name, address, hours: H(hours),
   ...(alt ? { alt_hours: [{ label: alt[0], hours: H(alt[1]), period: { from: alt[2], to: alt[3] } }] } : {}),
   lat, lng, ...extra, notes: [...(common.notes || []), ...(extra.notes || [])],
 });
 const common = {
-  kreis: '09375', operator: 'Landkreis Regensburg', appointment: 'none',
+  kreis: '09375', operator: 'Landkreis Regensburg', appointment: 'none', checked_at: '2026-12-18',
   source_url: 'https://www.landkreis-regensburg.de/B%C3%BCrgerservice/Abfall/Entsorgungseinrichtungen/',
-  notes: ['Ab 1. Januar 2027 werden Leichtverpackungen nicht mehr am Wertstoffhof angenommen (Gelbe Tonne).'],
+  notes: ['Ab 1. Januar 2027 werden Leichtverpackungen nicht mehr am Wertstoffhof angenommen (Gelbe Tonne).', 'Außerdem PU-Schaumdosen.'],
+  accepts: A({
+    papier: '', glas: '', metaal: 'Alteisen, Mischschrott, Nichteisen-Metalle', textiel: '', batterijen: '',
+    puin: 'nur Kleinmengen bis max. 0,5 m³', gft: '', cd: '', elektrisch: '', lampen: 'Energiesparlampen und LED',
+    tuinafval: 'nur Kleinmengen bis max. 0,5 m³', kurk: '', 'harde-kunststof': 'sonstige Kunststoffe (reines Hartplastik)',
+    frituurvet: '', cartridges: '',
+  }),
+  not_accepted: ['pmd'],
+  fees: [{ item: 'Anlieferung von Wertstoffen auf den Wertstoffhöfen', price: 'kostenlos (in der Müllgebühr enthalten)' }],
+  fees_source_url: 'https://www.landkreis-regensburg.de/B%C3%BCrgerservice/Abfall/M%C3%BCllgeb%C3%BChren/',
+  limits: 'Bauschutt und Grüngut nur in Kleinmengen bis max. 0,5 m³; Wertstoffe nur in haushaltsüblichen Mengen.',
+  access: 'Wertstoffe aus privaten Haushalten in haushaltsüblichen Mengen; Abgabe nur während der Öffnungszeiten.',
+  phone: '0941 4009-0',
+  none: ['payment', 'exceptions', 'holidays'],
 };
 export default [
   w('Alteglofsheim', 'alteglofsheim', 'Wertstoffhof Alteglofsheim', 'Am Ziegelfeld 13, 93087 Alteglofsheim', 'mi 16:30-19:00; fr 16:30-18:00; sa 09:00-12:00', ['Mai - Oktober', 'mi,fr 16:30-19:00; sa 09:00-12:00', '05-01', '10-31'], 48.923352, 12.209279),
@@ -29,9 +45,16 @@ export default [
   w('Köfering', 'koefering', 'Wertstoffhof Köfering', 'Lindenstraße 8, 93096 Köfering', 'fr 14:00-16:30; sa 08:00-11:30', ['April - Oktober', 'mo 16:30-18:00; mi 16:30-19:00; sa 08:00-11:30', '04-01', '10-31'], 48.933878, 12.197587),
   w('Laaber', 'laaber', 'Wertstoffhof Laaber/Brunn', 'Bahnhofstraße Laaber, 93164 Laaber', 'mo,sa 08:00-12:00; fr 13:00-17:00', null, 49.068235, 11.883326),
   w('Lappersdorf', 'lappersdorf', 'Wertstoffhof Lappersdorf', 'Industriestraße 22, 93138 Lappersdorf', 'mo,fr 09:00-12:00,15:00-18:00; mi,sa 09:00-12:00', null, 49.05819, 12.091207),
-  w('Mintraching', 'mintraching', 'Wertstoffhof Mintraching', 'Siffkofener Straße 21, 93098 Mintraching', 'di,do,fr 16:00-18:00; sa 09:00-13:00', ['April - Oktober', 'di,do,fr 17:00-19:00; sa 09:00-13:00', '04-01', '10-31'], 48.956979, 12.244825),
-  w('Mötzing', 'moetzing', 'Wertstoffhof Mötzing', 'Kastnerstraße 50, 93099 Mötzing', 'fr 15:00-17:00; sa 09:00-12:00', ['Mai - September', 'fr 16:00-18:00; sa 08:30-12:00', '05-01', '09-30'], 48.893313, 12.372864),
-  w('Neutraubling', 'neutraubling', 'Wertstoffhof Neutraubling', 'Aussiger Straße, 93073 Neutraubling', 'di,fr 10:00-12:00,14:00-18:00; sa 08:00-13:00', ['März - Oktober', 'di,fr 09:00-12:00,14:00-19:00; sa 08:00-13:00', '03-01', '10-31'], 48.98772, 12.196425, { notes: ['Lage: beim Bauhof.'] }),
+  w('Mintraching', 'mintraching', 'Wertstoffhof Mintraching', 'Siffkofener Straße 21, 93098 Mintraching', 'di,fr 16:00-18:00; sa 09:00-13:00', ['April - Oktober', 'di,fr 17:00-19:00; sa 09:00-13:00', '04-01', '10-31'], 48.956979, 12.244825),
+  w('Mötzing', 'moetzing', 'Wertstoffhof Mötzing', 'Kastnerstraße 50, 93099 Mötzing', '', null, 48.893313, 12.372864, {
+    rules: [
+      R('15:00-17:00', { dates: ['2026-12-18', '2027-01-22', '2027-02-19', '2027-03-19'] }),
+      R('09:00-12:00', { dates: ['2026-12-19', '2027-01-02', '2027-02-06', '2027-03-06'] }),
+    ],
+    hours_note: 'Bis Ende 2026 freitags 15–17 und samstags 9–12 Uhr. Wegen der Gelben Tonne ab 2027 nur noch am 1. Samstag und 3. Freitag im Monat; veröffentlicht sind die Termine Januar bis März 2027.',
+    verify: '[2027] Termine ab April 2027 noch nicht veröffentlicht (AWIDO nennt nur die Regel 1. Samstag / 3. Freitag im Monat)',
+  }),
+  w('Neutraubling', 'neutraubling', 'Wertstoffhof Neutraubling', 'Aussiger Straße, 93073 Neutraubling', 'di 10:00-12:00,14:00-18:00; fr 09:00-12:00,14:00-17:00; sa 08:00-13:00', ['März - Oktober', 'di,fr 09:00-12:00,14:00-19:00; sa 08:00-13:00', '03-01', '10-31'], 48.98772, 12.196425, { notes: ['Lage: beim Bauhof.'] }),
   w('Nittendorf', 'nittendorf', 'Wertstoffhof Nittendorf', 'Deuerlinger Straße 39, 93152 Nittendorf', 'di,mi,fr 14:00-18:00; sa 08:00-12:00', null, 49.034013, 11.935881),
   w('Obertraubling', 'obertraubling', 'Wertstoffhof Obertraubling', 'Niedertraublinger Straße 1, 93083 Obertraubling', 'mo 14:00-17:00; mi 09:00-12:00; fr 14:00-16:00; sa 08:00-12:00', ['April - Oktober', 'mo 14:00-17:00; mi 09:00-12:00; fr 16:00-18:00; sa 08:00-12:00', '04-01', '10-31'], 48.96266, 12.17489, { phone: '09401/50187' }),
   w('Pentling', 'pentling', 'Wertstoffhof Pentling', 'Großberger Weg 31, 93080 Pentling', 'mo,mi 16:00-18:00; fr 13:00-16:00; sa 09:00-12:00', null, 48.97572, 12.05954),
@@ -43,7 +66,7 @@ export default [
   w('Schierling', 'schierling', 'Wertstoffhof Schierling', 'Frühaufstraße 23, 84069 Schierling', 'mo,fr 14:00-17:00; mi 09:00-12:00; sa 09:00-14:00', ['April - Oktober', 'mo,fr 14:00-18:00; mi 09:00-12:00; sa 09:00-14:00', '04-01', '10-31'], 48.82615, 12.14896),
   w('Sinzing', 'sinzing', 'Wertstoffhof Sinzing', 'Bahnhofstraße 28, 93161 Sinzing', 'di 09:00-12:00; fr 13:00-17:00; sa 09:00-14:00', ['April - Oktober', 'di 09:00-12:00; fr 13:00-18:00; sa 09:00-14:00', '04-01', '10-31'], 48.998027, 12.032638),
   w('Sünching', 'suenching', 'Wertstoffhof Sünching/Riekofen', 'Bahnhofstraße 39, 93104 Sünching', 'di,mi 16:00-18:00; sa 09:00-11:00', ['April - Oktober', 'di,mi 16:00-18:00; sa 09:00-11:00', '04-01', '10-31'], 48.883554, 12.35724),
-  w('Tegernheim', 'tegernheim', 'Wertstoffhof Tegernheim', 'Jahnstraße 32, 93105 Tegernheim', 'di 15:00-17:00; fr 14:00-17:00; sa 09:00-13:00', ['März - Oktober', 'di 15:00-18:00; fr 14:00-17:00; sa 09:00-13:00', '03-01', '10-31'], 49.01898, 12.16785, { notes: ['Lage: beim Bauhof.'] }),
+  w('Tegernheim', 'tegernheim', 'Wertstoffhof Tegernheim', 'Jahnstraße 32, 93105 Tegernheim', 'di 15:00-17:00; fr 14:00-17:00; sa 09:00-13:00', ['März - Oktober', 'di 15:00-18:00; fr 14:00-17:00; sa 09:00-13:00', '03-01', '10-31'], 49.01898, 12.16785, { notes: ['Lage: beim Bauhof.'], hours_note: 'Einlass jeweils bis 15 Minuten vor Schließung.', verify: '[quelle] AWIDO-Eintrag für Tegernheim nennt keine Abfallarten; Annahmeliste der übrigen 38 Wertstoffhöfe im Landkreis übernommen, nicht für Tegernheim bestätigt.' }),
   w('Thalmassing', 'thalmassing', 'Wertstoffhof Thalmassing', 'Hauptstraße 73, 93107 Thalmassing', 'mo,mi 16:00-18:00; sa 09:00-12:00', null, 48.909103, 12.149424),
   w('Wenzenbach', 'wenzenbach', 'Wertstoffhof Wenzenbach', 'Raiffeisenstraße 4, 93173 Wenzenbach', 'di 09:00-12:00; fr 14:00-17:00; sa 09:00-15:00', ['Mai - Oktober', 'di 09:00-12:00; fr 14:00-18:00; sa 08:00-15:00', '05-01', '10-31'], 49.07049, 12.18381),
   w('Wiesent', 'wiesent', 'Wertstoffhof Wiesent', 'Bahnhofstraße 29, 93109 Wiesent', 'mi 14:00-16:00; sa 08:30-12:00', ['April - Oktober', 'mi 17:00-19:00; sa 08:30-12:00', '04-01', '10-31'], 49.003508, 12.377129, { phone: '09482/908818' }),

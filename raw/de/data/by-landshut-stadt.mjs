@@ -1,4 +1,5 @@
-import { H, L } from '../lib.mjs';
+import { A, H, L, X } from '../lib.mjs';
+const flyer = 'https://landshut.de/sites/default/files/filemanager/Benutzerdaten/La10/Entsorgung/Flyer_PDFs/Flyer_WEZ.pdf';
 // Stadt Landshut: Wertstoff- und Entsorgungszentrum (WEZ) der Bauamtlichen Betriebe.
 const src = 'https://landshut.de/umwelt/abfall/entsorgungseinrichtungen';
 export default [
@@ -12,11 +13,26 @@ export default [
     access: 'Nur private Haushalte der Stadt Landshut; Ausweis als Herkunftsnachweis mitbringen. Bürger des Landkreises Landshut dürfen nur Problemabfälle anliefern.',
     serves: ['09274'],
     hazardous: true,
+    phone: '0871 88-1500',
+    accepts: A({
+      'grof-restafval': 'ca. 3 m³ pro Haushalt und Jahr kostenlos (z. B. Möbel, lose verlegte Teppiche)',
+      glas: 'Verpackungsglas nach Farben sortiert', vlakglas: 'Kristall-, Blei- und Flachglas getrennt', textiel: 'in Tüten oder Säcken verpackt',
+      gft: 'ohne Plastik- und Biotüten', cd: 'ohne Hülle', metaal: '', elektrisch: 'nur Geräte aus Privathaushalten; mehr als 20 Geräte vorher anmelden',
+      pmd: 'richtig befüllte Gelbe Säcke', 'harde-kunststof': 'Kunststoffartikel wie Eimer, Gartenmöbel, Spielsachen', matrassen: 'haushaltsübliche Menge',
+      papier: '', piepschuim: 'nur Styropor-Großteile aus Verpackungen', cartridges: '', frituurvet: 'im Mehrwegeimer „Öli“',
+      tuinafval: 'max. 1 m³', tapijt: 'nur lose verlegt', kca: 'Problemabfallsammelstelle (Prosa)',
+    }),
+    accepts_source_url: flyer,
+    not_accepted: ['hout', 'puin', 'bouw-sloopafval', 'gips', 'dakleer', 'mineralwolle', 'restafval'],
+    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-27': 0, '2026-12-28': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0, '2027-01-03': 0, '2027-01-04': 0, '2027-01-05': 0, '2027-01-06': 0 }),
+    exceptions_source_url: src,
+    none: ['payment', 'holidays'],
     fees: [{ item: 'Sperrmüll bis ca. 3 m³ pro Haushalt und Jahr sowie Wertstoffe', price: 'kostenlos (in der Restabfallgebühr enthalten)' }],
     fees_source_url: 'https://landshut.de/sites/default/files/filemanager/Benutzerdaten/La10/Entsorgung/Flyer_PDFs/Flyer_WEZ.pdf',
     limits: 'Ca. 3 m³ nicht verwertbarer Sperrmüll pro Haushalt und Jahr; größere Mengen kostenpflichtig zur Müllumladestation Wörth a.d. Isar.',
     notes: [
-      'Keine Bau- und Renovierungsabfälle, kein Bauschutt.',
+      'Keine Bau- und Renovierungsabfälle, kein Bauschutt, keine Fahrzeugteile, kein Altholz aus Abriss oder Renovierung, kein Hausmüll.',
+      'E-Bike-Akkus werden nicht angenommen.',
       'Abfälle selbst entladen; bei schweren Teilen Hilfsperson mitbringen.',
       'Beauftragte Dritte dürfen Sperrmüll mit Herkunftsnachweis (Formular des WEZ) anliefern.',
       'Problemabfallsammelstelle (Prosa) im WEZ.',
