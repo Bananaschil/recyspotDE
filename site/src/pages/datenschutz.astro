@@ -1,6 +1,6 @@
 ---
 import InfoPage from '../components/InfoPage.astro';
-import { CONTACT_EMAIL } from '../config.mjs';
+import { CONTACT_EMAIL, OPERATOR } from '../config.mjs';
 ---
 <InfoPage page="privacy" title="Datenschutz: keine Cookies, keine Formulare" h1="Datenschutzerklärung"
   description="Recyspot setzt keine Cookies und hat keine eigenen Formulare. Hier steht, welche technischen Daten das Hosting und die anonyme Besucherstatistik verarbeiten."
@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from '../config.mjs';
   <p class="lede">Kurz gesagt: Recyspot setzt keine Cookies, hat keine Konten oder Formulare und verfolgt dich nicht. Hier steht genau, welche Daten trotzdem verarbeitet werden.</p>
 
   <h2>Verantwortlich</h2>
-  <p>Recyspot, erreichbar unter <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <p>{OPERATOR.name}<br />{OPERATOR.street}<br />{OPERATOR.city}<br />{OPERATOR.country}<br />E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
 
   <h2>Welche Daten verarbeitet werden</h2>
   <ul>

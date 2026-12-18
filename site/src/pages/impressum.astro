@@ -1,0 +1,24 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { CONTACT_EMAIL, OPERATOR } from '../config.mjs';
+// Operator details copied from the GermanyCompass Impressum (same operator). As there, the content-responsible
+// natural person (§ 18 Abs. 2 MStV) is not named yet; add the owner's name here when he decides to.
+---
+<InfoPage page="imprint" title="Impressum: Angaben nach § 5 DDG" h1="Impressum"
+  description="Pflichtangaben nach § 5 DDG für recyspot.de: wer die Seite betreibt, wie du uns erreichst und wer für den Inhalt verantwortlich ist."
+  updated="2026-12-18">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>{OPERATOR.name}<br />{OPERATOR.street}<br />{OPERATOR.city}<br />{OPERATOR.country}</p>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>{OPERATOR.name}<br />{OPERATOR.street}<br />{OPERATOR.city}<br />{OPERATOR.country}</p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>Die Angaben auf dieser Seite stammen von den offiziellen Seiten der Kreise, Städte und Entsorger und werden mit Sorgfalt geprüft. Für Richtigkeit, Vollständigkeit und Aktualität können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.</p>
+
+  <h2>Haftung für Links</h2>
+  <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
+</InfoPage>

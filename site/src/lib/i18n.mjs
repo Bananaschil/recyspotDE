@@ -38,4 +38,5 @@ export const INFO_PAGES = {
   contact: ['/kontakt/', 'Kontakt'],
   disclaimer: ['/haftungsausschluss/', 'Haftungsausschluss'],
   privacy: ['/datenschutz/', 'Datenschutz'],
+  imprint: ['/impressum/', 'Impressum'],
 };

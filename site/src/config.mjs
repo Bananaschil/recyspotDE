@@ -4,6 +4,8 @@ export const SITE_NAME = 'Recyspot';
 // Logo wordmark: the second part is set in the signal colour.
 export const WORDMARK = ['Recy', 'spot'];
 export const CONTACT_EMAIL = 'recyspot@gmail.com';
+// Operator for the Impressum (§ 5 DDG) and the Datenschutz page; same operator details as GermanyCompass.
+export const OPERATOR = { name: 'Digital Realm', street: 'Nieuwe Hilstraat 11', city: '3311 VN Dordrecht', country: 'Niederlande' };
 // Must match public/<key>.txt (IndexNow, see scripts/indexnow.mjs).
 export const INDEXNOW_KEY = '6c7e86400b768501164c578fda5709dd';
 
