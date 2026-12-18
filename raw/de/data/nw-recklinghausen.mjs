@@ -1,5 +1,5 @@
 import { H, X, L, R, A } from '../lib.mjs';
-// Kreis Recklinghausen: each Stadt runs its own Wertstoffhof. Gladbeck from the Stadt page (zb-gladbeck.de blocks automated reading).
+// Kreis Recklinghausen: each Stadt runs its own Wertstoffhof. Gladbeck from the ZBG Wertstoffhof page (blocks automated reading; read in a browser 2026-12-18).
 const k = '05562';
 const ksr = 'https://www.zbh-ksr.de/abfallwirtschaft/wertstoffhof/';
 const dor = 'https://www.dorsten.de/_Resources/Persistent/5/6/2/6/562606da57b27bb2592770442316b44826b179d9/KSD_AK_2026.pdf';
@@ -198,10 +198,26 @@ export default [
   L({
     kreis: k, city: 'Gladbeck', site: 'wilhelmstrasse', name: 'Wertstoffhof des ZBG', operator: 'Zentraler Betriebshof Gladbeck (ZBG)',
     address: 'Wilhelmstraße 61, 45964 Gladbeck', hours: H('mo-do 07:30-15:30; fr 07:30-14:30'),
-    phone: '02043 99 27 99', lat: 51.571431, lng: 6.998491, checked_at: '2026-12-18',
-    none: ['accepts', 'fees', 'limits', 'payment', 'access', 'appointment', 'exceptions', 'holidays'],
-    verify: '[blocked] https://www.zb-gladbeck.de/ (Annahmeliste und Gebühren des Wertstoffhofs nicht automatisiert lesbar; Stadtseite nennt nur Zeiten und Telefon).',
-    notes: ['Gleiche Zeiten gelten für die Sperrmüll-Hotline; das Kundencenter hat abweichende Zeiten.'],
-    source_url: 'https://www.gladbeck.de/inhalt/zbg',
+    rules: [R('09:00-13:00', { dates: ['2026-12-19'], label: 'Service-Samstag' })],
+    hours_note: 'Zusätzlich an Service-Samstagen 09:00-13:00 Uhr (2026 meist 1. und 3. Samstag im Monat; letzter Termin 2026: 19.12.). Termine 2027 noch nicht veröffentlicht.',
+    phone: '02043 99 27 99', lat: 51.571431, lng: 6.998491, checked_at: '2026-12-18', appointment: 'none',
+    access: 'Nur private Gladbecker Haushalte; Personalausweis unaufgefordert vorzeigen. Nur haushaltsübliche Mengen (etwa eine Kofferraumladung); Anlieferungen mit Anhänger oder Transporter können abgelehnt werden.',
+    limits: 'Haushaltsübliche Mengen (ca. Kofferraumladung); Grünabfälle über 1 m³ pro Tag gebührenpflichtig.',
+    fees: [
+      { item: 'Sperrmüll, Papier/Pappe, Wertstofftonnen-Abfälle, Altglas, Keramik, Elektrogeräte, Altreifen (mit oder ohne Felge), Grünabfälle bis 1 m³ pro Tag, Altlampen (private Gladbecker Haushalte)', price: 'gebührenfrei' },
+      { item: 'Restabfall', price: '6,20 € pro 70-Liter-Sack' }, { item: 'Tapeten', price: '3,00 € pro 70-Liter-Sack' },
+      { item: 'Zimmertüren inkl. Zargen', price: '6,00 € pro Stück' }, { item: 'Waschbecken und Toilettentopf aus Keramik', price: '5,00 € pro Stück' },
+      { item: 'Grünabfälle über 1 m³ pro Tag', price: '3,70 € pro 100-Liter-Sack' },
+    ],
+    accepts: A({ 'grof-restafval': 'gebührenfrei', papier: 'gebührenfrei', pmd: 'Verpackungen und stoffgleiche Nichtverpackungen (Wertstofftonne), gebührenfrei', glas: 'gebührenfrei',
+      puin: 'Keramik wie Teller, Tassen, Blumentöpfe gebührenfrei; Waschbecken und Toilettentopf 5,00 € pro Stück', elektrisch: 'gebührenfrei', banden: 'mit oder ohne Felge, gebührenfrei',
+      tuinafval: 'bis 1 m³ pro Tag gebührenfrei, darüber 3,70 € pro 100-Liter-Sack', lampen: 'gebührenfrei', restafval: '6,20 € pro 70-Liter-Sack',
+      kca: 'nur zu den Annahmezeiten des Umweltbrummi' }),
+    hazardous: true,
+    none: ['payment', 'exceptions', 'holidays'],
+    verify: '[2027] Service-Samstage 2027 noch nicht veröffentlicht (Wertstoffhof-Seite nennt nur Termine 2026).',
+    notes: ['Gleiche Zeiten gelten für die Sperrmüll-Hotline; das Kundencenter hat abweichende Zeiten.', 'Tapeten 3,00 € und Zimmertüren inkl. Zargen 6,00 € (jeweils gebührenpflichtig).'],
+    accepts_source_url: 'https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html', fees_source_url: 'https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html',
+    source_url: 'https://www.zb-gladbeck.de/Wertstoffhof-0713334853.html',
   }),
 ];

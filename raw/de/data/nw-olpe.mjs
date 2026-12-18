@@ -1,12 +1,14 @@
 import { H, L, A } from '../lib.mjs';
 // Kreis Olpe: Zweckverband Abfallwirtschaft im Kreis Olpe (ZAKO) – the Städte/Gemeinden name the REMONDIS Olpe Wertstoffhöfe as Annahmestellen
 // for free delivery of Restsperrgut, Altholz, Elektrogeräte and Metallschrott (hours below = these Annahmezeiten).
+// Browser check 2026-12-18: https://www.remondis-rheinland.de/olpe/ now redirects to the REMONDIS Rheinland overview
+// (remondis-entsorgung.de/wir-in-ihrer-naehe/remondis-im-rheinland/), which lists only addresses and phone numbers (Olpe 02761 9230),
+// no Wertstoffhof hours, payment or holidays; Meggen and Altenhundem are not listed there.
 const k = '05966';
 const olpe = 'https://olpe.de/Leben-Wohnen/B%C3%BCrgerservice-Was-erledige-ich-wo-/Abfallentsorgung/';
 const wenden = 'https://www.wenden.de/rathaus-service/haushalt-finanzen/abfallentsorgung';
 const common = { kreis: k, operator: 'REMONDIS Olpe GmbH (Annahmestelle für die Kommunen im Kreis Olpe)', appointment: 'none', checked_at: '2026-12-18', phone: '02761 923-345', hazardous: false,
   none: ['payment', 'exceptions', 'holidays'],
-  verify: '[blocked] https://www.remondis-rheinland.de/olpe/ (Betreiberseite nur per JavaScript lesbar; Zahlung und Feiertage dort nicht prüfbar).',
   hours_note: 'Zeiten der kostenfreien Annahme für Bürger; außerhalb dieser Zeiten ist die Anlieferung kostenpflichtig.' };
 export default [
   L({ ...common, city: 'Olpe', site: 'raiffeisenstrasse', name: 'Wertstoffhof REMONDIS Olpe', address: 'Raiffeisenstraße 39, 57462 Olpe',
@@ -37,5 +39,5 @@ export default [
     fees: [{ item: 'Elektro-Altgeräte, Metallschrott, schadstoffhaltiges Altholz (A IV)', price: 'kostenlos' }],
     fees_source_url: 'https://www.kirchhundem.de/PDF/Abfallsortierung_Kirchhundem.PDF?ObjSvrID=4085&ObjID=434&ObjLa=1&Ext=PDF&WTR=1&_ts=1756275711',
     source_url: 'https://www.kirchhundem.de/PDF/Abfallsortierung_Kirchhundem.PDF?ObjSvrID=4085&ObjID=434&ObjLa=1&Ext=PDF&WTR=1&_ts=1756275711',
-    verify: '[blocked] https://www.remondis-rheinland.de/olpe/ nur per JavaScript lesbar. [quelle] Nur im Abfallsortierungsblatt der Gemeinde Kirchhundem (Stand 2025) genannt; Stadt Lennestadt (Hinweise 2026) und Finnentrop nennen nur Meggen; Kirchhundem 2027 nicht online.' }),
+    verify: '[quelle] Nur im Abfallsortierungsblatt der Gemeinde Kirchhundem (Stand 2025) genannt; Stadt Lennestadt (Hinweise 2026) und Finnentrop nennen nur Meggen; Kirchhundem 2027 nicht online.' }),
 ];

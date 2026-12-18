@@ -110,9 +110,9 @@ export default [
   L({ kreis: '09474', city: 'Forchheim', site: 'fritsche-steinbuehlstrasse', name: 'Fritsche Wertstoffhof Forchheim', operator: 'Rudolf Fritsche GmbH',
     address: 'Steinbühlstraße 5 (Firmengelände), 91301 Forchheim', phone: '09191 / 7231-0', appointment: 'none', hours: H('mo-fr 07:30-16:30; sa 08:00-14:00'),
     notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.', 'Keine Leichtverpackungen.'], source_url: src,
-    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).' }),
+    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403, auch im Browser am 18.12.2026).', checked_at: '2026-12-18' }),
   L({ kreis: '09474', city: 'Ebermannstadt', site: 'fritsche-grasiger-weg', name: 'Fritsche Wertstoffhof Ebermannstadt', operator: 'Rudolf Fritsche GmbH',
     address: 'Grasiger Weg, Ebermannstadt', phone: '09191 / 7231-0', appointment: 'none', hours: H('do 09:00-11:30; fr 15:30-18:00; sa 09:00-12:00'),
     notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.'], source_url: src,
-    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).' }),
+    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403, auch im Browser am 18.12.2026).', checked_at: '2026-12-18' }),
 ];
