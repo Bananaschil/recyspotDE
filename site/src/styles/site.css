@@ -413,6 +413,7 @@ table.hol td.hol-shut { color: var(--muted); font-weight: 500; }
 .rules li:last-child { border-bottom: 0; }
 .rules li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .next-dates { margin-top: 8px; }
+.hsearch-home { z-index: 6; } /* above the stats and hero-note that follow, so the suggestions cover them */
 .hsearch-home .hresults { z-index: 5; }
 
 /* menu items stay on one line; on phones the menu row may wrap */
