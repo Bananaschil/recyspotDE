@@ -1,5 +1,50 @@
-import { H, L, X } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 const src = 'https://www.aw-landkreis-heilbronn.de/abfall-entsorgen/entsorgungseinrichtungen/entsorgungszentren/';
+const rhSrc = 'https://www.aw-landkreis-heilbronn.de/abfall-entsorgen/entsorgungseinrichtungen/recyclinghoefe/';
+const bauSrc = 'https://www.aw-landkreis-heilbronn.de/fileadmin/user_upload/Baustellenbrosch%C3%BCre_2026.pdf';
+// Round 8 (2026-12-18): accepted waste per Hof from the Kreis Recyclinghöfe page: base list for all 51 Höfe, plus the lists of Höfe
+// for Elektro-Kleingeräte (Thekenmodell since April 2026), for große Altmetalle/großvolumigen E-Schrott (no Kühlgeräte) and for Speiseöl/-fett.
+// "Bad Friedrichshall-Hasenmühle" on that list is taken to be the Kochendorf/Plattenwald Hof (the town has only that one besides Jagstfeld).
+const BASE_ACC = {
+  pmd: 'vermischte Leichtverpackungen (Kunststoff, Dosen, Getränkekartons)', folie: 'Verpackungsfolien', piepschuim: 'Verpackungs-Styropor, kein Baustyropor',
+  textiel: '', metaal: '', batterijen: 'Haushaltsbatterien, Knopfzellen, Akkus bis 500 g', cd: '', lampen: 'Energiesparlampen', glas: '',
+  'harde-kunststof': 'hochwertige Kunststoffe, z. B. Gießkannen, Eimer, Klappboxen', hout: 'nur unbehandeltes Holz', papier: 'Papier und Kartonagen', kurk: '',
+};
+const SMALL_E = new Set(['Bad Friedrichshall|plattenwald', 'Bad Friedrichshall|saline', 'Bad Rappenau|raiffeisenstrasse', 'Bad Wimpfen|brunnenstubenweg', 'Beilstein|talstrasse',
+  'Brackenheim|neipperger-strasse', 'Ellhofen|klaeranlage', 'Eppingen|scheuerlesstrasse', 'Erlenbach|in-den-lachen', 'Flein|dieselstrasse', 'Gemmingen|bahnhof',
+  'Güglingen|emil-weber-strasse', 'Gundelsheim|gottlieb-daimler-strasse', 'Ilsfeld|mercedesstrasse', 'Kirchardt|industriestrasse', 'Lauffen am Neckar|forchenwald',
+  'Leingarten|maybachstrasse', 'Möckmühl|daimlerstrasse', 'Neckarsulm|roetelstrasse', 'Neckarwestheim|otto-hahn-strasse', 'Neudenau|erddeponie',
+  'Neuenstadt am Kocher|schafgasse', 'Nordheim|maybachstrasse', 'Obersulm|robert-bosch-strasse', 'Oedheim|dienerwald', 'Schwaigern|steinhaeldenstrasse',
+  'Untergruppenbach|siegfried-levi-strasse', 'Weinsberg|heilbronner-strasse', 'Widdern|autobahnbruecke', 'Wüstenrot|rathaus', 'Zaberfeld|eugen-zipperle-strasse']);
+const BIG_E = new Set(['Bad Friedrichshall|saline', 'Bad Rappenau|raiffeisenstrasse', 'Brackenheim|neipperger-strasse', 'Flein|dieselstrasse', 'Güglingen|emil-weber-strasse',
+  'Ilsfeld|mercedesstrasse', 'Ittlingen|bahnhofstrasse', 'Leingarten|maybachstrasse', 'Neckarsulm|roetelstrasse', 'Neckarwestheim|otto-hahn-strasse',
+  'Neudenau|erddeponie', 'Obersulm|robert-bosch-strasse', 'Oedheim|dienerwald']);
+const FETT = new Set(['Abstatt|seestrasse', 'Bad Rappenau|raiffeisenstrasse', 'Beilstein|talstrasse', 'Flein|dieselstrasse', 'Eppingen|scheuerlesstrasse',
+  'Ilsfeld|mercedesstrasse', 'Neckarsulm|roetelstrasse', 'Untereisesheim|bauhof', 'Untergruppenbach|siegfried-levi-strasse', 'Weinsberg|heilbronner-strasse']);
+const rhExtra = (r) => {
+  const k = `${r.city}|${r.site}`, small = SMALL_E.has(k), big = BIG_E.has(k);
+  const acc = { ...BASE_ACC };
+  if (small || big) acc.elektrisch = [small && 'Elektro-Kleingeräte an der Annahmetheke', big && 'große Haushaltsgeräte (z. B. Waschmaschine, Herd, Trockner)'].filter(Boolean).join('; ');
+  if (big) acc.metaal = 'auch große Altmetalle';
+  if (FETT.has(k)) acc.frituurvet = '';
+  const not = [...(small || big ? [] : ['elektrisch']), ...(big ? ['koel-vries'] : [])];
+  return {
+    accepts: A(acc), accepts_source_url: rhSrc, ...(not.length ? { not_accepted: not } : {}),
+    fees: [{ item: 'Wertstoffe', price: 'kostenlos' }], fees_source_url: rhSrc,
+    notes: [...(r.notes || []).filter((n) => !(big && n === NOE)), ...(big && !small ? ['Keine Elektro-Kleingeräte; große Haushaltsgeräte (ohne Kühl- und Gefriergeräte) und große Altmetalle werden angenommen.'] : []),
+      ...(k === 'Neckarsulm|roetelstrasse' ? ['Handelsübliche Wandfarben (Dispersionsfarben) werden hier angenommen.'] : []),
+      'Nicht angenommen werden u. a. Rohre und Schläuche, Kabelkanäle, Farbeimer mit Resten, Kfz-Teile und Ölkanister.'],
+    none: ['payment', 'access', 'limits', 'holidays'], checked_at: '2026-12-18',
+  };
+};
+const EZ_ACC = A({
+  ...BASE_ACC, frituurvet: '', elektrisch: 'klein- und großvolumiger Elektroschrott, kostenlos',
+  restafval: 'bis max. 800 kg, € 320,00 je t (Mindestgebühr unter 200 kg € 34,00)', 'grof-restafval': 'bis max. 800 kg, € 320,00 je t (Mindestgebühr unter 200 kg € 34,00)',
+  'bouw-sloopafval': 'Baustellenabfälle bis 800 kg, € 320,00 je t', puin: 'bis 2 m³, nicht zum Wegebau € 124,00 je t (mind. € 20,00); Kleinstmengen pauschal € 3,00',
+  grond: 'unbelasteter Erdaushub bis 2 m³, Erde bis DK 0 € 26,00 je t (mind. € 10,00)', tuinafval: 'Baum-, Strauch- und Heckenschnitt auf dem Häckselplatz',
+  hout: 'Holz A I bis A III € 140,00 je t (mind. € 10,00)', 'c-hout': 'Holz A IV € 280,00 je t (mind. € 34,00 unter 200 kg)',
+  banden: 'Pkw-Reifen € 4,00 je Stück; Lkw- und AS-Reifen € 15,00 bis € 50,00',
+});
 // Christmas/New Year closures read from the Abfallkompass week plans (21.12.2026–10.01.2027) on the Lage-Seite; every Hof is
 // closed on these days where it would otherwise be open (24./31.12. only matter for Höfe open on Thursdays, 6.1. for Wednesdays).
 const lageSrc = 'https://www.aw-landkreis-heilbronn.de/abfall-entsorgen/entsorgungseinrichtungen/lage-der-entsorgungseinrichtungen/';
@@ -7,12 +52,33 @@ const XMAS = { '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 
 const common = {
   kreis: '08125', operator: 'Abfallwirtschaftsbetrieb des Landkreises Heilbronn', appointment: 'none', phone: '07131 994-360',
   hours: H('di-fr 08:00-12:00,13:00-16:15; sa 08:00-13:15'),
-  limits: 'Rest- und Sperrmüll nur in haushaltsüblichen Mengen bis 800 kg; Bauschutt bis 2 m³.',
-  fees: [{ item: 'Restmüll und Sperrmüll', price: 'gebührenpflichtig' }, { item: 'Großvolumiger Elektroschrott', price: 'kostenlos' }, { item: 'Wertstoffe', price: 'kostenlos' }],
-  fees_source_url: src,
+  limits: 'Rest- und Sperrmüll nur in haushaltsüblichen Mengen bis 800 kg; Bauschutt und unbelasteter Erdaushub (Privathaushalte) je bis 2 m³.',
+  access: 'Abfälle in haushaltsüblichen Mengen; Erdaushub-Kleinmengen nur von Privathaushalten. Gewerbliche Erdanlieferungen nur Di-Fr bis 12 Uhr (Eberstadt).',
+  fees_year: 2026, fees_source_url: bauSrc,
+  fees: [
+    { item: 'Wertstoffe, Elektroschrott (klein- und großvolumig)', price: 'kostenlos' },
+    { item: 'Hausmüll, Sperrmüll, hausmüllähnliche Abfälle, Baustellenabfälle (bis 800 kg)', price: '€ 320,00 je t' },
+    { item: 'Abbruchmaterial nicht zum Wegebau (Bauschutt)', price: '€ 124,00 je t' },
+    { item: 'Abbruchmaterial zum Wegebau', price: '€ 20,00 je t' },
+    { item: 'Erde bis DK 0', price: '€ 26,00 je t' },
+    { item: 'Holz A I bis A III', price: '€ 140,00 je t' },
+    { item: 'Holz A IV', price: '€ 280,00 je t' },
+    { item: 'Gewerbliche Gartenabfälle (Baum- und Heckenschnitt, Laub, Gras)', price: '€ 60,00 je t' },
+    { item: 'Pkw-Reifen', price: '€ 4,00 je Stück' },
+    { item: 'Lkw-Reifen bis / größer 13 R 22,5', price: '€ 15,00 / € 30,00 je Stück' },
+    { item: 'AS-Reifen bis 1,20 m / bis 1,60 m / größer 1,60 m', price: '€ 15,00 / € 30,00 / € 50,00 je Stück' },
+    { item: 'Pauschale Anlieferung im Pkw-Kofferraum (Fahrzeughöhe bis 1,65 m)', price: '€ 17,00 je Anlieferung' },
+    { item: 'Pauschale Pkw-Anlieferung über den Kofferraum hinaus (Fahrzeughöhe bis 1,65 m)', price: '€ 34,00 je Anlieferung' },
+    { item: 'Mindestgebühr Haus-/Sperrmüll, Baustellenabfälle, Holz A IV unter 200 kg', price: '€ 34,00' },
+    { item: 'Mindestgebühr Erde, Wegebaumaterial, Holz A I-A III, pflanzliche Abfälle / Abbruchmaterial nicht zum Wegebau', price: '€ 10,00 / € 20,00' },
+    { item: 'Kleinstmengen ohne Wiegen (10-l-Eimer, 1 Waschbecken, 1 Toilettenschüssel)', price: '€ 3,00 pauschal' },
+  ],
+  accepts: EZ_ACC, accepts_source_url: src, not_accepted: ['kca'], hazardous: false,
+  none: ['payment', 'holidays'], checked_at: '2026-12-18',
   notes: [
     'Angenommen werden Rest- und Sperrmüll, Wertstoffe (angeschlossener Recyclinghof), groß- und kleinvolumiger Elektroschrott, Wandfarben, Bodenaushub, Bauschutt sowie Baum-, Strauch- und Heckenschnitt (Häckselplatz).',
-    'Keine Schadstoffe; diese nur bei den örtlichen Schadstoffsammlungen.',
+    'Keine Schadstoffe; diese nur bei den örtlichen Schadstoffsammlungen. Asbestzement und Mineralwolle nur auf der Deponie Vogelsang der Stadt Heilbronn.',
+    'Gebühren werden je angefangene 10 kg berechnet (Waage).',
   ],
   exceptions: X(XMAS), exceptions_source_url: lageSrc,
   source_url: src,
@@ -35,9 +101,11 @@ const R = (city, district, site, street, plz, hours, extra = {}) => {
   });
 };
 const noE = { notes: [NOE] };
-export default [
+const ez = [
   L({ ...common, city: 'Schwaigern', district: 'Stetten', site: 'entsorgungszentrum-stetten', name: 'Entsorgungszentrum Schwaigern-Stetten', address: 'Gurgelsklinge 99, 74193 Schwaigern-Stetten' }),
   L({ ...common, city: 'Eberstadt', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Eberstadt', address: 'Im Röss 2, 74246 Eberstadt' }),
+];
+const rh = [
   R('Abstatt', null, 'seestrasse', 'Seestraße', '74232 Abstatt', 'di 15:30-18:30; sa 09:00-13:00', noE),
   R('Bad Friedrichshall', 'Jagstfeld', 'saline', 'Saline 3', '74177 Jagstfeld', 'di 16:00-19:00; fr 14:00-17:00; sa 08:30-13:00', OK('https://www.friedrichshall.de/fileadmin/Dateien/Ordner/Abfallwirtschaft/2027_Bad_Friedrichshall_Duttenberg_Hagenbach_Jagstfeld_Untergriesheim.pdf')),
   R('Bad Friedrichshall', 'Kochendorf', 'plattenwald', 'zw. Kochendorf und Plattenwald', '74177 Kochendorf', 'mi 14:00-17:00; fr 14:00-17:00; sa 08:30-13:00', OK('https://www.friedrichshall.de/fileadmin/Dateien/Ordner/Abfallwirtschaft/2027_Bad_Friedrichshall_Duttenberg_Hagenbach_Jagstfeld_Untergriesheim.pdf')),
@@ -93,3 +161,4 @@ export default [
   R('Wüstenrot', 'Weihenbronn', 'rathaus', 'neben dem Rathaus', '71543 Weihenbronn', 'fr 11:00-12:00,13:00-16:00; sa 09:00-13:00', OK('https://www.gemeinde-wuestenrot.de/de/leben-wohnen/ver-und-entsorgung', { ...S('fr 11:00-12:00,14:00-17:00; sa 09:00-13:00'), address: 'Eichwaldstraße (neben dem Rathaus), 71543 Wüstenrot-Weihenbronn' })),
   R('Zaberfeld', null, 'eugen-zipperle-strasse', 'Bauhof, Eugen-Zipperle-Straße', '74374 Zaberfeld', 'fr 13:30-16:30; sa 09:00-13:00', OK('https://www.zaberfeld.de/website/de/gemeindeleben/wasser-energie-und-abfall/abfall', { address: 'Bauhofgelände, Eugen-Zipperle-Straße 8, 74374 Zaberfeld' })),
 ];
+export default [...ez, ...rh.map((r) => ({ ...r, ...rhExtra(r) }))];

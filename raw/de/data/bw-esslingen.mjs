@@ -1,19 +1,80 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Generated from the AWB Esslingen location data (www.awb-es.de/statics/abfallplus/disposal-facilities.json.php), which feeds the map on the Standorte page.
+// Round 8: accepts are derived from each Hof's "Anlieferung von" list; access/limits from the Benutzungsordnung (Beschluss 05.03.2026); station fees from "Gebühren, Preise und Entgelte ab 2027".
 const src = 'https://www.awb-es.de/entsorgung/standorte/standorte.html';
 const fees = 'https://www.awb-es.de/entsorgung/gebuehren/gebuehren.html';
-const common = { kreis: '08116', operator: 'Abfallwirtschaftsbetrieb des Landkreises Esslingen (AWB)', appointment: 'none', source_url: src };
+const fees27 = 'https://www.awb-es.de/medias/abfallgebuehren-ab-2027_debbdab6fe647c04b19bb7cab925d044.pdf';
+const common = {
+  kreis: '08116', operator: 'Abfallwirtschaftsbetrieb des Landkreises Esslingen (AWB)', appointment: 'none', source_url: src,
+  phone: '0711 3902-48100',
+  access: 'Nur für private Haushalte und Gewerbebetriebe (mit Behältern bis 240 Liter), die an die Müllabfuhr im Landkreis Esslingen angeschlossen sind.',
+  not_accepted: ['gft'],
+  none: ['payment', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18',
+};
 const stationFees = {
   fees: [
-    { item: 'Hausmüll, Sperrmüll, Baustellenabfälle', price: '€ 6,00 bis 0,1 m³; € 26,00 bis 0,5 m³; € 50,00 je angefangenem m³' },
-    { item: 'Altholz A I - A III', price: 'kostenlos bis 0,1 m³; € 16,00 bis 0,5 m³; € 30,00 je angefangenem m³' },
-    { item: 'Altholz A IV', price: '€ 5,00 bis 0,1 m³; € 20,00 bis 0,5 m³; € 38,00 je angefangenem m³' },
-    { item: 'Altreifen', price: '€ 5,00 pro Stück bis 18 Zoll; € 25,00 darüber' },
-    { item: 'Bauschutt DK 1 (max. 1 m³)', price: '€ 19,00 bis 0,1 m³; € 89,00 bis 0,5 m³; € 175,00 bis 1 m³' },
+    { item: 'Hausmüll, Sperrmüll, Baustellenabfälle', price: '€ 7,00 bis 0,1 m³; € 31,00 bis 0,5 m³; € 59,00 je angefangenem m³' },
+    { item: 'Altholz A I - A III', price: '€ 4,00 bis 0,1 m³; € 16,00 bis 0,5 m³; € 30,00 je angefangenem m³' },
+    { item: 'Altholz A IV', price: '€ 6,00 bis 0,1 m³; € 23,00 bis 0,5 m³; € 43,00 je angefangenem m³' },
+    { item: 'Altreifen', price: '€ 5,00 pro Stück bis 18 Zoll; € 25,00 über 18 Zoll' },
+    { item: 'Bauschutt DK 0 (max. 1 m³)', price: '€ 3,00 bis 0,1 m³; € 13,00 bis 0,5 m³; € 24,50 je m³' },
+    { item: 'Bauschutt DK 1 (max. 1 m³)', price: '€ 21,00 bis 0,1 m³; € 97,00 bis 0,5 m³; € 191,00 bis 1 m³' },
+    { item: 'Bauschutt DK 2 (max. 1 m³)', price: '€ 26,00 bis 0,1 m³; € 121,00 bis 0,5 m³; € 240,00 bis 1 m³' },
+    { item: 'Bodenaushub unbelastet', price: '€ 3,00 bis 0,1 m³; € 10,00 bis 0,5 m³; € 18,00 je m³' },
+    { item: 'Asbesthaltige Abfälle (max. 1 m³)', price: '€ 15,00 bis 0,1 m³; € 72,00 bis 0,5 m³; € 140,00 bis 1 m³' },
+    { item: 'Dämmmaterial (max. 1 m³)', price: '€ 29,00 bis 0,1 m³; € 117,00 bis 0,5 m³; € 232,00 bis 1 m³' },
+    { item: 'Dämmmaterial belastet (max. 0,5 m³)', price: '€ 33,00 bis 0,1 m³; € 139,00 bis 0,5 m³' },
+    { item: 'Verholzte Grünabfälle', price: 'für Privatanlieferer bis 2 m³ kostenlos, sonst € 10,00 je m³' },
+    { item: 'Big Bag für Asbest / Schutzkleidung', price: '€ 12,50 pro Stück' },
+    { item: 'Sack für Dämmmaterial', price: '€ 5,00 pro Stück' },
   ],
-  fees_source_url: fees,
+  fees_year: 2027,
+  fees_source_url: fees27,
+  limits: 'Haus-, Sperr-, Gewerbe- und Baustellenabfälle bis 5 m³ pro Anlieferung; Bauschutt und Bodenaushub bis 1 m³ pro Anlieferung und Tag; Asbest und Dämmmaterial bis 1 m³ (belastetes Dämmmaterial bis 0,5 m³), staubdicht verpackt; Verkaufsverpackungen bis 0,5 m³ pro Tag. Altreifen getrennt von anderen Abfällen anliefern.',
 };
-const R = (r) => L({ ...common, ...(r.station ? stationFees : {}), ...r, station: undefined, info: undefined, h: undefined, hl: undefined, alt: undefined,
+const wood = 'nur verholzt (Äste max. 20 cm Durchmesser, 1,50 m lang), bis 2 m³ pro Tag kostenlos';
+// Waste keys from the Hof's own "Anlieferung von" list (sales items such as Laubsäcke or Biokompost are ignored).
+function accepts(info, station) {
+  const s = info.replace(/^Anlieferung von: /, '').replace(/(Verkauf|Ausgabe) [^,(]*(\([^)]*\))?/g, '');
+  const a = {};
+  if (/Papier/.test(s)) a.papier = '';
+  if (/Leichtfraktion/.test(s)) a.pmd = station ? 'bis 0,5 m³ pro Tag' : 'kostenlos bis 0,5 m³ pro Woche';
+  if (/Styropor/.test(s)) a.piepschuim = 'nur aus Verpackungen';
+  if (/\bGlas(,|$)/.test(s)) a.glas = '';
+  if (/Kork/.test(s)) a.kurk = '';
+  if (/CDs/.test(s)) a.cd = '';
+  if (/Energiesparlampen/.test(s)) a.lampen = 'LED- und Energiesparlampen';
+  if (/Metallschrott/.test(s)) a.metaal = 'kostenlos bis 0,5 m³ pro Woche';
+  if (/Altspeisefett/.test(s)) a.frituurvet = '';
+  if (/Elektro- und Elektronik/.test(s)) a.elektrisch = '';
+  if (/Altkleider/.test(s)) a.textiel = '';
+  if (/Hecken- und Baumschnitt|Grünschnitt/.test(s)) a.tuinafval = (station === 'blumentobel' ? 'verholzt: für Privatanlieferer bis 2 m³ kostenlos, darüber € 10,00 je m³' : wood) + (/Gras/.test(s) ? '; Gras und Laub von Privathaushalten bis 0,5 m³ pro Tag' : '');
+  if (station) {
+    Object.assign(a, {
+      'grof-restafval': '€ 7,00 bis 0,1 m³; € 31,00 bis 0,5 m³; € 59,00 je angefangenem m³',
+      restafval: '€ 7,00 bis 0,1 m³; € 31,00 bis 0,5 m³; € 59,00 je angefangenem m³',
+      'bouw-sloopafval': 'Renovierungsabfälle: € 7,00 bis 0,1 m³; € 31,00 bis 0,5 m³; € 59,00 je angefangenem m³',
+      hout: 'A I - A III: € 4,00 bis 0,1 m³; € 16,00 bis 0,5 m³; € 30,00 je angefangenem m³',
+      'c-hout': 'A IV: € 6,00 bis 0,1 m³; € 23,00 bis 0,5 m³; € 43,00 je angefangenem m³',
+      banden: '€ 5,00 pro Stück bis 18 Zoll; € 25,00 über 18 Zoll',
+      batterijen: 'Autobatterien',
+      puin: 'max. 1 m³; DK 0: € 3,00 bis 0,1 m³, € 13,00 bis 0,5 m³, € 24,50 je m³',
+      mineralwolle: 'staubdicht verpackt, max. 1 m³; € 29,00 bis 0,1 m³, € 117,00 bis 0,5 m³, € 232,00 bis 1 m³',
+    });
+    if (/Asbest \(/.test(s)) a.asbest = 'nur festgebundener Asbest, staubdicht verpackt, max. 1 m³; € 15,00 bis 0,1 m³, € 72,00 bis 0,5 m³, € 140,00 bis 1 m³';
+    if (/Erdaushub/.test(s)) a.grond = 'max. 1 m³; € 3,00 bis 0,1 m³, € 10,00 bis 0,5 m³, € 18,00 je m³';
+  } else if (/Bauschutt DK 0/.test(s)) a.puin = 'nur Bauschutt DK 0 bis 0,5 m³; € 3,00 bis 0,1 m³, € 13,00 bis 0,5 m³';
+  return A(a);
+}
+function hofFees(info) {
+  const f = [{ item: /Metallschrott/.test(info) ? 'Gelbe Säcke und Metallschrott' : 'Gelbe Säcke', price: 'kostenlos bis 0,5 m³ pro Woche' }];
+  if (/Hecken- und Baumschnitt|Grünschnitt/.test(info)) f.push({ item: 'Verholzter Grünschnitt (Privathaushalte)', price: 'kostenlos bis 2 m³' });
+  return { fees: f, fees_source_url: fees };
+}
+const hofLimits = (info) => 'Haushaltsübliche Mengen, Wertstoffe bis ca. 0,5 m³ pro Tag; restentleert und frei von Schadstoffen.' + (/Hecken- und Baumschnitt|Grünschnitt/.test(info) ? ' Grünschnitt nur verholzt, max. 2 m³ pro Tag, Äste bis 20 cm Durchmesser und 1,50 m Länge.' : '');
+const R = (r) => L({ ...common, ...(r.station ? stationFees : { ...hofFees(r.info), limits: hofLimits(r.info) }),
+  accepts: accepts(r.info, r.station && r.site), ...r, station: undefined, info: undefined, h: undefined, hl: undefined, alt: undefined,
   hours: H(r.h), ...(r.alt ? { hours_note: r.hl ? `Öffnungszeiten ${r.hl}.` : undefined, alt_hours: r.alt.map(([label, h, from, to]) => ({ label, hours: H(h), period: { from, to } })) } : {}),
   notes: [r.info.replace(/^Anlieferung von: /, "Annahme: ")], ...(r.notes ? { notes: [r.info.replace(/^Anlieferung von: /, 'Annahme: '), ...r.notes] } : {}) });
 export default [
@@ -68,9 +129,11 @@ export default [
   R({ city: "Owen", site: "recyclinghof", name: "Recyclinghof Owen", address: "Im Äule, Owen", h: "mi 14:00-17:00; fr 14:00-17:00; sa 09:00-13:00", lat: 48.598603, lng: 9.445172, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett, Altkleider, Hecken- und Baumschnitt Gras, Laub" }),
   R({ city: "Reichenbach an der Fils", site: "recyclinghof", name: "Recyclinghof Reichenbach", address: "Kanalstraße (Nähe Vereinsheim zum Rädle), Reichenbach an der Fils", h: "mi 15:00-17:30; sa 09:00-12:00", lat: 48.705888, lng: 9.471571, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett" }),
   R({ city: "Schlaitdorf", site: "recyclinghof", name: "Recyclinghof Schlaitdorf", address: "Florianweg 6 (Bauhof), Schlaitdorf", h: "sa 10:30-12:00", lat: 48.606028, lng: 9.225056, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Kork, Altspeisefett, CDs, DVDs, LED- und Energiesparlampen" }),
-  R({ city: "Leinfelden-Echterdingen", district: "Sielminger Straße", site: "sielminger-strasse", name: "Entsorgungsstation Sielminger Straße", address: "Sielminger Straße, Leinfelden-Echterdingen", h: "mo 09:00-12:00,13:00-16:45; di 08:00-13:00; mi-do 09:00-12:00,13:00-16:45; fr 09:00-12:00,13:00-18:00; sa 08:00-13:00", station: true, lat: 48.675747, lng: 9.182448, info: "Anlieferung von: Altholz, Altreifen, Autobatterien, Renovierungsabfälle, Rest- und Sperrmüll, Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, Elektro- und Elektronik-Altgeräte, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Bauschutt bis 1 Kubikmeter, Dämmaterial (z.B. Glas- und Steinwolle, ordungsgemäß verpackt, bis 1 Kubikmeter), Hecken- und Baumschnitt, Laub, Gras, Verkauf Restmüllsäcke, Verkauf Laubsäcke (Verkauf von Oktober bis Dezember), Verkauf Biomüllsäcke, Verkauf Verpackungsmaterial und Schutzkleidung für Asbest und Dämmmaterial (z.B. Glas- und Steinwolle), Verkauf Biokompost, Verkauf Behälter für Altspeisefett, Ausgabe Mülltonnen" }),
+  R({ city: "Leinfelden-Echterdingen", district: "Sielminger Straße", site: "sielminger-strasse", name: "Entsorgungsstation Sielminger Straße", not_accepted: ["gft", "asbest"], address: "Sielminger Straße, Leinfelden-Echterdingen", h: "mo 09:00-12:00,13:00-16:45; di 08:00-13:00; mi-do 09:00-12:00,13:00-16:45; fr 09:00-12:00,13:00-18:00; sa 08:00-13:00", station: true, lat: 48.675747, lng: 9.182448, info: "Anlieferung von: Altholz, Altreifen, Autobatterien, Renovierungsabfälle, Rest- und Sperrmüll, Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, Elektro- und Elektronik-Altgeräte, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Bauschutt bis 1 Kubikmeter, Dämmaterial (z.B. Glas- und Steinwolle, ordungsgemäß verpackt, bis 1 Kubikmeter), Hecken- und Baumschnitt, Laub, Gras, Verkauf Restmüllsäcke, Verkauf Laubsäcke (Verkauf von Oktober bis Dezember), Verkauf Biomüllsäcke, Verkauf Verpackungsmaterial und Schutzkleidung für Asbest und Dämmmaterial (z.B. Glas- und Steinwolle), Verkauf Biokompost, Verkauf Behälter für Altspeisefett, Ausgabe Mülltonnen" }),
   R({ city: "Unterensingen", site: "recyclinghof", name: "Recyclinghof Unterensingen", address: "Bachstraße 60 (Gemeindebauhof), Unterensingen", h: "fr-sa 10:00-11:00", lat: 48.662095, lng: 9.361863, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett" }),
   R({ city: "Weilheim an der Teck", site: "recyclinghof", name: "Recyclinghof Weilheim", address: "Carl-Benz-Straße, Weilheim an der Teck", h: "fr 16:00-18:00; sa 09:30-12:30", lat: 48.6241, lng: 9.545867, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett, Verkauf Laubsäcke (Verkauf von Oktober bis Dezember), Verkauf Biomüllsäcke" }),
   R({ city: "Wernau (Neckar)", site: "recyclinghof", name: "Recyclinghof Wernau", address: "Leuschnerstraße, Wernau (Neckar)", h: "mi 14:00-16:00; fr 15:00-17:00; sa 09:30-12:30", lat: 48.701611, lng: 9.417992, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett, Verkauf Laubsäcke, Verkauf Biomüllsäcke, Verkauf Biokompost in Säcken" }),
   R({ city: "Wolfschlugen", site: "recyclinghof", name: "Recyclinghof Wolfschlugen", address: "Winkelwiesen 15, 72649 Wolfschlugen", notes: ["Recyclinghof24: außerhalb der Öffnungszeiten nach Online-Buchung eines 30-Minuten-Zeitfensters Mo-Fr 07:00-21:00 und Sa 09:00-21:00 nutzbar (Zugang per QR-Code; nur Metallschrott, Papier/Pappe, verholzter Grünschnitt, Gelber Sack; kostenlos)."], h: "mi 15:00-17:00; fr 15:00-17:00; sa 10:00-14:00", lat: 48.645058, lng: 9.287502, info: "Anlieferung von: Papier, Pappe, Kartonagen, Leichtfraktion (Gelbe Säcke), Styropor (aus Verpackungen), Glas, Kork, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Altspeisefett, Hecken- und Baumschnitt, Verkauf Laubsäcke (Verkauf von Oktober bis Dezember), Verkauf Biomüllsäcke, Verkauf Biokompost" }),
+  // Added in round 8: listed as Recyclinghof on the AWB Standorte map (reopened after the Kompostwerk rebuild, closure notice 28.10.-14.12.).
+  R({ city: "Kirchheim unter Teck", district: "Kompostwerk", site: "kompostwerk", name: "Recyclinghof am Kompostwerk", address: "Nürtinger Straße 120, 73230 Kirchheim unter Teck", h: "mo 09:00-12:00,13:00-16:45; di 08:00-13:00; mi-do 09:00-12:00,13:00-16:45; fr 09:00-12:00,13:00-18:00", info: "Anlieferung von: Elektro- und Elektronik-Altgeräte, CDs, DVDs, LED- und Energiesparlampen, Metallschrott, Grünschnitt, Gras und Laub" }),
 ];

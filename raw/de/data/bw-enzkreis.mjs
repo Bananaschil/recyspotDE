@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Enzkreis: Entsorgungszentrum/Recyclinghof Maulbronn (Deponie Hamberg) with weekly hours, plus 10 Recyclinghöfe whose
 // opening days change every week: those carry `rules` with the dates listed on the official per-Hof dates pages
 // (recyclinghoefe-details-zeiten-jahr.html?id=N, read 2026-12-16; dates up to Dec 2027, no extrapolation).
@@ -10,8 +10,53 @@ const FEE_LIST = [
   { item: 'Bauschutt', price: '40,00 € je angefangene 100 Liter' },
   { item: 'Fensterflügel', price: '6,50 € bis 1 m², 9,00 € über 1 m² (je Stück)' },
   { item: 'Baustyropor und Folien', price: '2,00 € je angefangene 0,25 m³' },
-  { item: 'Fallobst', price: '6,50 € je angefangene 100 Liter' },
+  { item: 'Fallobst (nur Maulbronn)', price: '6,50 € je angefangene 100 Liter' },
 ];
+const OVERVIEW = 'https://www.abfallwirtschaft-enzkreis.de/entsorgung/recyclinghoefe.html';
+const DEPONIE = 'https://www.abfallwirtschaft-enzkreis.de/gebuehren/deponie-maulbronn.html';
+// Accepted on all 11 Recyclinghöfe (overview "Auf allen Recyclinghöfen werden angenommen" + fee page, Gebühren ab 2026).
+const ACC_ALL = {
+  'grof-restafval': 'Nur von Privathaushalten; 8,00 € bis 1 m³, 16,00 € bis 2 m³, 24,00 € bis 3 m³',
+  matrassen: 'als Sperrmüll (nur Privathaushalte)',
+  tapijt: 'Teppichboden als Sperrmüll (nur Privathaushalte)',
+  hout: '8,00 € bis 1 m³, 16,00 € bis 2 m³, 24,00 € bis 3 m³',
+  'c-hout': 'Fensterrahmen, Türen, Zäune, Bahnschwellen und druckimprägniertes Holz in Kleinmengen; 8,00 € bis 1 m³',
+  puin: 'Kleinmengen bis 0,5 m³; 40,00 € je angefangene 100 Liter',
+  gips: 'Gipsabfälle und Gipskartonplatten als nicht verwertbarer Bauschutt, Kleinmengen bis 0,5 m³; 40,00 € je angefangene 100 Liter',
+  vlakglas: 'Fenster und Glastüren komplett mit Rahmen und Beschlägen; 6,50 € bis 1 m², 9,00 € über 1 m² je Stück',
+  glas: 'gebührenfrei',
+  papier: 'gebührenfrei; Kartonagen zusammengelegt',
+  textiel: 'gebührenfrei, im verschlossenen Plastiksack; Schuhe paarweise gebündelt',
+  metaal: 'gebührenfrei',
+  elektrisch: 'Kleingeräte ohne Bildschirm (keine Kante über 50 cm) gebührenfrei',
+  batterijen: 'Gerätebatterien gebührenfrei',
+  cd: 'gebührenfrei',
+  cartridges: 'gebührenfrei',
+  kurk: 'gebührenfrei',
+  folie: 'Folien von Verkaufsverpackungen gebührenfrei; andere Folien 2,00 € je angefangene 0,25 m³',
+  piepschuim: 'Verpackungsstyropor gebührenfrei; Baustyropor 2,00 € je angefangene 0,25 m³',
+  pmd: 'gebührenfrei',
+  frituurvet: 'gebührenfrei',
+};
+// Only at Maulbronn (overview "Zusätzlich beim Entsorgungszentrum in Maulbronn" + Deponie fee page).
+const ACC_MAULBRONN = {
+  restafval: 'Kleinmengen aus Privathaushalten; 15,50 € je angefangene 0,25 m³',
+  puin: 'Kleinmengen 40,00 € je angefangene 100 Liter; nicht verwertbarer Bauschutt bis 3 m³: 25,00 € je angefangene 0,25 m³',
+  gips: 'Als nicht verwertbarer mineralischer Abfall bis 3 m³: 25,00 € je angefangene 0,25 m³',
+  asbest: 'Nur dienstags und donnerstags, staubdicht in Big Bags; 25,00 € je angefangene 0,25 m³ (max. 3 m³)',
+  mineralwolle: 'Nur dienstags und donnerstags, unverpresst in Big Bags; 25,00 € je angefangene 0,25 m³ (max. 3 m³)',
+  dakleer: 'Kleinmengen 15,50 € je angefangene 0,25 m³; sonst 632,00 € je t',
+  grond: 'Nur nicht verwertbarer, verunreinigter Erdaushub; 25,00 € je angefangene 0,25 m³ (max. 3 m³)',
+  boomstronken: 'Wurzelballen über 15 cm Durchmesser; 556,00 € je t',
+  elektrisch: 'Klein- und Großgeräte sowie Bildschirme gebührenfrei',
+  'koel-vries': 'gebührenfrei',
+  lampen: 'Energiesparlampen, Leuchtstoffröhren und LED gebührenfrei',
+  batterijen: 'Gerätebatterien und Autobatterien gebührenfrei (kein Pfand)',
+  banden: 'Pkw-Reifen 4,00 € ohne Felge, 12,00 € mit Felge; Lkw-Reifen 9,00 € bzw. 30,00 € je Stück',
+  'c-hout': 'Kleinmengen 8,00 € bis 1 m³; Eisenbahnschwellen 600,00 € je t',
+};
+const NOT_SMALL = ['restafval', 'koel-vries', 'lampen', 'banden', 'asbest', 'mineralwolle', 'dakleer', 'boomstronken'];
+const XMAS = X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 });
 const DATES = (id) => `https://www.abfallwirtschaft-enzkreis.de/entsorgung/recyclinghoefe-details-zeiten-jahr.html?id=${id}`;
 const d = (s) => s.split(' ').map((x) => '20' + x);
 const ACCESS = 'Für Privatpersonen und Kleingewerbetreibende aus dem Enzkreis (PKW mit/ohne Anhänger, Kleintransporter). Sperrmüll nur von Privathaushalten.';
@@ -20,12 +65,17 @@ const hof = (id, r) => L({
   kreis: '08236', name: 'Recyclinghof ' + r.city, operator: 'Landratsamt Enzkreis, Amt für Abfallwirtschaft',
   hours: H(''), appointment: 'none', access: ACCESS,
   limits: 'Sperrmüll max. 3 m³, Altholz, Altmetall und Kartonagen max. 1 m³ je Anlieferer und Woche; Bauschutt nur Kleinmengen bis 0,5 m³; sonst haushaltsübliche Mengen.',
-  fees: FEE_LIST, fees_source_url: FEES,
+  fees: FEE_LIST, fees_year: 2026, fees_source_url: FEES,
+  accepts: A(ACC_ALL), not_accepted: NOT_SMALL, accepts_source_url: OVERVIEW,
+  payment: 'Gebühren nur in bar (Quittung).',
+  exceptions: XMAS, // no openings on these days in the official date list
+  none: ['holidays'],
   hours_note: `Keine festen Wochentage: Öffnungstage und -zeiten wechseln von Woche zu Woche (werktags 09:00–12:30 oder 14:00–17:30 Uhr, samstags 08:30–11:30 oder 13:00–16:00 Uhr). Alle Termine: ${DATES(id)}`,
   notes: ['Kein Restmüll.', 'Elektrogroßgeräte, Kühlgeräte, Bildschirme, Nachtspeicheröfen, Leuchtstoffröhren, Autobatterien, Altreifen und größere Mengen nicht verwertbarer Bauschutt nur im Entsorgungszentrum Maulbronn.'],
-  checked_at: '2026-12-16',
+  checked_at: '2026-12-18',
   ...r,
   source_url: DATES(id),
+  exceptions_source_url: DATES(id),
 });
 export default [
   L({
@@ -38,14 +88,33 @@ export default [
     appointment: 'none',
     access: 'Für Privatpersonen und Kleingewerbetreibende aus dem Enzkreis (PKW mit/ohne Anhänger, Kleintransporter). Sperrmüll nur von Privathaushalten.',
     limits: 'Gebührenpflichtige Anlieferungen max. 3 m³ pro Woche und Anlieferer; nicht verwertbarer Bauschutt bis 3 m³.',
-    fees: FEE_LIST,
-    fees_source_url: FEES,
+    fees: [
+      ...FEE_LIST,
+      { item: 'Restmüll-Kleinmengen aus Privathaushalten, Dachpappe (Kleinmengen)', price: '15,50 € je angefangene 0,25 m³' },
+      { item: 'Nicht verwertbare mineralische Abfälle (Bauschutt, Asbest, Mineralwolle, Gips), max. 3 m³', price: '25,00 € je angefangene 0,25 m³ (bis 3 m³: 300,00 €)' },
+      { item: 'Pkw-, Roller-, Motorradreifen ohne / mit Felge', price: '4,00 € / 12,00 € je Stück' },
+      { item: 'Lkw- und Traktorreifen ohne / mit Felge', price: '9,00 € / 30,00 € je Stück (Übergröße 30,00 € / 50,00 €)' },
+      { item: 'Wurzelballen über 15 cm Durchmesser', price: '556,00 € je t' },
+      { item: 'Eisenbahnschwellen', price: '600,00 € je t' },
+      { item: 'Bitumendachbahnen', price: '632,00 € je t' },
+      { item: 'Sperrmüll über 3 m³, Baustellenabfälle, Isoliermaterial', price: '632,00 € je t' },
+      { item: 'Steine aus Nachtspeichergeräten (Kleinmengen)', price: '40,00 € je angefangene 10 Liter' },
+    ],
+    fees_year: 2026,
+    fees_source_url: DEPONIE,
+    accepts: A({ ...ACC_ALL, ...ACC_MAULBRONN }),
+    accepts_source_url: OVERVIEW,
+    payment: 'Recyclinghof-Gebühren laut Gebührenseite in bar; auf der Deponie bar oder mit EC-Karte.',
+    none: ['holidays'],
+    checked_at: '2026-12-18',
     notes: [
       'Restmüll nur gegen Gebühr nach Deponie-Gebührenordnung.',
       'Nur hier: Elektrogroßgeräte, Kühlgeräte, Bildschirme, Nachtspeicheröfen, Leuchtstoffröhren, Autobatterien, Altreifen, Bitumendachbahnen, asbesthaltige Abfälle und Mineralwolle.',
       'Abfälle selbst in die Container sortieren.',
     ],
-    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0, '2027-01-06': 0 }),
+    // Closed days = Mo-Sa dates missing from the official date list (all 20 pages read 2026-12-18, up to 18.12.2027).
+    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0, '2027-01-06': 0,
+      '2027-03-26': 0, '2027-03-29': 0, '2027-05-01': 0, '2027-05-06': 0, '2027-05-17': 0, '2027-05-27': 0, '2027-11-01': 0 }),
     exceptions_source_url: 'https://www.abfallwirtschaft-enzkreis.de/entsorgung/recyclinghoefe-details-zeiten-jahr.html?id=9',
     source_url: SRC,
   }),

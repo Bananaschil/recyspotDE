@@ -1,33 +1,95 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Karlsruhe (08215): 39 Wertstoffhöfe from the AWB "Standorte & Öffnungszeiten" module (athos iframe, OSM-style opening_hours per site).
 const src = 'https://www.awb-landkreis-karlsruhe.de/start/entsorgen/standorte+_+oeffnungszeiten.html';
 const info = 'https://www.awb-landkreis-karlsruhe.de/start/entsorgen/wertstoffhoefe.html';
 const common = {
   kreis: '08215', operator: 'Abfallwirtschaftsbetrieb des Landkreises Karlsruhe', appointment: 'none', phone: '0800 2 9820 20',
-  access: 'Für Privathaushalte in haushaltsüblichen Mengen; keine Beschränkung auf die Wohngemeinde. Gewerbliche Anlieferungen nicht zulässig.',
+  access: 'Für Privathaushalte, die an der Müllabfuhr des Landkreises teilnehmen, in haushaltsüblichen Mengen; keine Beschränkung auf die Wohngemeinde. Gewerbliche Anlieferungen nicht zulässig.',
   fees: [{ item: 'Wertstoffe aus Privathaushalten (haushaltsübliche Mengen)', price: 'kostenlos' }],
   fees_source_url: info,
   limits: 'Bauschutt max. 50 l; Elektrokleingeräte bis 50 cm Kantenlänge; Altholz zerlegt, max. 2 m Kantenlänge.',
   notes: ['Angenommen u. a. Papier/Kartonagen, Metalle, Verpackungsstyropor, Altholz (nicht aus dem Außenbereich), Bauschutt in Kleinmengen, Elektrokleingeräte, Batterien, Leuchtstoffröhren/Energiesparlampen, Alttextilien.',
     'Keine Starterbatterien und keine E-Bike-Akkus.'],
   source_url: src, exceptions_source_url: src,
+  holidays: 'closed', // "PH off" in every site's opening_hours
+  none: ['payment'], // Wertstoffhöfe take only free materials; no payment info published
+  checked_at: '2026-12-18',
 };
+// Accepted waste per site from the AWB module's "Annahme folgender Wertstoffe" lists (checked 2026-12-18).
+const B = {
+  papier: '', metaal: '', hout: 'nicht aus dem Außenbereich; ohne Glas, zerlegt, max. 2 m Kantenlänge',
+  piepschuim: 'nur weißes Verpackungsstyropor', puin: 'nur verwertbarer Bauschutt, max. 50 l',
+  elektrisch: 'nur Elektrokleingeräte bis 50 cm Kantenlänge', lampen: 'Leuchtstoffröhren und Energiesparlampen',
+  batterijen: 'keine E-Bike- und Autobatterien', textiel: '',
+};
+const CC = { cartridges: '', cd: 'ohne Hüllen' };
+const GR = { tuinafval: 'krautige und holzige Grünabfälle (z. B. Baumschnitt)', gft: '' };
+const FULL = { ...B, ...CC, ...GR };
+const KORK = { kurk: '' };
+const ACC = {
+  wertstoffhof: FULL, 'bauerbach': { ...B, ...CC }, sprantal: { ...B, ...CC }, heidelsheim: FULL, untergrombach: FULL,
+  liedolsheim: FULL, russheim: FULL, eggenstein: { ...B, gft: 'im Bringsystem', ...CC }, lindenweg: FULL,
+  'hebewerk-ost': FULL, schlossstadion: FULL, 'bauhof|Graben-Neudorf': { ...B, ...KORK, ...CC }, hebewerk: FULL,
+  ittersbach: B, 'im-klein-feld': { ...B, ...GR }, frank: FULL, schillerstrasse: FULL, 'morforster-weg': FULL,
+  'wertstoffhof|Linkenheim-Hochstetten': FULL, florianstrasse: { ...B, ...KORK, ...CC }, pfaffenrot: { ...B, gft: 'im Bringsystem' },
+  'im-teich': B, weiherweg: { ...FULL, kurk: 'Flaschenkorken' }, klaeranlage: { ...FULL, ...KORK },
+  odenheim: { piepschuim: B.piepschuim, elektrisch: B.elektrisch, lampen: B.lampen, batterijen: B.batterijen, kurk: '' },
+  'am-stadion': FULL, garnisonsmuehle: { ...FULL, glas: '', ...KORK }, moersch: { ...FULL, glas: 'Verpackungsglas', textiel: 'Textilien und Altschuhe', ...KORK },
+  blankenloch: { ...B, papier: 'zerlegt', hout: 'nur aus dem Innenbereich und zerlegt', piepschuim: 'nur unverschmutzte weiße Verpackungs-Formteile',
+    elektrisch: 'nur Elektrokleingeräte bis 50 x 50 x 50 cm', batterijen: 'nur Gerätebatterien; keine E-Bike- und Autobatterien', cartridges: '', ...GR },
+  'neuhoefer-strasse': { ...FULL, ...KORK }, stettfeld: { ...FULL, glas: 'Behälterglas', ...KORK },
+  kirrlach: { piepschuim: B.piepschuim, puin: 'verwertbarer und nicht verwertbarer Bauschutt, max. 50 l', elektrisch: B.elektrisch, lampen: B.lampen, luiers: 'Einwegwindeln, nur samstags' },
+  wiesental: { piepschuim: B.piepschuim, puin: 'verwertbarer und nicht verwertbarer Bauschutt, max. 50 l', elektrisch: B.elektrisch, lampen: B.lampen, kurk: 'Flaschenkorken', luiers: 'Einwegwindeln, nur samstags' },
+  reichenbach: { ...B, ...CC }, woessingen: FULL, 'bauhof|Weingarten (Baden)': { ...B, cartridges: '', ...GR }, friedhof: FULL,
+};
+const accFor = (r) => ACC[`${r.site}|${r.city}`] || ACC[r.site];
+// Selbstanlieferung fees (AWB Gebührenübersicht für Privatkunden, gültig ab 01.01.2026; 2027 table for Selbstanlieferung not online on 2026-12-18).
+const feePdf = 'https://www.awb-landkreis-karlsruhe.de/site/awb-landkreis-karlsruhe/get/documents_E61021859/awb-landkreis-karlsruhe/Dateien_awb/Geb%C3%BChren,%20AWS,%20Benutzungsordnung%20und%20Formulare%202026/AWB%20Geb%C3%BChren%C3%BCbersicht%20f%C3%BCr%20Privatkunden%202026_web.pdf';
+const ua = 'https://www.awb-landkreis-karlsruhe.de/start/entsorgen/ueberregionale+annahmestellen.html';
+const selbstFees = [
+  { item: 'Thermisch behandelbare Abfälle (z. B. Restmüll, Baustellenabfälle)', price: '312,68 € je Mg' },
+  { item: 'Thermisch nicht behandelbare Abfälle (z. B. nicht verwertbarer Bauschutt)', price: '165,93 € je Mg' },
+  { item: 'Altreifen ohne Felgen', price: '312,68 € je Mg' },
+  { item: 'Altholz A IV', price: '312,68 € je Mg' },
+  { item: 'Flachglas und Altfenster', price: '104,90 € je Mg (Flachglas bis 20 kg gebührenfrei)' },
+  { item: 'Pauschalgebühr Kleinmengen bis ca. 100 kg / ca. 100–200 kg', price: '20,60 € / 41,64 € je Anlieferung' },
+];
 const ph = { '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0, '2027-01-06': 0 }; // "PH off" + "Jan 06 off"
 const summer = (h, from = '04-01', to = '10-31', label = 'April bis Oktober') => [{ label, hours: H(h), period: { from, to } }];
 const hof = (r, ex = {}) => L({ ...common, ...r, exceptions: X({ ...ph, ...ex }) });
 // Standard schedule of many Höfe: Nov-Mär Mo-Fr 15-17, Sa 10-16; Apr-Okt Mo-Fr 16-18, Sa 10-16; 24.12. zu; 31.12. 10-13 Uhr.
 const std = (r) => hof({ hours: H('mo-fr 15:00-17:00; sa 10:00-16:00'), alt_hours: summer('mo-fr 16:00-18:00; sa 10:00-16:00'),
   hours_note: 'Zeiten November bis März; am 31.12. von 10:00 bis 13:00 Uhr geöffnet.', ...r }, { '2026-12-24': 0 });
-export default [
+const list = [
   std({ city: 'Bad Schönborn', site: 'wertstoffhof', name: 'Wertstoffhof Bad Schönborn', address: 'Beim Schützenhaus, östlich Bad Schönborn an der B 292 Richtung Östringen', lat: 49.21187, lng: 8.67258,
     notes: [...common.notes, 'Hier auch Grünabfälle und Bioabfälle.'] }),
   hof({ city: 'Bretten', district: 'Bauerbach', site: 'bauerbach', name: 'Wertstoffhof Bretten-Bauerbach', address: 'Erddeponie „Im Loch“, Bretten-Bauerbach (an der Kreisstraße Richtung Flehingen/Gochsheim ausgeschildert)',
-    hours: H('sa 10:00-13:00'), lat: 49.08293, lng: 8.75047 }),
+    hours: H('sa 10:00-13:00'), lat: 49.08293, lng: 8.75047 }, { '2027-01-02': 0 }),
   hof({ city: 'Bretten', district: 'Sprantal', site: 'sprantal', name: 'Wertstoffhof Bretten-Sprantal', address: 'Erddeponie „Damenknie“, Bretten-Sprantal (Richtung Königsbach-Stein ausgeschildert)',
-    hours: H('mi 13:00-17:00; sa 09:00-13:00'), alt_hours: summer('mi 13:00-18:00; sa 09:00-13:00'), hours_note: 'Zeiten November bis März.', lat: 49.00517, lng: 8.66668 },
-    { '2026-12-24': 0, '2026-12-31': 0 }),
-  hof({ city: 'Bruchsal', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Bruchsal', address: 'An der B3 zwischen Bruchsal und Ubstadt',
-    hours: H('mo-fr 08:00-17:00; sa 08:00-16:00'), lat: 49.14684, lng: 8.61325 }, { '2026-12-24': 0 }),
+    hours: H('mi 13:00-17:00; sa 09:00-13:00'), alt_hours: summer('mi 13:00-18:00; sa 09:00-13:00'), hours_note: 'Zeiten November bis März.', lat: 49.00517, lng: 8.66668,
+    notes: [...common.notes, 'Auf der Deponie Damenknie zusätzlich Annahmestelle der EBRD GmbH & Co. KG (Tel. 07252 85695, Mo–Fr 07:30–12:30 und 13:00–16:40, Sa 07:30–12:40 Uhr): Elektrogeräte und PV-Module kostenlos; Restmüll und nicht verwertbarer Bauschutt bis 5 m³, Altreifen, Altholz aus dem Außenbereich und Flachglas gebührenpflichtig.'] }),
+  hof({ city: 'Bruchsal', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Bruchsal', address: 'An der B3 zwischen Bruchsal und Ubstadt, 76646 Bruchsal',
+    hours: H('mo-fr 08:00-17:00; sa 08:00-16:00'), lat: 49.14684, lng: 8.61325, phone: '07251 89926',
+    hours_note: 'Letzte Einwiegung 15 Minuten vor Schließung. Erschwerte Zufahrt wegen Fahrbahnerneuerung (August 2026 bis voraussichtlich Juni 2027).',
+    appointment_note: 'Restsperrmüll nur mit online gebuchtem Termin; keine telefonische Terminvereinbarung.', appointment_url: 'http://termin-online-buchen-03.de/live03/booking?cfsid=000058000135000183060939',
+    access: 'Für Privathaushalte; Restmüll, nicht verwertbarer Bauschutt und Baustellenabfälle auch aus Gewerbe (bis 5 m³). Altreifen, Altholz aus dem Außenbereich, Flachglas, Asbest und Mineralfasern nur von Privathaushalten.',
+    limits: 'Restmüll, nicht verwertbarer Bauschutt und Baustellenabfälle bis 5 m³ je Anlieferung; verwertbarer Bauschutt kostenlos max. 50 l; Asbest und Mineralfasern nur in Big Bags; brennbare und nicht brennbare Abfälle getrennt anliefern.',
+    accepts: A({ papier: '', metaal: '', hout: 'nicht aus dem Außenbereich', piepschuim: 'nur Verpackungsmaterial', puin: 'verwertbar bis 50 l kostenlos; nicht verwertbar bis 5 m³: 165,93 € je Mg',
+      elektrisch: 'Elektrokleingeräte', lampen: 'Leuchtstoffröhren und Energiesparlampen', batterijen: 'auch E-Bike- und E-Scooter-Akkus, keine Starterbatterien',
+      glas: '', cartridges: '', cd: 'ohne Hülle', textiel: 'Altkleider und Schuhe', 'grof-restafval': 'Restsperrmüll kostenlos, nur mit Termin',
+      tuinafval: '', gft: '', restafval: 'brennbarer Restmüll bis 5 m³: 312,68 € je Mg', 'bouw-sloopafval': 'bis 5 m³: 312,68 € je Mg',
+      gips: 'gipshaltige Baustellenabfälle: 233,07 € je Mg', banden: 'ohne Felgen, nur private Haushalte: 312,68 € je Mg',
+      'c-hout': 'Altholz aus dem Außenbereich (A IV), nur private Haushalte: 312,68 € je Mg', vlakglas: 'Flachglas und Altfenster, nur private Haushalte: 104,90 € je Mg, bis 20 kg gebührenfrei',
+      asbest: 'nur private Haushalte, nur in Big Bags: 380,80 € je Mg; bis ca. 100 kg 28,56 €, bis ca. 200 kg 57,12 €',
+      mineralwolle: 'nur private Haushalte, nur in Big Bags: 736,29 € je Mg; bis ca. 100 kg 55,22 €, bis ca. 200 kg 110,44 €' }),
+    accepts_source_url: 'https://www.awb-landkreis-karlsruhe.de/start/entsorgen/entsorgungszentrum.html',
+    fees: [{ item: 'Wertstoffe, Grün- und Bioabfälle, Restsperrmüll (mit Termin)', price: 'kostenlos' }, ...selbstFees,
+      { item: 'Gipshaltige Baustellenabfälle', price: '233,07 € je Mg' },
+      { item: 'Asbest', price: '380,80 € je Mg; bis ca. 100 kg 28,56 €, ca. 100–200 kg 57,12 € je Anlieferung' },
+      { item: 'Mineralfaserabfälle', price: '736,29 € je Mg; bis ca. 100 kg 55,22 €, ca. 100–200 kg 110,44 € je Anlieferung' }],
+    fees_year: 2026, fees_source_url: feePdf,
+    notes: [...common.notes, 'Asbest-Annahmestopp vom 23.12.2026 bis 10.01.2027 (Verwerter).', 'Big Bags für Asbest und Mineralfasern vor Ort erhältlich.'],
+    source_url: 'https://www.awb-landkreis-karlsruhe.de/start/entsorgen/entsorgungszentrum.html' }, { '2026-12-24': 0 }),
   std({ city: 'Bruchsal', district: 'Heidelsheim', site: 'heidelsheim', name: 'Wertstoffhof Bruchsal-Heidelsheim', address: 'Heidelsheim, Nähe Einkaufsmärkte B35', lat: 49.09603, lng: 8.63881 }),
   std({ city: 'Bruchsal', district: 'Untergrombach', site: 'untergrombach', name: 'Wertstoffhof Bruchsal-Untergrombach', address: 'Rötzenweg, Bruchsal-Untergrombach', lat: 49.08368, lng: 8.5435 }),
   hof({ city: 'Dettenheim', district: 'Liedolsheim', site: 'liedolsheim', name: 'Wertstoffhof Dettenheim-Liedolsheim', address: 'Aueweg (beim Klärwerk), 76706 Dettenheim',
@@ -46,7 +108,8 @@ export default [
       { label: 'April bis September', hours: H('mo 09:30-16:00; di,mi 12:00-16:00; do 12:00-18:00; fr 12:00-16:00; sa 10:00-15:00'), period: { from: '04-01', to: '09-30' } },
       { label: 'Oktober', hours: H('mo 09:30-16:00; di,mi 12:00-16:00; do 11:00-17:00; fr 12:00-16:00; sa 10:00-15:00'), period: { from: '10-01', to: '10-31' } },
     ],
-    hours_note: 'Zeiten November bis Februar. Zwischen den Jahren nur am 29.12., 02.01. und 05.01. jeweils 12:00-16:00 Uhr geöffnet.', lat: 48.9574, lng: 8.38926 },
+    hours_note: 'Zeiten November bis Februar. Zwischen den Jahren nur am 29.12., 02.01. und 05.01. jeweils 12:00-16:00 Uhr geöffnet. Am 20.01.2027 aus internen Gründen geschlossen.', lat: 48.9574, lng: 8.38926,
+    notes: [...common.notes, 'Am Lindenweg 75 zusätzlich Annahmestelle der Stadtwerke Ettlingen (Tel. 07243 38683, Zeiten auf ettlingen.de): Restmüll und nicht verwertbarer Bauschutt bis 5 m³ sowie Altholz aus dem Außenbereich gebührenpflichtig.'] },
     { '2026-12-22': 0, '2026-12-23': 0, '2026-12-24': 0, '2026-12-28': 0, '2026-12-30': 0, '2026-12-31': 0, '2027-01-04': 0, '2027-01-20': 0 }),
   std({ city: 'Forst', site: 'hebewerk-ost', name: 'Wertstoffhof Forst', address: 'Beim Hebewerk Ost, Forst', lat: 49.14334, lng: 8.59301 }),
   std({ city: 'Gondelsheim', site: 'schlossstadion', name: 'Wertstoffhof Gondelsheim', address: 'Beim Schlossstadion, Gondelsheim', lat: 49.06646, lng: 8.66372 }),
@@ -54,25 +117,31 @@ export default [
     hours: H('di-do 15:00-17:00; sa 10:30-16:00'), lat: 49.16611, lng: 8.49081 }),
   std({ city: 'Hambrücken', site: 'hebewerk', name: 'Wertstoffhof Hambrücken', address: 'Beim Hebewerk III, Hambrücken', lat: 49.19353, lng: 8.53438 }),
   hof({ city: 'Karlsbad', district: 'Ittersbach', site: 'ittersbach', name: 'Wertstoffhof Karlsbad-Ittersbach (BÄR Containerdienst GmbH)', address: 'Becker-Göring-Str. 29, Karlsbad-Ittersbach',
-    hours: H('mi 13:00-17:00; sa 07:30-13:00'), lat: 48.88207, lng: 8.50473 }, { '2026-12-24': 0, '2026-12-31': 0 }),
+    hours: H('mi 13:00-17:00; sa 07:30-13:00'), lat: 48.88207, lng: 8.50473, phone: '07248 92535-0',
+    rules: [R('08:00-16:00', { dates: ['2026-12-28', '2026-12-29', '2027-01-04', '2027-01-05'], label: 'Zusätzliche Öffnung zwischen den Jahren' })],
+    hours_note: 'Zwischen den Jahren zusätzlich am 28., 29. und 30.12.2026 sowie 04. und 05.01.2027 von 08:00 bis 16:00 Uhr geöffnet.',
+    notes: [...common.notes, 'Am selben Standort Annahmestelle der BÄR Containerdienst GmbH (Mo–Fr 07:00–12:00 und 13:00–17:00, Sa 07:30–13:00 Uhr): Elektrogroß- und -kleingeräte und PV-Module kostenlos; Altreifen ohne Felgen und Flachglas (nur Privathaushalte) gebührenpflichtig.'] },
+    { '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
   hof({ city: 'Karlsdorf-Neuthard', site: 'im-klein-feld', name: 'Wertstoffhof Karlsdorf-Neuthard', address: 'Im Klein Feld 29, Neuthard',
-    hours: H('mo,di,do,fr 15:00-17:00; sa 10:00-16:00'), alt_hours: summer('mo-fr 16:00-18:00; sa 10:00-16:00'), hours_note: 'Zeiten November bis März (mittwochs geschlossen).', lat: 49.13569, lng: 8.52345 },
-    { '2026-12-24': 0, '2026-12-31': 0, '2027-01-05': 0 }),
+    hours: H('mo,di,do,fr 15:00-17:00; sa 10:00-16:00'), alt_hours: summer('mo,di,do,fr 16:00-18:00; sa 10:00-16:00'), hours_note: 'Zeiten November bis März; mittwochs ganzjährig geschlossen.', lat: 49.13569, lng: 8.52345 },
+    { '2026-12-23': 0, '2026-12-24': 0, '2026-12-30': 0, '2026-12-31': 0, '2027-01-02': 0 }),
   hof({ city: 'Kraichtal', district: 'Neuenbürg', site: 'frank', name: 'Wertstoffhof Kraichtal (Fa. Frank GmbH)', address: 'Im See 4, Kraichtal-Neuenbürg',
     hours: H('mo-mi 08:00-12:00,13:00-17:00; do 08:00-12:00; fr 08:00-12:00,13:00-17:00; sa 08:00-15:00'),
     alt_hours: summer('mo-mi 08:00-12:00,13:00-18:00; do 08:00-12:00; fr 08:00-12:00,13:00-18:00; sa 08:00-15:00'), hours_note: 'Zeiten November bis März.', lat: 49.14968, lng: 8.71937 },
-    Object.fromEntries([...['22', '23', '24', '28', '29', '30', '31'].map((d) => [`2026-12-${d}`, 0]), ...['02', '04', '05'].map((d) => [`2027-01-${d}`, 0])])),
+    Object.fromEntries([...['21', '22', '23', '24', '28', '29', '30', '31'].map((d) => [`2026-12-${d}`, 0]), ...['02', '04', '05', '07'].map((d) => [`2027-01-${d}`, 0])])),
   hof({ city: 'Kronau', site: 'schillerstrasse', name: 'Wertstoffhof Kronau', address: 'Schillerstraße, Kronau',
-    hours: H('mi,fr 15:00-18:00; sa 11:00-15:00'), lat: 49.22833, lng: 8.64017 }, { '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
+    hours: H('mi,fr 15:00-18:00; sa 11:00-15:00'), lat: 49.22833, lng: 8.64017 }, { '2026-12-18': 0, '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
   std({ city: 'Kürnbach', site: 'morforster-weg', name: 'Wertstoffhof Kürnbach', address: 'Morforster Weg, Kürnbach', lat: 49.07988, lng: 8.8595 }),
   hof({ city: 'Linkenheim-Hochstetten', site: 'wertstoffhof', name: 'Wertstoffhof Linkenheim-Hochstetten', district: 'Linkenheim', address: 'Bei der Kläranlage, Linkenheim-Hochstetten',
     operator: 'Gemeinde Linkenheim-Hochstetten im Auftrag des Landkreises Karlsruhe',
-    hours: H('mi 16:00-18:00; fr 13:00-17:00; sa 09:00-17:00'), hours_note: 'Letzte Annahme 15 Minuten vor Schließung.', lat: 49.14473, lng: 8.40341,
+    hours: H('mi 16:00-18:00; fr 13:00-17:00; sa 09:00-17:00'), hours_note: 'Letzte Annahme 15 Minuten vor Schließung. Zusätzlich am Montag, 28.12.2026, 16:00–18:00 Uhr geöffnet.', lat: 49.14473, lng: 8.40341,
+    rules: [R('16:00-18:00', { dates: ['2026-12-28'], label: 'Zusätzliche Öffnung' })],
     source_url: 'https://linkenheim-hochstetten.de/gemeindeverwaltung/abfall/', checked_at: '2026-12-18' }, { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Malsch', site: 'florianstrasse', name: 'Wertstoffhof Malsch', address: 'Recyclinghof, Florianstraße, Malsch',
-    hours: H('do,fr 10:00-17:00; sa 08:00-13:00'), lat: 48.88772, lng: 8.33188 }, { '2026-12-24': 0, '2026-12-31': 0 }),
+    hours: H('do,fr 10:00-17:00; sa 08:00-13:00'), hours_note: 'Annahmeschluss 15 Minuten vor Schließung.', lat: 48.88772, lng: 8.33188 }, { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Marxzell', district: 'Pfaffenrot', site: 'pfaffenrot', name: 'Wertstoffhof Marxzell-Pfaffenrot', address: 'Im Schwarzenbusch 21, Pfaffenrot',
-    hours: H('mo 15:00-16:00; do 16:00-18:00; fr 12:00-13:00'), lat: 48.85506, lng: 8.48606 }),
+    hours: H('mo 15:00-16:00; do 16:00-18:00; fr 12:00-13:00'), lat: 48.85506, lng: 8.48606,
+    rules: [R('16:00-18:00', { dates: ['2026-12-23', '2026-12-30'], label: 'Zusätzliche Öffnung' })], hours_note: 'Zusätzlich am Mittwoch, 23. und 30.12.2026, 16:00–18:00 Uhr geöffnet.' }),
   hof({ city: 'Oberderdingen', site: 'im-teich', name: 'Wertstoffhof Oberderdingen', address: 'Im Teich 21, Oberderdingen',
     hours: H('do 14:00-18:00; fr 09:00-14:00'), rules: [R('sa 10:00-14:00', { nth: [1] })], hours_note: 'Zusätzlich am ersten Samstag im Monat 10:00-14:00 Uhr.', lat: 49.07003, lng: 8.80286 }),
   std({ city: 'Oberhausen-Rheinhausen', site: 'weiherweg', name: 'Wertstoffhof Oberhausen', address: 'Weiherweg 22, Oberhausen', lat: 49.26874, lng: 8.47399 }),
@@ -91,7 +160,7 @@ export default [
     alt_hours: summer('di 08:00-12:00,13:00-18:00; mi 08:00-12:00; fr 08:00-12:00,13:00-18:00; sa 08:00-14:00', '03-01', '10-31', 'März bis Oktober'), hours_note: 'Zeiten November bis Februar.', lat: 49.24134, lng: 8.44718 },
     { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Rheinstetten', district: 'Mörsch', site: 'moersch', name: 'Wertstoffhof Rheinstetten-Mörsch', address: 'Hinter Gierle Weg (beim Klärwerk), Rheinstetten-Mörsch',
-    hours: H('di-do 09:30-12:00,14:00-16:00; fr 09:30-12:00,14:00-17:00; sa 09:30-16:00'), lat: 48.97378, lng: 8.28501 }, { '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
+    hours: H('di-do 09:30-12:00,14:00-16:00; fr 09:30-12:00,14:00-17:00; sa 09:30-16:00'), lat: 48.97378, lng: 8.28501 }, { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Stutensee', district: 'Blankenloch', site: 'blankenloch', name: 'Wertstoffhof Stutensee-Blankenloch', address: 'Hasenäckerweg, Stutensee-Blankenloch',
     hours: H('mo-fr 15:00-17:00; sa 09:00-14:00'), alt_hours: summer('mo-fr 16:00-18:00; sa 09:00-14:00'), hours_note: 'Zeiten November bis März.', lat: 49.07258, lng: 8.48129 }),
   hof({ city: 'Sulzfeld', site: 'neuhoefer-strasse', name: 'Wertstoffhof Sulzfeld', address: 'Neuhöfer Str. 57, Sulzfeld',
@@ -101,17 +170,25 @@ export default [
     hours: H('mo-fr 16:00-17:00; sa 10:00-15:00'), alt_hours: summer('mo-fr 16:00-18:00; sa 09:00-16:00', '03-01', '10-31', 'März bis Oktober'), hours_note: 'Zeiten November bis Februar.', lat: 49.1844, lng: 8.63053 },
     { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Waghäusel', site: 'alba', name: 'Wertstoffhof Alba Nordbaden Waghäusel', address: 'Am Fernmeldeturm 2, 68753 Waghäusel',
-    hours: H('mo-fr 07:30-12:00,12:30-17:00; sa 07:30-12:00'), lat: 49.2316, lng: 8.50295 }, { '2026-12-24': 0, '2026-12-31': 0 }),
+    hours: H('mo-fr 07:30-12:00,12:30-17:00; sa 07:30-12:00'), lat: 49.2316, lng: 8.50295, phone: '07254 1503', operator: 'ALBA Nordbaden GmbH im Auftrag des Landkreises Karlsruhe',
+    hours_note: 'Vor der Anlieferung im Büro melden. Letzte Annahme 30 Minuten vor Schließung.',
+    access: 'Wertstoffe aus Privathaushalten in haushaltsüblichen Mengen; Restmüll und nicht verwertbarer Bauschutt (bis 5 m³) auch aus Gewerbe. Altreifen, Altholz aus dem Außenbereich und Flachglas nur von Privathaushalten.',
+    accepts: A({ ...B, ...GR, restafval: 'brennbarer Restmüll bis 5 m³: 312,68 € je Mg', puin: 'verwertbar bis 50 l kostenlos; nicht verwertbar bis 5 m³: 165,93 € je Mg',
+      banden: 'ohne Felgen, nur private Haushalte: 312,68 € je Mg', 'c-hout': 'schadstoffhaltiges Altholz aus dem Außenbereich, nur private Haushalte: 312,68 € je Mg',
+      vlakglas: 'nur private Haushalte: 104,90 € je Mg, bis 20 kg gebührenfrei' }),
+    accepts_source_url: ua,
+    fees: [...common.fees, ...selbstFees], fees_year: 2026, fees_source_url: feePdf }, { '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
   hof({ city: 'Waghäusel', district: 'Kirrlach', site: 'kirrlach', name: 'Wertstoffhof Bauhof Kirrlach', address: 'Untere Bachstraße 46, Waghäusel-Kirrlach',
-    hours: H('sa 09:00-12:00'), alt_hours: summer('mi 15:30-17:00; sa 09:00-12:00', '04-01', '12-31', 'April bis Dezember'), hours_note: 'Zeiten Januar bis März.', lat: 49.24909, lng: 8.54692 }, { '2027-01-03': 0 }),
+    hours: H('sa 09:00-12:00'), alt_hours: summer('mi 15:30-17:00; sa 09:00-12:00', '04-01', '11-30', 'April bis November'), hours_note: 'Zeiten Dezember bis März.', lat: 49.24909, lng: 8.54692 }, { '2026-12-27': 0, '2027-01-03': 0 }),
   hof({ city: 'Waghäusel', district: 'Wiesental', site: 'wiesental', name: 'Wertstoffhof Bauhof Wiesental', address: 'Unterer Hagweg 1, Waghäusel-Wiesental',
-    hours: H('sa 09:00-12:00'), alt_hours: summer('mi 15:30-17:00; sa 09:00-12:00', '04-01', '12-31', 'April bis Dezember'), hours_note: 'Zeiten Januar bis März.', lat: 49.22598, lng: 8.52467 }, { '2027-01-03': 0 }),
+    hours: H('sa 09:00-12:00'), alt_hours: summer('mi 15:30-17:00; sa 09:00-12:00', '04-01', '11-30', 'April bis November'), hours_note: 'Zeiten Dezember bis März.', lat: 49.22598, lng: 8.52467 }, { '2026-12-27': 0, '2027-01-03': 0 }),
   hof({ city: 'Waldbronn', district: 'Reichenbach', site: 'reichenbach', name: 'Wertstoffhof Waldbronn-Reichenbach', address: 'Badener Str. 22 (Bauhof, Zufahrt über Daimlerstraße), Waldbronn-Reichenbach',
     hours: H('sa 10:00-15:45'), lat: 48.92648, lng: 8.48686 }),
   hof({ city: 'Walzbachtal', district: 'Wössingen', site: 'woessingen', name: 'Wertstoffhof Walzbachtal-Wössingen', address: 'Wössinger Str. 125, Walzbachtal-Wössingen',
-    hours: H('mo,mi,fr 14:00-17:00; sa 10:00-16:00'), alt_hours: summer('mo,mi,fr 14:00-18:00; sa 10:00-16:00'), hours_note: 'Zeiten November bis März.', lat: 49.01855, lng: 8.59616 },
+    hours: H('mo,mi,fr 14:00-17:00; sa 10:00-16:00'), alt_hours: summer('mo,mi,fr 14:00-18:00; sa 10:00-16:00'), hours_note: 'Zeiten November bis März. Letzte Einfahrt 10 Minuten vor Schließung.', lat: 49.01855, lng: 8.59616 },
     { '2026-12-24': 0, '2026-12-31': 0 }),
   hof({ city: 'Weingarten (Baden)', site: 'bauhof', name: 'Wertstoffhof Weingarten', address: 'Bauhof, Kanalstraße 64, Weingarten',
     hours: H('mo-fr 15:30-17:00; sa 09:00-14:00'), lat: 49.0489, lng: 8.51823 }, { '2026-12-24': 0, '2026-12-31': 0 }),
   std({ city: 'Zaisenhausen', site: 'friedhof', name: 'Wertstoffhof Zaisenhausen', address: 'Beim Friedhof, Zaisenhausen', lat: 49.10603, lng: 8.82075 }),
 ];
+export default list.map((r) => (r.accepts ? r : { ...r, accepts: A(accFor(r)) }));
