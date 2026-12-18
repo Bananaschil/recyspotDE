@@ -1,7 +1,8 @@
-import { H, X, L } from '../lib.mjs';
+import { A, H, X, L } from '../lib.mjs';
 // Landkreis Mittelsachsen: 10 Wertstoffhöfe of the EKM (Entsorgungsdienste Kreis Mittelsachsen GmbH).
 // The page gives street addresses without postcode; coordinates from the "Route planen" Google Maps links on the page.
 const src = 'https://www.ekm-mittelsachsen.de/abfallentsorgung/wertstoffhoefe';
+const FEES = 'https://www.ekm-mittelsachsen.de/service-dienstleistungen/abfallgebuehren';
 const xmas = 'https://www.ekm-mittelsachsen.de/aktuelles-aktionen/aktuelles/aktuelles/geaenderte-oeffnungszeiten-zwischen-den-jahren/706';
 const common = {
   kreis: '14522', operator: 'Entsorgungsdienste Kreis Mittelsachsen GmbH (EKM)', appointment: 'none', phone: '03731 2625-28',
@@ -10,14 +11,22 @@ const common = {
     { item: 'Sperrmüll bis 3 m³ je Anlieferung', price: 'kostenlos' },
     { item: 'Papier/Pappe, Elektrogeräte inkl. Kühlgeräte, Altglas, Leichtverpackungen, Schrott, Alttextilien, CDs/DVDs, Tonerkartuschen', price: 'kostenlos' },
     { item: 'Weihnachtsbäume bis Ende der 2. Februarwoche', price: 'kostenlos' },
-    { item: 'Grün- und Gartenabfälle', price: 'kostenpflichtig' },
-    { item: 'Sperrmüll über 3 m³ je Anlieferung', price: 'kostenpflichtig' },
+    { item: 'Grün- und Gartenabfälle (ab 01.01.2027)', price: '€ 19,00 pro m³' },
+    { item: 'Sperrmüll über 3 m³ je Anlieferung (Mehrmengengebühr)', price: '€ 47,45 pro m³' },
   ],
-  fees_source_url: src, limits: 'Sperrmüll kostenfrei bis 3 m³ je Anlieferung.',
+  fees_source_url: FEES, fees_year: 2027,
+  verify: '[2027] Mehrmengengebühr Sperrmüll (€ 47,45/m³) steht nur in der Tabelle ab 01.01.2024; die Tabelle ab 01.01.2027 nennt sie nicht.',
+  accepts: A({ 'grof-restafval': 'bis 3 m³ je Anlieferung kostenlos, darüber € 47,45 pro m³', papier: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos',
+    glas: 'kostenlos', pmd: 'kostenlos', metaal: 'kostenlos', textiel: 'kostenlos', cd: 'kostenlos', cartridges: 'Tonerkartuschen, kostenlos',
+    tuinafval: '€ 19,00 pro m³ (ab 2027); Weihnachtsbäume bis Ende der 2. Februarwoche kostenlos' }),
+  accepts_source_url: src, none: ['payment', 'holidays'], checked_at: '2026-12-18', limits: 'Sperrmüll kostenfrei bis 3 m³ je Anlieferung.',
   exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }), exceptions_source_url: xmas,
   source_url: src,
 };
-const no = (t) => ({ notes: [`Keine Annahme von: ${t}.`] });
+const NOMAP = { Asbest: ['asbest'], Mineralwolle: ['mineralwolle'], Photovoltaikmodulen: ['zonnepanelen'], 'Altholz A4': ['c-hout'], Altholz: ['hout', 'c-hout'],
+  Dachpappe: ['dakleer'], Energiesparlampen: ['lampen'], Leuchtstoffröhren: ['lampen'], Flachglas: ['vlakglas'], Gipskarton: ['gips'], Altreifen: ['banden'] };
+const no = (t) => ({ notes: [`Keine Annahme von: ${t}.`],
+  not_accepted: [...new Set(t.split(', ').flatMap((x) => NOMAP[x] || []))] });
 export default [
   L({ ...common, ...no('Asbest, Autobatterien, Baustyropor, Mineralwolle, Photovoltaikmodulen'), city: 'Flöha', district: 'Falkenau', site: 'falkenau', name: 'Wertstoffhof Flöha',
     address: 'Zum Gewerbegebiet 12, Gewerbegebiet Falkenau, Flöha', hours: H('di,do 14:00-18:00; sa 08:00-12:00'),

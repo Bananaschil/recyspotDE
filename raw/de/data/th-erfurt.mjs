@@ -1,8 +1,15 @@
-import { H, X, L } from '../lib.mjs';
+import { A, H, X, L } from '../lib.mjs';
 // SWE Stadtwirtschaft GmbH (Stadtwerke Erfurt), Wertstoffhöfe page + "Entsorgung aktuell" (holiday closures 2026/27).
 const src = 'https://www.stadtwerke-erfurt.de/pb/swe/produkte+_+leistungen/entsorgung/wertstoffhoefe';
 const xsrc = 'https://www.stadtwerke-erfurt.de/pb/swe/produkte+_+leistungen/entsorgung/entsorgung+aktuell';
+// Round 8: "Kostenfreie Annahme von" / "Gegen Entgelt" lists from the Wertstoffhöfe page (shown once, read as valid for all three Höfe).
+// No regular holiday rule published; the dated closures stay in exceptions.
 const common = {
+  accepts: A({ 'koel-vries': 'kostenlos', elektrisch: 'Groß- und Kleingeräte, kostenlos', tuinafval: 'Grünabfälle und Weihnachtsbäume aus Haushalten, kostenlos',
+    papier: 'auch Pappe und Kartonagen, kostenlos', kca: 'Sonderabfälle, kostenlos (Kleinmengen)', metaal: 'Schrott, kostenlos', cd: 'CDs, DVDs, kostenlos',
+    'grof-restafval': 'kostenlos', vlakglas: 'Flach-, Problem- und Autoglas, gegen Entgelt', banden: 'Altreifen und Alträder, gegen Entgelt' }),
+  limits: 'Haushaltsübliche Mengen; Schadstoffkleinmengen bis 5 kg bzw. 5 l kostenlos (Farben, Lacke, Altöl, Trockenbatterien bis 30 kg/30 l).',
+  none: ['holidays'],
   kreis: '16051', city: 'Erfurt', operator: 'SWE Stadtwirtschaft GmbH (Stadtwerke Erfurt)', appointment: 'none',
   access: 'Für Erfurter Haushalte und Gewerbetreibende der Stadt; Abgabe in haushaltsüblichen Mengen.',
   fees: [

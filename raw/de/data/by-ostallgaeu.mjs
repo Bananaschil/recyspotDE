@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { A, H, L, R } from '../lib.mjs';
 // Landkreis Ostallgäu: 45 Wertstoffhöfe of the Landkreis (one per Gemeinde). Data from the Landkreis map maps.ostallgaeu.de
 // (category 18117 "Wertstoffhöfe", linked from https://www.ostallgaeu.de/buerger-service/abfall-entsorgung/sammelstellen);
 // per-Hof JSON: https://maps.ostallgaeu.de/api/v1/maps/oal/collections/18117/items/<id>. "Sommerzeit"/"Winterzeit" = clock-change seasons.
@@ -13,7 +13,32 @@ const BIGFEES = {
   fees_source_url: GEN,
   limits: 'Restmüll und nicht wiederverwertbarer Bauschutt je max. 200 Liter, Sperrmüll max. 2 m³ pro Anlieferer und Tag. Keine asbesthaltigen Stoffe, Glas-/Steinwolle, Brandschutt.',
 };
-const W = (o) => L({ kreis: '09777', operator: 'Landkreis Ostallgäu', appointment: 'none', checked_at: '2026-12-16', source_url: MAP, ...o });
+// Round 8: accepts parsed from the map's "Hier kann entsorgt werden" list (kept in notes); general rules from GEN.
+const OMAP = [
+  [/Altkleider|Altschuhe/, 'textiel', 'Altkleider und Altschuhe'], [/Altpapier|Pappe/, 'papier'], [/Altmetall/, 'metaal'],
+  [/Leuchtstoffröhren|Energiesparlampen/, 'lampen'], [/Speiseöl/, 'frituurvet'], [/Tintenpatronen|Tonerkartuschen/, 'cartridges'],
+  [/Korken/, 'kurk'], [/Elektronikschrott/, 'elektrisch'], [/Kühlgeräte/, 'koel-vries'], [/CD/, 'cd'], [/Bauschutt/, 'puin'],
+  [/Verpackungen/, 'pmd', 'Leichtverpackungen (Grüner Sack)'], [/Trockenbatterien|Nassbatterien/, 'batterijen'], [/Gartenabfälle/, 'tuinafval'],
+  [/Altholz/, 'hout'], [/Flachglas/, 'vlakglas'], [/Sperrmüll/, 'grof-restafval'], [/Haus- und Gewerbemüll/, 'restafval'], [/Rigips/, 'gips'],
+  [/Hartkunststoffe/, 'harde-kunststof'], [/Photovoltaikmodule/, 'zonnepanelen'],
+];
+const oalAcc = (notes) => {
+  const n = (notes || []).find((x) => x.startsWith('Angenommen:'));
+  if (!n) return {};
+  const items = n.replace(/^Angenommen:\s*/, '').split(/,\s*(?![^(]*\))/).map((x) => x.trim()).filter(Boolean);
+  const acc = {};
+  for (const it of items) for (const [re, key, label] of OMAP) {
+    if (!re.test(it.replace(/\(.*\)/, ''))) continue;
+    const par = (it.match(/\((.*)\)/) || [])[1] || '';
+    if (key in acc) { if (par && !acc[key].includes(par)) acc[key] = [acc[key], par].filter(Boolean).join('; '); } else acc[key] = par || label || '';
+  }
+  return { accepts: A(acc), not_accepted: ['asbest', 'mineralwolle'], accepts_source_url: MAP };
+};
+const W = (o) => L({ kreis: '09777', operator: 'Landkreis Ostallgäu', appointment: 'none', source_url: MAP,
+  phone: '08342 911-382', ...oalAcc(o.notes),
+  ...(o.fees ? {} : { limits: 'Haushaltsübliche Mengen; Höchstmengen je Abfallart siehe Annahmeliste. Keine asbesthaltigen Stoffe, Glas-/Steinwolle, Brandschutt, Teeraufbruch, verunreinigten Bauschutt.' }),
+  none: o.fees ? ['access', 'payment', 'exceptions', 'holidays'] : ['fees', 'access', 'payment', 'exceptions', 'holidays'],
+  ...o, checked_at: '2026-12-18' });
 export default [
   W({ city: 'Aitrang', site: 'aitrang', name: 'Wertstoffhof Aitrang', address: 'Thingauer Straße 5, Aitrang',
     hours: H('mi 15:00-17:00; fr 15:00-17:00; sa 09:00-12:00'),

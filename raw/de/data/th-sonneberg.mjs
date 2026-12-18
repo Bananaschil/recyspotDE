@@ -1,9 +1,12 @@
-import { H, L, R } from '../lib.mjs';
+import { A, H, L, R, X } from '../lib.mjs';
 // Landkreis Sonneberg (abfallwirtschaft-sonneberg.de): Zentraler Wertstoffhof at the Müllumladestation + small Wertstoffhöfe at Gemeinde-Bauhöfe.
 const src = 'https://www.abfallwirtschaft-sonneberg.de/wertstoffhoefe';
 const op = 'Landkreis Sonneberg, Abfallwirtschaft';
+// Round 8: list from the Wertstoffhöfe page; phone = Abfallberatung (Ansprechpartner page); MUSt closure 24./31.12. from news ?id=192.
+const SMALL_ACC = { papier: 'auch Pappe und Kartonagen', pmd: 'Gelber Sack', glas: '', elektrisch: '', metaal: 'Haushaltsschrott' };
 const small = {
-  checked_at: '2026-12-16', kreis: '16072', operator: op, appointment: 'none',
+  accepts: A(SMALL_ACC), phone: '03675 871-356', none: ['limits', 'payment', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18', kreis: '16072', operator: op, appointment: 'none',
   access: 'Nur Abfälle aus privaten Haushalten; gewerbliche Nutzung untersagt. Annahme von Papier/Pappe, Leichtverpackungen, Altglas, Elektrogeräten und Haushaltsschrott.',
   fees: [{ item: 'Papier/Pappe, Leichtverpackungen, Altglas, Elektrogeräte, Haushaltsschrott', price: 'kostenlos' }],
   fees_source_url: src,
@@ -12,7 +15,7 @@ const small = {
 const W = (o) => L({ ...small, ...o });
 export default [
   L({
-    checked_at: '2026-12-16', kreis: '16072', city: 'Sonneberg', district: 'Köppelsdorf', site: 'muellumladestation', name: 'Müllumladestation und Zentraler Wertstoffhof Sonneberg',
+    checked_at: '2026-12-18', kreis: '16072', city: 'Sonneberg', district: 'Köppelsdorf', site: 'muellumladestation', name: 'Müllumladestation und Zentraler Wertstoffhof Sonneberg',
     operator: op, address: 'Friedrich-Engels-Str. 163, Sonneberg', appointment: 'none',
     hours: H('mo-di 08:00-16:00; mi 08:00-14:00; do 08:00-18:00; fr 08:00-14:00'),
     access: 'Bürger und Gewerbetreibende des Landkreises. Sperrmüll aus Privathaushalten nach Anmeldung auch zur Selbstanlieferung. Nur Kleinmengen bis 1 t.',
@@ -27,7 +30,17 @@ export default [
       { item: 'Pkw-/Motorradreifen privat mit Felge', price: '1,19 € pro Stück' },
     ],
     fees_source_url: 'https://www.abfallwirtschaft-sonneberg.de/muellumladestation',
-    payment: 'Anlieferungen bis 160 kg (25 €) sofort und bar zu zahlen.',
+    payment: 'Kleinmengen und Anlieferungen bis 160 kg (25 €) sowie alle kostenpflichtigen Anlieferungen am Zentralen Wertstoffhof sofort und bar.',
+    phone: '03675 871-356', hazardous: true,
+    accepts: A({ papier: 'auch Pappe und Kartonagen, kostenlos', glas: 'Verpackungsglas, kostenlos', pmd: 'kostenlos', metaal: 'Haushaltsschrott, kostenlos',
+      elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', tuinafval: 'Kleinmengen kostenlos',
+      restafval: '153,70 €/t; Kleinmenge bis 50 kg 7,50 €', 'grof-restafval': '153,70 €/t; Kleinmenge bis 50 kg 7,50 €',
+      hout: 'Kleinmenge 69,62 €/t', puin: 'Kleinmenge 53,55 €/t', grond: 'Kleinmenge 53,55 €/t',
+      asbest: 'Kleinmenge 279,64 €/t; nur nach telefonischer Voranmeldung, in Big-Bags (vor Ort erhältlich)',
+      banden: 'Pkw/Motorrad privat ohne Felge kostenfrei, mit Felge 1,19 €/Stück',
+      kca: 'Sonderabfall-Kleinmengen an bestimmten Donnerstagen 15:30–18:00 Uhr am Schadstoffmobil' }),
+    exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: 'https://www.abfallwirtschaft-sonneberg.de/?id=192',
+    none: ['holidays'],
     limits: 'Nur Kleinmengen bis 1 t.',
     notes: ['Asbest nur nach telefonischer Voranmeldung und in Big-Bags (vor Ort erhältlich).'],
     source_url: 'https://www.abfallwirtschaft-sonneberg.de/muellumladestation',
@@ -58,7 +71,8 @@ export default [
     alt_hours: [{ label: 'Mai bis August', hours: H('mo-do 06:00-15:30; fr 06:00-11:15'), period: { from: '05-01', to: '08-31' } }],
     access: 'Nur Abfälle aus privaten Haushalten; gewerbliche Nutzung untersagt. Annahme von Papier/Pappe, Leichtverpackungen und Altglas.',
     fees: [{ item: 'Papier/Pappe, Leichtverpackungen, Altglas', price: 'kostenlos' }],
-    notes: ['Keine Annahme von Elektrogeräten und Haushaltsschrott.'] }),
+    notes: ['Keine Annahme von Elektrogeräten und Haushaltsschrott.'],
+    accepts: A({ papier: SMALL_ACC.papier, pmd: SMALL_ACC.pmd, glas: '' }), not_accepted: ['elektrisch', 'metaal'] }),
   W({ city: 'Steinach', site: 'richtung-lauscha', name: 'Wertstoffhof Steinach', address: 'Ortsausgang Steinach Richtung Lauscha (rechte Seite), Steinach',
     hours: H('fr 15:00-17:00; sa 09:00-11:00'),
     alt_hours: [{ label: 'November bis März', hours: H('fr 15:00-17:00'), period: { from: '11-01', to: '03-31' } }],

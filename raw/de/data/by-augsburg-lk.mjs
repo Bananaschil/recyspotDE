@@ -1,11 +1,24 @@
-import { H, L, R, X } from '../lib.mjs';
+import { A, H, L, R, X } from '../lib.mjs';
 const src = 'https://www.awb-landkreis-augsburg.de/entsorgung/wertstoffsammelstelle';
+// Round 8: Annahmeliste der Sammelstellen (Unterseiten der AWB-Seite), Benutzungsordnung (Stand 19.10.2026), FAQ.
 const common = {
   kreis: '09772', operator: 'Abfallwirtschaftsbetrieb des Landkreises Augsburg (AWB)', appointment: 'none',
-  access: 'Für Bürgerinnen und Bürger des Landkreises Augsburg. Nur Abfälle aus im Landkreis veranlagten Objekten; Nachweis kann verlangt werden (Ausweis, Abfallgebührenbescheid oder Nebenkostenabrechnung). Gewerbliche Anlieferung nur nach Anmeldung.',
-  limits: 'Haushaltsübliche Mengen. Möbel vor der Anlieferung zerlegen; Möbelaltholz und sonstigen Sperrmüll getrennt abgeben.',
-  notes: ['Kein Bauschutt, keine Abfälle aus Gebäuderenovierungen.'],
+  access: 'Für Bürgerinnen und Bürger des Landkreises Augsburg. Nur Abfälle aus im Landkreis veranlagten Objekten; Nachweis kann verlangt werden (Ausweis, Abfallgebührenbescheid oder Nebenkostenabrechnung). Auswärtige nur mit Anliefergenehmigung des AWB oder Zweitwohnsitz im Landkreis. Gewerbliche Anlieferung nur nach Anmeldung.',
+  limits: 'Haushaltsübliche Mengen; Sperrmüll bis 5 m³ (bei großen Mengen vorher nachfragen). Möbel vor der Anlieferung zerlegen; Möbelaltholz und sonstigen Sperrmüll getrennt abgeben. Hartkunststoffe bis 1 m Länge; Flachglas nur in Stücken, die in den Behälter passen.',
+  notes: ['Kein Bauschutt, keine Abfälle aus Gebäuderenovierungen.', 'Problemabfälle nur bei der mobilen Problemabfallsammlung oder am Wertstoffhof Langerringen.'],
   phone: '0821 3102-3221',
+  accepts: A({
+    'grof-restafval': 'kostenlos, bis 5 m³', hout: 'nur Möbelaltholz, kostenlos', matrassen: '', tapijt: '',
+    papier: '', metaal: '', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', lampen: 'Energiesparlampen', batterijen: 'Gerätebatterien und Akkus',
+    vlakglas: '', 'harde-kunststof': 'bis 1 m Länge', folie: 'nur Teichfolien und Gewebeplanen', frituurvet: 'nicht in Glas', cd: '', kurk: '', cartridges: '',
+  }),
+  not_accepted: ['puin', 'restafval', 'gasflessen', 'zonnepanelen', 'kca'],
+  accepts_source_url: 'https://www.awb-landkreis-augsburg.de/kontakt/haeufige-fragen',
+  fees: [{ item: 'Sperrmüll (bis 5 m³), Möbelaltholz, Wertstoffe, Elektroaltgeräte', price: 'kostenlos' }],
+  fees_source_url: 'https://www.awb-landkreis-augsburg.de/kontakt/haeufige-fragen',
+  hazardous: false,
+  none: ['payment', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18',
   source_url: src,
 };
 const w = (city, site, name, address, lat, lng, hours, extra = {}) =>
@@ -40,7 +53,7 @@ export default [
       hours_note: 'Samstags 09:00–11:00 Uhr; am letzten Freitag im Monat 15:00–17:00 Uhr geöffnet, dafür am folgenden Samstag geschlossen.',
       exceptions: X({ '2026-12-26': 0, '2027-01-30': 0, '2027-02-27': 0, '2027-03-27': 0, '2027-05-01': 0, '2027-05-29': 0, '2027-06-26': 0,
         '2027-07-31': 0, '2027-08-28': 0, '2027-09-25': 0, '2027-10-30': 0, '2027-11-27': 0, '2028-01-01': 0 }),
-      exceptions_source_url: 'https://www.heretsried.de/index.php/gemeinde-infos/wertstoffsammelstellen',
+      exceptions_source_url: 'https://www.heretsried.de/index.php/gemeinde-infos/wertstoffsammelstellen', none: ['payment', 'holidays'],
       notes: [...common.notes, 'Geschlossene Samstage aus der Regel der Gemeinde Heretsried abgeleitet (Samstag nach dem letzten Freitag im Monat).'],
       checked_at: '2026-12-18' }),
   w('Horgau', 'hauptstrasse', 'Horgau – Hauptstraße 63', 'Hauptstraße 63, 86497 Horgau', 48.391897, 10.679981, 'fr 14.30-16.30; sa 09.00-12.00'),
@@ -59,8 +72,21 @@ export default [
       { item: 'Sonstiger Sperrmüll', price: '€ 0,30 pro kg' },
       { item: 'Feuerlöscher bis 6 kg', price: '€ 12,00 pro Stück' },
       { item: 'Feuerlöscher 7 bis 12 kg', price: '€ 20,00 pro Stück' },
+      { item: 'Altöl bis 1 Liter Gebinde', price: '€ 3,00 pro Gebinde' },
+      { item: 'Altöl bis 5 Liter Gebinde', price: '€ 15,00 pro Gebinde' },
+      { item: 'Heizöl bis 5 / 10 / 20 Liter Kunststoffgebinde', price: '€ 15,00 / € 30,00 / € 75,00 pro Gebinde' },
+      { item: 'Gaskartusche bis 1 Liter (dünnwandig)', price: '€ 6,00 pro Stück' },
+      { item: 'CO₂-Kartusche bis 1 Liter', price: '€ 6,00 pro Stück' },
     ],
-    fees_source_url: 'https://www.awb-landkreis-augsburg.de/aktuelles/drei-wertstoffsammelstellen-seit-01-10-2026-geschlossen',
+    fees_source_url: 'https://www.awb-landkreis-augsburg.de/gebuehrenuebersicht',
+    accepts: A({
+      glas: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', 'harde-kunststof': 'kostenlos',
+      'grof-restafval': 'kostenfrei; sonstiger Sperrmüll € 0,30 pro kg', hout: 'Möbelaltholz kostenlos; Altholz Klasse I–III € 0,10 pro kg', 'c-hout': '€ 0,30 pro kg',
+      kca: 'haushaltsübliche Mengen bis 25 kg kostenlos', batterijen: '', lampen: '', altolie: '€ 3,00 (bis 1 l) / € 15,00 (bis 5 l) pro Gebinde',
+      gasflessen: 'nur Gas- und CO₂-Kartuschen bis 1 Liter, € 6,00 pro Stück', matrassen: '', tapijt: '', vlakglas: '', frituurvet: '', cd: '', kurk: '', cartridges: '',
+    }),
+    not_accepted: ['puin', 'tuinafval', 'gft', 'asbest', 'zonnepanelen'],
+    accepts_source_url: 'https://www.awb-landkreis-augsburg.de/gebuehrenuebersicht',
     notes: ['Eröffnet am 24.09.2026; ersetzt die Sammelstellen Schwabmünchen, Konradshofen und den alten Standort Langerringen.', 'Nicht angenommen: Bauschutt, Gartenabfälle, Biomüll, Asbestzementplatten, PV-Module.'],
     checked_at: '2026-12-18',
     verify: '[quelle] AWB-Meldung und Gebührenübersicht nennen Sperrmüll zugleich „kostenfrei“ und „sonstiger Sperrmüll 0,30 € pro kg“; Abgrenzung nirgends erklärt.',

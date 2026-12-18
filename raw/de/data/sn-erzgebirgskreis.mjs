@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { A, H, X, L } from '../lib.mjs';
 // Erzgebirgskreis: Wertstoffhöfe of the Zweckverband Abfallwirtschaft Südwestsachsen (ZAS). One page per Hof
 // (za-sws.de/wertstoffhoefe.cfm?auswahl=N) with address, map link (coordinates), hours and the 2026/27 holiday closures.
 const page = (n) => `https://www.za-sws.de/wertstoffhoefe.cfm?auswahl=${n}`;
@@ -20,9 +20,16 @@ const common = {
     { item: 'Pkw-Reifen bis 18 Zoll', price: '€ 3,00 ohne Felge; € 6,00 mit Felge' },
   ],
   fees_source_url: feesUrl,
+  // Round 8: "An allen Wertstoffhöfen werden folgende Abfallarten angenommen" (each Hof page).
+  accepts: A({ 'grof-restafval': '€ 2,00 je angefangene 0,5 m³', metaal: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', lampen: 'kostenlos',
+    papier: 'kostenlos', textiel: 'noch tragbar, kostenlos', tuinafval: 'Gras- und Strauchschnitt; € 1,00 je Sack bis 120 l, € 4,00 je 0,5 m³ lose',
+    'bouw-sloopafval': 'gemischte Bauabfälle; ab € 2,00 je Eimer', puin: 'ab € 1,00 je Eimer bis 15 l; € 10,00 je 0,25 m³', hout: 'unbelastet; € 15,00 je 0,25 m³',
+    banden: 'Fahrrad-, Krad- und Pkw-Reifen; Pkw bis 18 Zoll € 3,00 ohne / € 6,00 mit Felge', 'harde-kunststof': '€ 2,00 je angefangene 0,5 m³' }),
+  accepts_source_url: page(1), none: ['payment', 'access', 'holidays'], checked_at: '2026-12-18',
 };
 const big = {
   hazardous: true,
+  accepts: [...common.accepts, ...A({ kca: 'nur an den Terminen des Schadstoffmobils', asbest: '', dakleer: 'Teerpappe', mineralwolle: 'Dämmmaterial', 'c-hout': 'belastetes Altholz' })],
   notes: ['Zusätzlich Annahme von Asbest, Teerpappe, Dämmmaterial und belastetem Altholz.', 'Schadstoffe nur an den Terminen des Schadstoffmobils (siehe Seite des Wertstoffhofs).'],
 };
 const hof = (n, r) => L({ ...common, ...r, source_url: page(n), exceptions_source_url: page(n) });

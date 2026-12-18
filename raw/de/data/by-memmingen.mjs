@@ -1,4 +1,4 @@
-import { H, L, X } from '../lib.mjs';
+import { A, H, L, X } from '../lib.mjs';
 // Stadt Memmingen: Wertstoff- und Problemmüllzentrum (WUP) with Sperrmüllannahmestelle, run for the city by Dorr GmbH & Co. KG.
 const src = 'https://umwelt.memmingen.de/entsorgung/wup-wertstoff-und-problemmuell.html';
 const sperr = 'https://umwelt.memmingen.de/entsorgung/sperrmuellsystem.html';
@@ -20,6 +20,15 @@ export default [
     payment: 'Bar oder EC-Karte.',
     limits: 'Bauschutt bis ca. 50 Liter (Mörtelwanne); Grüngut bis max. 500 Liter je Anlieferung und Tag; Speisefette in Behältern bis 5 Liter.',
     notes: ['Verpackungen restentleert und ohne Fremdstoffe anliefern.', 'Kein Gipskarton, Sand oder Aushub im Bauschutt.'],
-    source_url: src, checked_at: '2026-12-16',
+    accepts: A({
+      glas: '', vlakglas: '', papier: '', textiel: 'in Säcken verpackt', frituurvet: 'in Behältern bis 5 Liter', cd: 'ohne Hüllen', metaal: '', pmd: 'Verkaufsverpackungen mit Grünem Punkt',
+      piepschuim: 'nur sauberes, weißes Styropor', cartridges: '', puin: 'bis ca. 50 Liter (Mörtelwanne), ohne Gipskarton', tuinafval: 'bis max. 500 Liter je Anlieferung und Tag',
+      batterijen: 'auch Auto- und Motorradbatterien', kca: 'haushaltsübliche Mengen kostenlos', lampen: '', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos',
+      'grof-restafval': '€ 0,12 pro kg; bis 100 kg pauschal € 10,00; Mindestgebühr Kleinmengenwaage € 2,00', matrassen: 'als Sperrmüll', tapijt: 'als Sperrmüll',
+    }),
+    not_accepted: ['gips', 'grond'],
+    accepts_source_url: src,
+    none: ['holidays'],
+    source_url: src, checked_at: '2026-12-18',
   }),
 ];
