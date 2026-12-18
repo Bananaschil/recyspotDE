@@ -43,7 +43,7 @@ On the NL/BE site a city page with any `verify` is set to `noindex`; decide befo
 
 Removed on purpose because they close before launch: Zell a. Main (Würzburg LK, 30.12.2026), Großaitingen, Hiltenfingen, Kleinaitingen, Klosterlechfeld (Augsburg LK, 31.12.2026), AWSH Stapelfeld (30.12.2026).
 
-Open question for Herbert: Landshut Wertstoff-Entsorgungszentrum (Stadt Landshut, only for Stadt residents) is physically in Altdorf (Kreis 09274); it is kept under 09261 for now.
+Decided by Herbert (2026-12-18): the Landshut Wertstoff-Entsorgungszentrum stays under Stadt Landshut (09261), although it is physically in Altdorf (09274), because only Stadt residents may use it.
 
 ### 3. 2027 re-check (before any DE launch)
 - Fees and hours change around 1 January. Announced changes: Freudenstadt (8 RecyclingCenter + 11 RecyclingStationen), Karlsruhe (Hagsfeld closes), Lübbecke (new Hof Borsigstraße, in the data with `verify`: hours only "geplant", no house number), Arnsberg (new hours), Waldshut Gurtweil (closes), Ludwigsburg Kornwestheim (reopening?).
@@ -57,6 +57,6 @@ No DE pages, copy, URL structure or SEO checks yet. `site/scripts/check-data.mjs
 ## Decisions taken (2026-12-16)
 - **Irregular openings** go in `rules` (even/odd KW, n-th weekday, date lists; AGENT-BRIEF Round 5). Known gaps: Urbach ("2./4. zusammenhängender Fr+Sa" is not exact in months starting on a Saturday; explicit dates only for May 2027), Wunsiedel kurze/lange Woche (parity inferred from 2026, which had 53 weeks).
 - **Kreise without a public Hof:** private Höfe count when an official page refers residents to them (Siegen-Wittgenstein, Odenwaldkreis); `operator` = firm, referral in `notes`, conditions in `access`. `none` only when an official page confirms there is no Hof (Kulmbach, Helmstedt, Cochem-Zell, Kyffhäuserkreis, Neustadt a.d.Waldnaab).
-- **Cookie walls:** accept a single needed cookie category only with Herbert's okay per site (done for Landsberg, "Abfallplus" only).
+- **Cookie walls:** accept a single needed cookie category only with Herbert's okay per site (done for Landsberg, "Abfallplus" only; kwdz.de "external content" approved 2026-12-18).
 - **Bad Kreuznach:** booking windows come from a draft Abfallwirtschaftskonzept (Nov 2025); `verify` on all 4 Höfe.
 - **Temporarily closed Höfe** stay in with `verify` (Dillingen Bächingen/Haunsheim).
