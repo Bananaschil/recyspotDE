@@ -1,16 +1,21 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Märkischer Kreis: the Städte/Gemeinden run their own Sammelstellen. The Zweckverband für Abfallbeseitigung (ZfA)
 // runs four Bringhöfe for Altena, Balve, Iserlohn, Menden, Nachrodt-Wiblingwerde, Plettenberg and Werdohl.
 const k = '05962';
 const nrd = 'https://www.neuenrade.de/Stadtwerke/Unternehmen.htm/Dienstleistungen/Bringhof-Wertstoffhof.html';
-const zfaCal = (c) => `https://www.zfa-iserlohn.de/downloads/abfallkalender_${c}_2026.pdf`;
+const zfaCal = (c) => `https://www.zfa-iserlohn.de/downloads/abfallkalender_${c}_2027.pdf`;
 const zfa = {
   kreis: k, operator: 'Zweckverband für Abfallbeseitigung (ZfA)', appointment: 'none', phone: '0800 27464463',
   access: 'Nur Abfälle aus dem Verbandsgebiet (Altena, Balve, Iserlohn, Menden, Nachrodt-Wiblingwerde, Plettenberg, Werdohl); alle vier Bringhöfe können genutzt werden.',
   fees: [{ item: 'Die meisten haushaltsüblichen Abfälle (u. a. Sperrmüll, Elektrogeräte)', price: 'kostenlos' },
     { item: 'Bauschutt, Flachglas, Renovierungsabfälle, Fenster/Türen, Bauhölzer, Restmüll, Pkw-Reifen ohne Felge u. a.', price: '10,00 € pauschal pro Anlieferung' }],
   limits: 'Schwere Abfälle max. 75 kg, leichte max. 1 m³; Restmüll max. 70 Liter, Reifen max. 3 Stück.',
-  checked_at: '2026-12-16',
+  accepts: A({ papier: 'kostenlos', glas: 'kostenlos', pmd: 'kostenlos', kurk: 'kostenlos', cd: 'ohne Hüllen, kostenlos', tuinafval: 'kostenlos', gft: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'Elektrogroßgeräte, kostenlos', lampen: 'kostenlos', textiel: 'tragbar, kostenlos', cartridges: 'kostenlos', 'grof-restafval': 'kostenlos', matrassen: 'kostenlos',
+    puin: '€ 10,00 pauschal (max. 75 kg)', vlakglas: '€ 10,00 pauschal', 'bouw-sloopafval': 'Renovierungsabfälle, Fenster, Türen, Rohre, Zäune: € 10,00 pauschal', hout: 'Bretter, Bau- und Gartenhölzer: € 10,00 pauschal', restafval: 'max. 70 Liter, € 10,00 pauschal', banden: 'Pkw ohne Felge, max. 3 Stück, € 10,00 pauschal' }),
+  not_accepted: ['kca'], hazardous: false,
+  notes: ['Mehrere kostenpflichtige Abfallarten zusammen kosten einmal € 10,00, solange die Mengengrenze eingehalten wird.', 'Schadstoffe nur am Schadstoffmobil, das auch Standzeiten an den Bringhöfen hat (Termine im Abfallkalender).'],
+  none: ['payment', 'exceptions', 'holidays'],
+  checked_at: '2026-12-18',
 };
 export default [
   L({ ...zfa, city: 'Iserlohn', site: 'corunnastrasse', name: 'Bringhof Iserlohn', address: 'Corunnastraße 50, 58636 Iserlohn',
@@ -27,8 +32,11 @@ export default [
     access: 'Kostenlose Annahme nur für Abfälle aus Lüdenscheider Haushalten.', hazardous: true,
     fees: [{ item: 'Sperrmüll, E-Schrott, Elektrogeräte, Kunststoffe, Grünabfall, Altpapier, Schadstoffe (Lüdenscheider Haushalte)', price: 'kostenlos' },
       { item: 'Altakten, Altreifen, Bauschutt (Kleinmengen)', price: 'kostenpflichtig' }],
-    fees_source_url: 'https://www.stl-luedenscheid.de/download/Entsorgungskalender_2026.pdf',
-    source_url: 'https://www.stl-luedenscheid.de/download/Entsorgungskalender_2026.pdf', checked_at: '2026-12-16' }),
+    fees_source_url: 'https://www.stl-luedenscheid.de/download/Entsorgungskalender_2027.pdf',
+    accepts: A({ 'grof-restafval': 'kostenlos', elektrisch: 'kleine und große Geräte, kostenlos', 'harde-kunststof': 'kostenlos', tuinafval: 'kostenlos', papier: 'kostenlos', kca: 'kostenlos', banden: 'kostenpflichtig', puin: 'Kleinmengen, kostenpflichtig' }),
+    limits: 'Bauschutt nur in Kleinmengen; für größere Mengen Sperrmüll oder Grünabfall bietet der STL Pritschen und Container an.',
+    none: ['payment', 'exceptions', 'holidays'],
+    source_url: 'https://www.stl-luedenscheid.de/download/Entsorgungskalender_2027.pdf', checked_at: '2026-12-18' }),
   L({ kreis: k, city: 'Hemer', district: 'Deilinghofen', site: 'englandstrasse', name: 'Wertstoff-Bringhof Hemer', operator: 'Stadt Hemer (Betrieb: Lobbe Entsorgung GmbH)',
     address: 'Englandstraße 7, Hemer', appointment: 'none', phone: '02372 650550',
     hours: H('mo-mi 14:00-17:00; do 10:00-18:00; fr 14:00-17:00; sa 09:00-14:00'),
@@ -38,24 +46,32 @@ export default [
       { item: 'Mineralische Abfälle ab 10 Liter', price: '2,00 €' }, { item: 'Gefüllter 120-Liter-Restmüllsack', price: '12 €' }],
     limits: 'Bis max. 75 kg bzw. 1 m³ pro Anlieferung.',
     notes: ['Kein A-IV-Holz, keine Auto-/Motorradteile, keine Leichtverpackungen.', 'Im Gewerbepark Deilinghofen (ehemaliges Camp).'],
+    accepts: A({ glas: 'Verpackungsglas, kostenlos', textiel: 'Altkleider und Schuhe, kostenlos', papier: 'kostenlos', elektrisch: 'haushaltsübliche Mengen, kostenlos', tuinafval: 'kostenlos', 'grof-restafval': 'Sperrgut, kostenlos', piepschuim: 'kostenlos', folie: 'kostenlos', metaal: 'kostenlos',
+      hout: '€ 10,00 pro Anlieferung (kein A IV)', banden: '€ 10,00 pro Anlieferung', puin: 'unter 10 l kostenlos, ab 10 l € 2,00; größere Mengen € 10,00 pro Anlieferung', vlakglas: '€ 10,00 pro Anlieferung', 'bouw-sloopafval': '€ 10,00 pro Anlieferung', restafval: 'gefüllter 120-Liter-Sack € 12,00' }),
+    not_accepted: ['pmd', 'c-hout'], none: ['payment', 'holidays'],
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.hemer.de/buergerservice/abfallberatung/wertstoff-bringhof',
-    source_url: 'https://www.hemer.de/buergerservice/abfallberatung/wertstoff-bringhof', checked_at: '2026-12-16' }),
+    source_url: 'https://www.hemer.de/buergerservice/abfallberatung/wertstoff-bringhof', checked_at: '2026-12-18' }),
   L({ kreis: k, city: 'Neuenrade', site: 'bahnhofstrasse', name: 'Bring- und Wertstoffhof Neuenrade', operator: 'Stadtwerke Neuenrade AöR',
     address: 'Bahnhofstraße 57 (hinter dem Bahnhofsgebäude), Neuenrade', appointment: 'none',
     hours: H('mo 16:00-18:00; mi 16:00-17:00; sa 10:00-13:00'),
     alt_hours: [{ label: '1. April bis 30. November', hours: H('mo 16:00-18:00; mi 16:00-18:00; do,fr 16:00-17:00; sa 10:00-16:00'), period: { from: '04-01', to: '11-30' } }],
     fees: [{ item: 'Grünabfall, Schrott, Altpapier/Pappe, E-Schrott, Korken, CDs', price: 'ohne Gebühr' },
       { item: 'Bauschutt, Baumischabfälle, Altreifen, Wurzeln, Bodenaushub, Sperrmüll', price: 'gegen Gebühr' }],
-    fees_source_url: nrd, limits: 'Nur haushaltsübliche Mengen aus privaten Haushalten.',
+    fees_source_url: nrd, limits: 'Nur haushaltsübliche Mengen aus privaten Haushalten.', phone: '02392 693-801', access: 'Nur Abfälle aus privaten Haushalten in haushaltsüblicher Art und Menge.',
+    accepts: A({ tuinafval: 'ohne Gebühr', metaal: 'Schrott, ohne Gebühr', papier: 'ohne Gebühr', elektrisch: 'ohne Gebühr', 'koel-vries': 'ohne Gebühr', lampen: 'Leuchtstoff-, Energiespar- und LED-Lampen, ohne Gebühr', kurk: 'ohne Gebühr', cd: 'ohne Gebühr',
+      puin: 'gegen Gebühr', 'bouw-sloopafval': 'gegen Gebühr', banden: 'gegen Gebühr', boomstronken: 'Wurzeln, gegen Gebühr', grond: 'Bodenaushub, gegen Gebühr', 'grof-restafval': 'gegen Gebühr' }),
+    accepts_source_url: nrd, none: ['payment', 'exceptions', 'holidays'],
     hours_note: 'Winterzeiten 1. Dezember bis 31. März.',
-    source_url: 'https://www.neuenrade.de/Stadtwerke/Oeffnungszeiten.htm', checked_at: '2026-12-16' }),
+    source_url: 'https://www.neuenrade.de/Stadtwerke/Oeffnungszeiten.htm', checked_at: '2026-12-18' }),
   L({ kreis: k, city: 'Herscheid', site: 'bauhof-winzenbecke', name: 'Annahme am Bauhof Herscheid', operator: 'Gemeinde Herscheid',
     address: 'In der Winzenbecke 11, Herscheid', appointment: 'none', phone: '02357 9093-38',
     hours: H('do 16:00-18:00'),
     fees: [{ item: 'Bauschutt in Kleinstmengen bis 0,5 m³', price: 'kostenpflichtig' }],
     fees_source_url: 'https://www.herscheid.de/leben-in-herscheid/reinigung-entsorgung/abfallentsorgung',
     limits: 'Bauschutt max. 0,5 m³.',
+    accepts: A({ elektrisch: 'Haushaltskleingeräte', papier: 'Kartonagen', puin: 'Kleinstmengen bis 0,5 m³, kostenpflichtig', gft: 'Sammelbehälter für Bioabfall (kein Strauch- oder Rasenschnitt)' }), not_accepted: ['tuinafval'],
+    none: ['payment', 'access', 'exceptions', 'holidays'],
     notes: ['Angenommen werden Haushaltskleingeräte, elektrische Sessel, Kartonagen und Bauschutt in Kleinstmengen.', 'Nahe Sportplatz; Sammelbehälter für Bioabfall am Bauhof.'],
-    source_url: 'https://www.herscheid.de/leben-in-herscheid/reinigung-entsorgung/abfallentsorgung', checked_at: '2026-12-16' }),
+    source_url: 'https://www.herscheid.de/leben-in-herscheid/reinigung-entsorgung/abfallentsorgung', checked_at: '2026-12-18' }),
 ];

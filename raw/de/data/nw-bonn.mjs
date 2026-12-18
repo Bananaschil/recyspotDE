@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 const src = 'https://www.bonnorange.de/service/privatpersonen/was-kann-ich-wo-entsorgen/wertstoffhoefe';
 const closure = 'https://www.bonnorange.de/presse/pressemeldungen/artikel/erinnerung-wertstoffhof-am-dickobskreuz-schliesst';
 const hol = { '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-02-04': '12:00', '2027-02-08': 0 };
@@ -15,6 +15,9 @@ const common = {
   payment: 'Nur Barzahlung', hazardous: true, phone: '0228 - 555 27 20',
   limits: 'Haushaltsübliche Mengen; Äste max. 1 m lang und 10 cm dick; Elektrogroßgeräte ab 5 Stück telefonisch anmelden.',
   exceptions_source_url: src, source_url: src,
+  accepts: A({ tuinafval: 'kostenlos (Äste max. 1 m lang, 10 cm dick)', metaal: 'kostenlos', papier: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos (ab 5 Großgeräten anmelden)', cd: 'kostenlos', kurk: 'Naturkorken, kostenlos', cartridges: 'kostenlos', gft: 'für Mieter ohne Biotonne', kca: 'max. 30 kg pro Anlieferung, kostenlos',
+    restafval: '€ 12,50 je 500 l (max. 2.000 l)', 'grof-restafval': '€ 12,50 je 500 l (max. 2.000 l)', 'bouw-sloopafval': 'brennbare Renovierungsabfälle € 12,50 je 500 l', puin: 'bis 100 l € 12,50; ab 100 l € 25,00 je 250 l (max. 1.000 l)' }),
+  holidays: 'closed', checked_at: '2026-12-18',
 };
 export default [
   L({ ...common, site: 'am-dickobskreuz', name: 'Wertstoffhof Am Dickobskreuz', address: 'Immenburgstraße 22, 53121 Bonn',

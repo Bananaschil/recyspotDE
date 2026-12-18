@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Kreis Höxter: the only permanent Hof is the Kreis Kleinanlieferstation at the Abfallentsorgungsanlage Beverungen-Wehrden.
 // The Städte have mobile Wertstoffannahmen (Kreis Abfallservice) on fixed Saturdays every 2-3 months: one record per place,
 // with `rules` holding exactly the dates listed on the Kreis page of that Stadt (read 2026-12-16, dates from today on).
@@ -8,7 +8,11 @@ const wa = (id) => `https://abfallservice.kreis-hoexter.de/termine/wertstoffanna
 const d = (s) => s.split(' ').map((x) => '20' + x);
 // Mobile Wertstoffannahme: same conditions in every Stadt (Kreis pages 13179-13186).
 const annahme = (id, r) => L({
-  kreis: k, operator: 'Kreis Höxter (Abfallservice)', appointment: 'none', checked_at: '2026-12-16', phone: '05271 965-4444',
+  kreis: k, operator: 'Kreis Höxter (Abfallservice)', appointment: 'none', checked_at: '2026-12-18', phone: '05271 965-4444',
+  accepts: A({ metaal: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', cd: 'kostenlos', cartridges: 'kostenlos', papier: 'kostenlos', textiel: 'kostenlos', frituurvet: 'Öli-Eimer im Tausch',
+    tuinafval: '€ 5,00 bis 400 l; € 10,00 bis 1 m³; € 20,00 bis 2 m³ (keine Baumwurzeln)', hout: 'behandelt oder unbehandelt: € 6,00 bis 400 l; € 15,00 bis 1 m³; € 30,00 bis 2 m³' }),
+  accepts_source_url: wa(id), not_accepted: ['puin', 'banden', 'grond', 'boomstronken', 'vlakglas'], hazardous: false,
+  none: ['access', 'exceptions', 'holidays'],
   hours: H(''),
   hours_note: 'Keine festen Öffnungszeiten: Wertstoffannahme nur an einzelnen Samstagen (etwa alle zwei bis drei Monate), Termine auf der Seite des Kreises.',
   limits: 'Bis zu 2 m³ Wertstoffe.',
@@ -25,7 +29,11 @@ const annahme = (id, r) => L({
 });
 export default [
   L({ kreis: k, city: 'Beverungen', district: 'Wehrden', site: 'wehrden', name: 'Abfallentsorgungsanlage Beverungen-Wehrden (Kleinanlieferstation)', operator: 'Kreis Höxter',
-    address: 'Kreisstraße 56 (zwischen Wehrden und Amelunxen), 37688 Beverungen', appointment: 'none', checked_at: '2026-12-16',
+    address: 'Kreisstraße 56 (zwischen Wehrden und Amelunxen), 37688 Beverungen', appointment: 'none', checked_at: '2026-12-18',
+    accepts: A({ restafval: 'aus Privathaushalten, gegen Entgelt', hout: 'gegen Entgelt', tuinafval: 'Ast- und Strauchschnitt, Garten- und Parkabfälle gegen Entgelt', puin: 'sortiert und unsortiert, gegen Entgelt',
+      metaal: 'kostenfrei', papier: 'kostenfrei', textiel: 'kostenfrei', frituurvet: 'Öli-Eimer im Tausch', elektrisch: 'kostenfrei', 'koel-vries': 'kostenfrei', piepschuim: 'nur sauberes, kostenfrei', kca: 'Kleinmengen bis 20 kg, kostenfrei', lampen: 'Energie- und Halogenleuchten' }),
+    accepts_source_url: src, none: ['access', 'payment', 'exceptions', 'holidays'],
+    verify: '[quelle] Entgelttabelle der Anlage (m_19414_dl) ist als PDF ohne lesbaren Text verlinkt; Preise nicht übernommen.',
     hours: H('fr 08:00-17:00; sa 08:00-13:00'),
     phone: '05273 35400', hazardous: true,
     limits: 'Je Abfallart max. 2 m³.',

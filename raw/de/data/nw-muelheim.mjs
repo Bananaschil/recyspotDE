@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Mülheim an der Ruhr: MEG runs one Wertstoffhof (Pilgerstraße 25).
 const src = 'https://www.mheg.de/fuer-privathaushalte/entsorgung/wertstoffhof/';
 export default [
@@ -18,15 +18,23 @@ export default [
       { item: 'Restabfälle', price: '€ 3,50 pro 100 l' },
       { item: 'Altreifen Pkw ohne Felge', price: '€ 8,00 pro Stück' },
       { item: 'Altreifen Pkw mit Felge', price: '€ 12,00 pro Stück' },
-      { item: 'Asbesthaltige Abfälle', price: '€ 34,00 pro 100 l' },
+      { item: 'Asbesthaltige Abfälle (staubdicht verpackt)', price: '€ 34,00 pro 100 l' },
+      { item: 'Bodenaushub / Grasnarbe / Styropor (Dämmplatten)', price: '€ 7,50 / € 8,50 / € 5,50 pro 100 l' },
+      { item: 'Dachpappe / Dämmmaterial (staubdicht verpackt)', price: '€ 23,00 / € 12,00 pro 100 l' },
+      { item: 'Flachglas (z. B. Autoscheiben)', price: '€ 3,00 pro Stück' },
+      { item: 'Gasflaschen (Propan/Butan u. a.; Acetylen € 165,00)', price: '€ 25,00 pro Stück' },
+      { item: 'Bahnschwellen', price: '€ 6,00 pro lfd. m' },
+      { item: 'Akten/Ordner', price: '€ 5,00 pro 10 Stück' },
+      { item: 'Nachtspeicheröfen (nicht staubdicht verpackt)', price: '€ 65,00 pro Stück' },
     ],
     fees_source_url: src,
     hazardous: true,
     phone: '0208 996600',
-    exceptions: X({ '2026-12-07': '13:00' }),
-    exceptions_source_url: 'https://www.mheg.de/geaenderte-oeffnungszeit-des-wertstoffhofs/',
+    payment: 'Bar oder EC-Karte', none: ['exceptions', 'holidays'], accepts_source_url: src,
+    accepts: A({ glas: 'kein Flachglas, kostenlos', textiel: 'kostenlos', batterijen: 'auch Bleibatterien und Lithium-Akkus, kostenlos', cd: 'ohne sensible Daten kostenlos', elektrisch: 'kostenlos, auch Vapes', 'koel-vries': 'kostenlos', tuinafval: 'kostenlos', boomstronken: 'Wurzeln und Baumstämme, kostenlos', metaal: 'kostenlos', papier: 'kostenlos', kca: 'kostenlos', altolie: 'kostenlos', 'grof-restafval': 'kostenlos', matrassen: 'kostenlos', tapijt: 'lose Teppiche kostenlos (keine Auslegeware)', cartridges: 'kostenlos',
+      hout: 'A I–A III € 1,50 pro 100 l', 'c-hout': 'A IV € 4,50 pro 100 l', asbest: 'staubdicht verpackt, € 34,00 pro 100 l', grond: '€ 7,50 pro 100 l', 'bouw-sloopafval': 'Baumischabfälle inkl. Gips € 12,00 pro 100 l', puin: 'sauber € 5,50 pro 100 l', gips: 'als Baumischabfall € 12,00 pro 100 l', dakleer: '€ 23,00 pro 100 l', mineralwolle: 'staubdicht verpackt, € 12,00 pro 100 l', vlakglas: '€ 3,00 pro Stück', gasflessen: '€ 25,00 pro Stück (Acetylen € 165,00)', restafval: '€ 3,50 pro 100 l', piepschuim: 'Dämmplatten € 5,50 pro 100 l', banden: 'Pkw € 8,00 ohne, € 12,00 mit Felge' }),
     notes: ['Mindestabrechnungsmenge bei Volumenpreisen: 100 Liter.', 'Schadstoffe (Farben, Lacke, Lösungsmittel, Altöl) kostenlos.'],
     source_url: src,
-    checked_at: '2026-12-08',
+    checked_at: '2026-12-18',
   }),
 ];

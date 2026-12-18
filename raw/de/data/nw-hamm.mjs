@@ -1,17 +1,37 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
+const pdf = 'https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/ASH/Recyclinghof_Flyer.pdf';
 const src = 'https://www.hamm.de/ash/oeffnungszeiten/kontakt/recyclinghof';
 const src2 = 'https://www.hamm.de/ash/oeffnungszeiten/kontakt/abfallsammelstelle-zentralhallen';
-const common = { kreis: '05915', city: 'Hamm', operator: 'Abfallwirtschafts- und Stadtreinigungsbetrieb Hamm (ASH)', appointment: 'none', phone: '02381 17-8282' };
+const common = { kreis: '05915', city: 'Hamm', operator: 'Abfallwirtschafts- und Stadtreinigungsbetrieb Hamm (ASH)', appointment: 'none', phone: '02381 17-8282', checked_at: '2026-12-18' };
 export default [
   L({ ...common, site: 'am-lausbach', district: 'Bockum-Hövel', name: 'Wertstoffhof Am Lausbach', address: 'Am Lausbach 4, 59075 Hamm',
     hours: H('mo-fr 08:30-17:00; sa 08:30-13:00'),
     hours_note: 'Gewerbliche Anlieferungen zur Verwiegung nur Mo-Fr 08:30-17:00 Uhr. Heiligabend und Silvester geschlossen.',
     access: 'Gebührenfreie Anlieferung nur für private Haushalte aus Hamm bei eigener Anlieferung und Vorlage von Ausweispapieren.',
     fees: [
-      { item: 'Grünabfälle, Metalle, Papier, Altglas, Verpackungen, Problemabfälle (außer Altöl), Elektrogeräte', price: 'kostenlos' },
-      { item: 'Alle übrigen Abfälle (u. a. Bau- und Renovierungsabfälle)', price: 'gebührenpflichtig; Kofferraummengen bis 100 kg pauschal, größere Mengen nach Gewicht' },
+      { item: 'Grünabfälle, Metalle, Altpapier, Altglas, Verkaufsverpackungen, Problemabfälle (außer Altöl), Elektrogeräte (Privathaushalte aus Hamm)', price: 'kostenlos' },
+      { item: 'Sperrmüll', price: '€ 10,00 pauschal pro Tag' },
+      { item: 'Hausmüll und andere brennbare Abfälle', price: 'Kofferraum bis 100 kg € 10,00; bei Verwiegung € 254,19 pro t' },
+      { item: 'Holz A I–A III', price: 'Kofferraum bis 100 kg € 10,00; bei Verwiegung € 40,00 pro t' },
+      { item: 'Gipskarton/Rigips', price: 'Kofferraum bis 100 kg € 10,00; bei Verwiegung € 160,00 pro t' },
+      { item: 'Asbestabfälle (reißfest verpackt)', price: 'Kofferraum bis 100 kg € 10,00; bei Verwiegung € 260,00 pro t' },
+      { item: 'Dämmmaterial (reißfest verpackt)', price: 'Kofferraum bis 100 kg € 10,00; bei Verwiegung € 510,00 pro t' },
+      { item: 'Boden/Bauschutt', price: 'Kofferraum bis 100 kg € 5,00; Pkw-Anhänger bis 750 kg € 10,00, darüber € 20,00' },
+      { item: 'Flachglas (max. 1 Pkw-Anhänger)', price: '€ 10,00 pauschal' },
+      { item: 'Altöl (max. 10 l)', price: '€ 0,40 pro Liter' },
+      { item: 'Altreifen (max. 4)', price: '€ 5,00 pro Stück' },
+      { item: 'Akten/Datenträger zur Vernichtung (1. Freitag im Monat)', price: 'Kofferraum bis 100 kg € 20,00; bei Verwiegung € 279,42 pro t' },
+      { item: 'Feuerlöscher', price: '€ 5,50 / € 7,50 / € 9,00 pro Stück (bis 2 kg / bis 9 kg / darüber)' },
+      { item: 'Gasflaschen (technische Gase)', price: '€ 65,00 pro Stück' },
+      { item: 'Anlieferungen aus anderen Städten', price: 'mindestens € 10,00' },
     ],
-    fees_source_url: src,
+    fees_source_url: pdf, fees_year: 2026, accepts_source_url: pdf,
+    accepts: A({ tuinafval: 'kostenlos (Hamm)', boomstronken: 'Wurzeln und Stämme kostenlos, gesondert abladen', metaal: 'kostenlos', papier: 'kostenlos', glas: 'Hohlglas, kostenlos', pmd: 'lose oder in transparenten Säcken, kostenlos', kca: 'kostenlos (außer Altöl)', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos',
+      'grof-restafval': '€ 10,00 pauschal pro Tag', restafval: 'Kofferraum bis 100 kg € 10,00', 'bouw-sloopafval': 'brennbar: Kofferraum bis 100 kg € 10,00', hout: 'A I–A III, Kofferraum € 10,00', gips: 'Kofferraum bis 100 kg € 10,00',
+      asbest: 'reißfest verpackt, Kofferraum bis 100 kg € 10,00', mineralwolle: 'reißfest verpackt, Kofferraum bis 100 kg € 10,00', puin: 'Kofferraum bis 100 kg € 5,00', grond: 'Kofferraum bis 100 kg € 5,00', vlakglas: '€ 10,00 pauschal',
+      altolie: 'max. 10 l, € 0,40 pro Liter', banden: 'max. 4, € 5,00 pro Stück', gasflessen: 'technische Gase € 65,00 pro Stück' }),
+    limits: 'Pauschalen gelten für Kofferraummengen bis 100 kg; größere Mengen werden verwogen. Altöl max. 10 l, Altreifen max. 4 Stück, Flachglas max. 1 Pkw-Anhänger.',
+    none: ['holidays'],
     payment: 'Kontaktlos per Karte oder Smartphone', hazardous: true,
     notes: ['Zwischenlager für Problemabfälle.', 'Altakten und Datenträger gegen Gebühr jeden ersten Freitag im Monat.'],
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: src,
@@ -20,7 +40,9 @@ export default [
     hours: H('mo-fr 08:30-16:00; sa 08:30-13:00'),
     hours_note: 'Zufahrt über den Hellweg. Heiligabend und Silvester geschlossen.',
     access: 'Für Bürgerinnen und Bürger aus Hamm.',
-    payment: 'Nur bar',
+    payment: 'Nur bar', hazardous: false,
+    accepts: A({ tuinafval: 'bis 1 m³ (größere Mengen zum Wertstoffhof)', papier: '', 'grof-restafval': '' }),
+    none: ['fees', 'limits', 'holidays'],
     notes: ['Nur Grünschnitt, Altpapier und Sperrmüll. Grünabfälle über 1 m³ bitte zum Wertstoffhof Am Lausbach.'],
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: src2,
     verify: '[quelle] Seite der Sammelstelle nennt Mo-Fr 08:30-16:00, Wertstoffhof-Seite Mo-Fr 10:30-17:00, Serviceportal (serviceportal.hamm.de, Einrichtung 146410) Mo-Fr 10:30-19:00, Sa 08:30-16:00.',

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Kreis Siegen-Wittgenstein (05970): no public Wertstoffhof. Private Höfe are included only where an official
 // Stadt/Gemeinde page refers residents to them for self-delivery (user decision, round 5). Hours/fees may come from the firm's own site.
 const KREUZTAL_SPERR = 'https://www.kreuztal.de/leben-in-kreuztal/klima-umwelt/umwelt/abfallentsorgung/sperrmuell/';
@@ -14,7 +14,7 @@ const FREUDENBERG_E = 'https://www.freudenberg-stadt.de/B%C3%BCrgerservice/Aktue
 const ERNDTEBRUECK = 'https://www.erndtebrueck.de/leben-in-erndtebrueck/abfallentsorgung/';
 const ERNDTEBRUECK_KAL = 'https://www.erndtebrueck.de/wp-content/uploads/2025/12/Abfuhrkalender-2026-Erndtebrueck-komplett.pdf';
 const BERLEBURG_E = 'https://www.bad-berleburg.de/Rathaus/B%C3%BCrgerservice/Formulare/Abfuhr-von-Elektronikger%C3%A4ten/';
-const common = { kreis: '05970', checked_at: '2026-12-16' };
+const common = { kreis: '05970', checked_at: '2026-12-18' };
 
 export default [
   L({ ...common,
@@ -33,6 +33,11 @@ export default [
     fees_source_url: 'https://lindenschmidt.de/leistungen/abfallentsorgung/wertstoffhof/',
     phone: '02732 888203',
     hazardous: true,
+    accepts: A({ 'grof-restafval': 'Kreuztal mit Sperrmüllschein kostenlos, sonst nach Gewicht', elektrisch: 'Kreuztal kostenlos, sonst kostenpflichtig', 'koel-vries': 'nur gereinigt', kca: 'Kreuztal und Hilchenbach kostenlos (Haushaltsmengen, Ausweis), sonst nach Gewicht und Art',
+      restafval: 'nach Gewicht', tuinafval: 'nach Gewicht', puin: 'sortenrein, nach Gewicht', 'bouw-sloopafval': 'nach Gewicht (teurer als sortenreiner Bauschutt)', hout: '', metaal: '', batterijen: '', lampen: 'Leuchtstoffröhren' }),
+    not_accepted: ['asbest', 'boomstronken'],
+    limits: 'Schadstoffe nur in haushaltsüblichen Mengen; keine dicken Baumstämme und Wurzeln.',
+    none: ['payment', 'exceptions', 'holidays'],
     notes: [
       `Die Stadt Kreuztal verweist für Sperrmüll-Selbstanlieferung und Elektroaltgeräte auf diesen Hof: ${KREUZTAL_SPERR} und ${KREUZTAL_E}`,
       'Privater Entsorgungsfachbetrieb; nimmt auch Altholz, Metallschrott, Bauschutt, Bau- und Abbruchabfälle, Grünschnitt, Batterien und Leuchtstoffröhren an.',
@@ -55,8 +60,12 @@ export default [
     ],
     fees_source_url: 'https://www.kurt-laukel.de/entsorgung/wertstoffhof/',
     payment: 'Bar oder EC-Karte',
-    limits: 'Bauschutt bis max. 2 Tonnen.',
+    limits: 'Bauschutt bis max. 2 Tonnen. Dämmmaterial reißfest in Folie oder Big Bags, Asbest nur in reißfesten Big Bags.',
     phone: '02732 6085',
+    accepts: A({ hout: 'A I–A III', 'c-hout': 'A IV', asbest: 'nur in reißfesten Big Bags', 'bouw-sloopafval': '', mineralwolle: 'in Folie oder Big Bags verpackt', tuinafval: '', elektrisch: 'Kreuztal kostenlos', 'grof-restafval': 'Kreuztal mit Berechtigungsschein kostenlos', puin: 'bis max. 2 t', papier: '', metaal: '' }),
+    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
+    exceptions_source_url: 'https://www.kurt-laukel.de/entsorgung/wertstoffhof/abfallsorten/',
+    none: ['holidays'],
     hours_note: 'Abweichende Zeiten an Feiertagen gibt der Betrieb gesondert bekannt.',
     notes: [
       `Die Stadt Kreuztal verweist für Sperrmüll-Selbstanlieferung und Elektroaltgeräte auf diesen Hof: ${KREUZTAL_SPERR} und ${KREUZTAL_E}`,
@@ -78,6 +87,8 @@ export default [
     fees_source_url: SIEGEN_SPERR,
     limits: 'Pro Gutschein max. 500 kg und nur eine Anfahrt.',
     phone: '0271 68190-130',
+    accepts: A({ 'grof-restafval': 'mit Gutschein der Stadt Siegen bis 500 kg kostenlos' }),
+    none: ['payment', 'exceptions', 'holidays'],
     notes: [
       `Die Stadt Siegen verweist für die Sperrmüll-Selbstanlieferung mit Gutschein auf diesen Hof: ${SIEGEN_SPERR}`,
       `Im Abfallkalender der Stadt als gewerblicher Wertstoffhof genannt (${SIEGEN_KAL}); das Abfall-ABC verweist für Holz, Baustellenabfälle u. a. auf die Wertstoffhöfe im Stadtgebiet (${SIEGEN_ABC}).`,
@@ -91,6 +102,7 @@ export default [
     hours: H('mo-fr 06:00-17:00; sa 09:00-13:00'),
     appointment: 'unknown',
     phone: '0271 317830-230',
+    none: ['accepts', 'fees', 'limits', 'payment', 'access', 'exceptions', 'holidays'],
     notes: [
       `Die Stadt Siegen nennt diesen Hof im Abfallkalender 2026 unter „Gewerbl. Wertstoffhöfe“: ${SIEGEN_KAL}; das Abfall-ABC verweist für Holz, Armaturen, Altreifen, Baustellenabfälle u. a. auf die Wertstoffhöfe im Stadtgebiet: ${SIEGEN_ABC}`,
       'Privater Betrieb; Annahme kostenpflichtig, Sperrmüll-Gutscheine der Stadt gelten laut Stadt nur im Wertstoffzentrum Siegerland (Haardter Berg).',
@@ -107,6 +119,8 @@ export default [
     fees: [{ item: 'Elektroaltgeräte aus Privathaushalten', price: 'kostenlos' }],
     fees_source_url: SIEGEN_E,
     phone: '0271 359510',
+    accepts: A({ elektrisch: 'aus Privathaushalten kostenlos', lampen: 'Energiesparlampen und Leuchtstoffröhren (laut Stadt Netphen)' }),
+    none: ['limits', 'payment', 'holidays'],
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.kg-electronics.de/',
     notes: [
@@ -129,6 +143,8 @@ export default [
     ],
     fees_source_url: 'https://freudenberger-containerdienst.de/index.php/about-us/',
     phone: '02734 2425',
+    accepts: A({ elektrisch: 'Elektrokleingeräte aus Freudenberg kostenlos', restafval: 'Müll, nach Gewicht', 'grof-restafval': 'Haushaltsauflösungen und Entrümpelung, nach Gewicht', 'bouw-sloopafval': 'nach Gewicht', puin: 'nach Gewicht', grond: 'Bodenaushub, nach Gewicht', hout: 'nach Gewicht', tuinafval: 'nach Gewicht', papier: 'nach Gewicht', metaal: 'nach Gewicht' }),
+    none: ['limits', 'payment', 'exceptions', 'holidays'],
     notes: [
       `Die Stadt Freudenberg verweist für die Abgabe von Elektrokleingeräten auf diese Sammelstelle: ${FREUDENBERG_E}`,
       'Privater Entsorgungsfachbetrieb; nimmt u. a. Müll, Haushaltsauflösungen, Bauschutt, Baumischabfall, Altholz, Gartenabfall, Papier/Pappe und Metalle an.',
@@ -147,6 +163,8 @@ export default [
     fees: [{ item: 'Elektroaltgeräte aus Privathaushalten', price: 'kostenlos' }],
     fees_source_url: ERNDTEBRUECK,
     phone: '02753 59590',
+    accepts: A({ elektrisch: 'aus Privathaushalten kostenlos', 'koel-vries': 'kostenlos', lampen: 'Leuchtstoffröhren und Energiesparlampen' }), not_accepted: ['grof-restafval'],
+    none: ['limits', 'payment', 'exceptions', 'holidays'],
     notes: [
       `Die Gemeinde Erndtebrück hat hier gemeinsam mit Bad Berleburg und Bad Laasphe die Sammelstelle für Elektroaltgeräte eingerichtet: ${ERNDTEBRUECK} (auch Abfuhrkalender ${ERNDTEBRUECK_KAL})`,
       `Die Stadt Bad Berleburg verweist für die Selbstanlieferung von Elektroaltgeräten ebenfalls hierher: ${BERLEBURG_E}`,
@@ -164,6 +182,8 @@ export default [
     fees: [{ item: 'Elektroaltgeräte (ohne Kühlgeräte)', price: 'kostenlos' }],
     fees_source_url: ERNDTEBRUECK,
     phone: '02759 207',
+    accepts: A({ elektrisch: 'kostenlos (ohne Kühlgeräte)' }), not_accepted: ['koel-vries'],
+    none: ['limits', 'payment', 'exceptions', 'holidays'],
     notes: [
       `Die Gemeinde Erndtebrück verweist für die kostenlose Abgabe von Elektrogeräten (ohne Kühlgeräte) auf diesen Hof: ${ERNDTEBRUECK} und Abfuhrkalender ${ERNDTEBRUECK_KAL}`,
       'Privater Entsorgungsbetrieb; nimmt laut Firma fast alle Abfälle in haushaltsüblicher Art und Menge an.',

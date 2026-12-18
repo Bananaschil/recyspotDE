@@ -1,31 +1,56 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 const src = 'https://awm.stadt-muenster.de/verwertung-entsorgung/sammlung-services/recyclinghoefe';
 const common = {
   kreis: '05515', city: 'Münster', operator: 'Abfallwirtschaftsbetriebe Münster (awm)', appointment: 'none',
   access: 'Für haushaltsübliche Mengen aus Privathaushalten. Anhänger, Fahrzeuge über 2 m Höhe oder 3,5 t sowie Gewerbe nur am Recyclinghof Coerde.',
   fees: [
-    { item: 'Wertstoffe, Elektrogeräte, Sperrgut, Problemabfälle, Gartenabfälle (bis 1 t pro Jahr), Möbelholz', price: 'kostenlos' },
-    { item: 'Restabfall, Autoreifen, Altöl ab dem 11. Liter', price: 'kostenpflichtig' },
+    { item: 'Wertstoffe, Elektrogeräte, Sperrgut, Problemabfälle, Möbelholz, Gartenabfälle (Münsteraner Haushalte bis 1 t pro Jahr)', price: 'kostenlos' },
+    { item: 'Restabfall', price: '€ 5,50 je angefangene 90 l; € 240 pro t in Coerde' },
+    { item: 'Altholz A I–A III', price: '€ 45 pro t' },
+    { item: 'Altholz A IV', price: '€ 110 pro t in Coerde; € 5 je Kofferraumladung Eulerstraße' },
+    { item: 'Bauschutt', price: '€ 50 pro t in Coerde; € 2 je angefangene 90 l Eulerstraße und Hiltrup' },
+    { item: 'Boden (Kleinmengen), nur Coerde', price: '€ 50 pro t' },
+    { item: 'Baustellenrestabfälle', price: '€ 230 pro t' },
+    { item: 'Asbestabfälle', price: '€ 340 pro t' },
+    { item: 'Mineralwolle', price: '€ 800 pro t' },
+    { item: 'Grünabfälle über 1 t pro Jahr', price: '€ 45 pro t' },
+    { item: 'Altreifen ohne Felge / mit Felge (Auto oder größer)', price: '€ 2,50 / € 12,50 pro Stück' },
+    { item: 'Mindestentgelt pro Anlieferung', price: '€ 5' },
   ],
   fees_source_url: src,
   payment: 'Nur bargeldlos (EC-/Debitkarte, Google Pay, Apple Pay)',
   hazardous: true,
   hours_note: 'An Heiligabend, Silvester, Rosenmontag und gesetzlichen Feiertagen geschlossen.',
-  exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }), exceptions_source_url: src,
-  source_url: src,
+  exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-02-08': 0 }), exceptions_source_url: src,
+  source_url: src, accepts_source_url: src, phone: '0251 605253', holidays: 'closed', checked_at: '2026-12-18',
+  limits: 'Haushaltsübliche Mengen; Pkw ohne Anhänger, Fahrzeuge max. 2 m hoch und 3,5 t (außer Coerde). Altöl max. 10 l kostenlos, Leuchtstoffröhren max. 15 Stück.',
+  accepts: A(base0()),
+  not_accepted: ['puin', 'bouw-sloopafval', 'asbest', 'mineralwolle', 'c-hout', 'vlakglas', 'grond'],
 };
+function base0() { return {
+  textiel: 'kostenlos', banden: 'Fahrrad-/Motorradreifen ohne Felge kostenlos; Autoreifen € 2,50 ohne, € 12,50 mit Felge', cd: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos',
+  tuinafval: 'Münsteraner Haushalte bis 1 t pro Jahr kostenlos, darüber € 45 pro t', glas: 'kostenlos', 'harde-kunststof': 'kostenlos', hout: 'Möbelholz aus dem Innenbereich, kostenlos', metaal: 'kostenlos', papier: 'kostenlos',
+  kca: 'kostenlos', batterijen: 'kostenlos', lampen: 'max. 15 Leuchtstoffröhren', altolie: 'nur in Gebinden, bis 10 l kostenlos', frituurvet: 'in Behältern', 'grof-restafval': 'kostenlos', piepschuim: 'kostenlos', cartridges: 'kostenlos', pmd: 'kostenlos', kurk: 'kostenlos',
+  restafval: '€ 5,50 je angefangene 90 l',
+}; }
+const noProblem = ['kca', 'batterijen', 'lampen', 'altolie', 'frituurvet', 'elektrisch', 'koel-vries'];
 const fortnight = 'Zusätzlich 14-täglich freitags 12-19 Uhr; Termine in der Suchmaske der awm-Seite.';
 export default [
   L({ ...common, site: 'eulerstrasse', name: 'Recyclinghof Eulerstraße', address: 'Eulerstraße 8, 48155 Münster', hours: H('mo-fr 08:30-19:00; sa 09:30-19:00'),
+    accepts: A({ ...base0(), vlakglas: 'kostenlos (kleine Mengen)', puin: 'eine Kofferraumladung, € 2 je angefangene 90 l', 'c-hout': 'eine Kofferraumladung, € 5' }), not_accepted: ['bouw-sloopafval', 'asbest', 'mineralwolle', 'grond'],
     notes: ['Bauschutt und A4-Holz (je eine Pkw-Kofferraumladung) kostenpflichtig; Flachglas und Datenschutzpapier.'] }),
   L({ ...common, site: 'coerde', district: 'Coerde', name: 'Recyclinghof Coerde (REZ)', address: 'Zum Heidehof 80, 48157 Münster', hours: H('mo-fr 08:00-19:00; sa 09:30-19:00'),
     access: 'Privathaushalte und Gewerbe; auch Anlieferung mit Anhänger und größeren Fahrzeugen.',
+    accepts: A({ ...base0(), restafval: '€ 240 pro t', vlakglas: 'kostenlos', puin: '€ 50 pro t', 'bouw-sloopafval': 'Baustellenrestabfälle € 230 pro t', 'c-hout': '€ 110 pro t', asbest: '€ 340 pro t', mineralwolle: '€ 800 pro t', grond: 'Kleinmengen € 50 pro t', boomstronken: 'Stammholz und Baumwurzeln' }), not_accepted: [],
+    limits: 'Altöl max. 10 l kostenlos, Leuchtstoffröhren max. 15 Stück.',
     notes: ['Bauschutt, Bau- und Renovierungsabfälle, A4-Holz, Mineralwolle, Asbest und Nachtspeicheröfen kostenpflichtig nur hier.', 'Große Mengen Gartenabfälle, Stammholz und Baumwurzeln nur hier.'] }),
   L({ ...common, site: 'st-mauritz', district: 'St. Mauritz', name: 'Recyclinghof St. Mauritz', address: 'Pleistermühlenweg 118, 48157 Münster', hours: H('mo 12:00-19:00') }),
   L({ ...common, site: 'hiltrup', district: 'Hiltrup', name: 'Recyclinghof Hiltrup', address: 'Glasuritstraße 1a, 48165 Münster', hours: H('mo 12:00-19:00; mi 08:30-13:00; fr 12:00-19:00'),
+    accepts: A({ ...base0(), puin: 'eine Kofferraumladung, € 2 je angefangene 90 l' }), not_accepted: ['bouw-sloopafval', 'asbest', 'mineralwolle', 'c-hout', 'vlakglas', 'grond'],
     notes: ['Bauschutt (eine Pkw-Kofferraumladung) kostenpflichtig.'] }),
   L({ ...common, site: 'roxel', district: 'Roxel', name: 'Recyclinghof Roxel', address: 'Nottulner Landweg 66, 48161 Münster', hours: H('mo,do 12:00-19:00') }),
   L({ ...common, site: 'kinderhaus', district: 'Kinderhaus', name: 'Recyclinghof Kinderhaus', address: 'von-Humboldt-Straße 50, 48159 Münster', hours: H('di 12:00-19:00; do 08:30-13:00'), hazardous: false,
+    accepts: A(Object.fromEntries(Object.entries(base0()).filter(([k]) => !noProblem.includes(k)))), not_accepted: [...noProblem, 'puin', 'bouw-sloopafval', 'asbest', 'mineralwolle', 'c-hout', 'vlakglas', 'grond'],
     notes: ['Keine Annahme von Problemabfällen, Elektrogeräten, Leuchtstoffröhren und Speiseöl.'] }),
   L({ ...common, site: 'gievenbeck', district: 'Gievenbeck', name: 'Recyclinghof Gievenbeck', address: 'Bernings Kotten 9, 48161 Münster', hours: H('di,do 12:00-19:00') }),
   L({ ...common, site: 'handorf', district: 'Handorf', name: 'Recyclinghof Handorf', address: 'Lützowstraße 120, 48157 Münster', hours: H('di 12:00-19:00'), notes: [fortnight] }),

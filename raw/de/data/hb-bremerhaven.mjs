@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Bremerhaven: Entsorgungsbetriebe Bremerhaven (EBB) is the authority; the BEG runs the only Wertstoffhof ("Containerplatz") at the Müll-Heiz-Kraftwerk.
 // Deponie Grauer Wall and Richard Bauer (Weißenstein 2) take only Gartenabfall -> not in scope.
 const page = 'https://beg-bhv.de/privatpersonen/abfall/wertstoffhof';
@@ -21,6 +21,11 @@ export default [
     fees_source_url: page,
     limits: 'Bis eine Kofferraumladung. Größere Mengen, Anhänger und Gewerbeabfälle: Bedingungen an der Waage des Müll-Heiz-Kraftwerks erfragen.',
     phone: '0471 186-560',
+    accepts: A({ restafval: 'Bremerhaven: € 5,00 pauschal bis 1 m³; Landkreis Cuxhaven: € 10,00 bis 0,5 m³', 'grof-restafval': 'kostenlos, vorher anmelden', pmd: 'Gelbe Säcke, kostenlos', papier: 'kostenlos', elektrisch: 'kostenlos', lampen: 'kostenlos', batterijen: 'Haushaltsbatterien, kostenlos', cd: 'kostenlos', metaal: 'Schrott, kostenlos' }),
+    accepts_source_url: page,
+    not_accepted: ['kca', 'banden'], hazardous: false,
+    none: ['payment', 'exceptions', 'holidays'],
+    checked_at: '2026-12-18',
     notes: ['Keine Schadstoffe (Schadstoffmobil), keine Flüssigkeiten, keine Altreifen.'],
     source_url: 'https://beg-bhv.de/kontakt',
   }),
