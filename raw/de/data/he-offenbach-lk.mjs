@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Offenbach (06438). The 13 Städte/Gemeinden run their own Wertstoffhöfe (some via DLB AöR, Stadtwerke, ALEG/KBL).
 const xmas = X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 });
 const dlbDr = 'https://dlb-aoer.de/dreieich/abfall/wertstoffhof/';
@@ -16,6 +16,9 @@ export default [
     access: 'Für Dietzenbacher Bürgerinnen und Bürger sowie Gewerbetreibende mit Anschluss an die öffentliche Abfallentsorgung (Gewerbe nur haushaltsübliche Mengen).',
     limits: 'Altmetall, Altholz, Bauschutt und Bodenbeläge je max. 300 l pro Woche; Grünabfall max. 1 m³ pro Woche (Äste bis 15 cm Durchmesser).',
     notes: ['Annahme u. a. von Altglas, Altkleidern, Altpapier, Kork, gelben Säcken, Batterien, Lampen und Elektrogeräten (auch Großgeräte).', 'Keine Tapeten, kein behandeltes Außenholz, keine gewerblichen Transportverpackungen.'],
+    accepts: A({ glas: 'haushaltsübliche Mengen', textiel: '', metaal: 'max. 300 l pro Woche', papier: 'haushaltsübliche Mengen', hout: 'max. 300 l pro Woche (kein Außenholz)', puin: 'max. 300 l pro Woche',
+      tapijt: 'Bodenbeläge max. 300 l pro Woche', kurk: '', pmd: '', batterijen: '', lampen: '', elektrisch: 'haushaltsübliche Mengen', 'koel-vries': '', tuinafval: 'Äste max. 15 cm Durchmesser' }),
+    not_accepted: ['c-hout', 'boomstronken', 'grond'], none: ['fees', 'payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://www.dietzenbach.de/Wirtschaft-Stadtentwicklung/Umwelt-Klima/Abfallentsorgung/Sammelstellen/Wert-Altstoffannahme/',
   }),
   L({
@@ -30,6 +33,8 @@ export default [
       { item: 'Reifen', price: '4,00 € / Stück' }, { item: 'Bauschutt bis 100 l', price: 'kostenlos' }, { item: 'Müllsack für Restmüll', price: '4,70 € / Sack' }],
     fees_source_url: dlbDr,
     notes: ['Annahme u. a. von Altglas, Altpapier, gelben Säcken, Metall, Kork, Elektrogeräten, Batterien, Tonern, Lampen, unbelastetem Holz.', 'Keine Gasflaschen, kein belastetes Holz, keine Farben/Schadstoffe.'],
+    accepts: A({ elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', puin: 'kostenlos bis 100 l', batterijen: '', cd: '', cartridges: '', lampen: '', banden: '4,00 € pro Stück (max. 4)', hout: '(unbelastet)', glas: '', papier: '', pmd: '', metaal: '', kurk: '', 'grof-restafval': 'haushaltsübliche Mengen bis 0,5 m³ kostenlos (1x pro Woche), darüber 5,00 € / m³', restafval: '4,70 € je Müllsack' }),
+    not_accepted: ['gasflessen', 'c-hout', 'kca'], hazardous: false, holidays: 'closed', none: ['payment'], checked_at: '2026-12-18',
     source_url: dlbDr,
   }),
   L({
@@ -49,6 +54,8 @@ export default [
     ],
     fees_source_url: dlbNi,
     notes: ['Annahme u. a. von Wertstoffen, Elektrogeräten, Bauschutt (100 l), Batterien, Lampen, unbelastetem Holz, Sperrmüll und Grünschnitt.', 'Keine Gasflaschen, kein belastetes Holz, keine Farben/Schadstoffe.'],
+    accepts: A({ elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', puin: 'kostenlos bis 100 l', batterijen: '', cd: '', cartridges: '', lampen: '', banden: '4,00 € pro Stück (max. 4)', hout: '(unbelastet)', glas: '', papier: '', pmd: '', metaal: '', kurk: '', 'grof-restafval': 'eine Kofferraumladung 1x pro Woche kostenlos, sonst 5 € bis 30 € je Ladung', tuinafval: 'bis 0,5 m³ kostenlos, darüber 15 € pro m³' }),
+    not_accepted: ['gasflessen', 'c-hout', 'kca'], hazardous: false, holidays: 'closed', none: ['payment'], checked_at: '2026-12-18',
     source_url: dlbNi,
   }),
   L({
@@ -59,6 +66,7 @@ export default [
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.heusenstamm.de/de/buerger-und-stadt/rathaus-und-service/wertstoffhof',
     notes: ['Annahme u. a. von Metallen, Papier/Kartonagen, Elektroschrott, Leuchtstoffröhren (max. 5), Tonern, Energiesparlampen und einer Auto-/Motorradbatterie.'],
+    accepts: A({ metaal: '', papier: '', elektrisch: '', lampen: 'max. 5 Leuchtstoffröhren', cartridges: '', batterijen: 'eine Auto-/Motorradbatterie' }), holidays: 'closed', none: ['payment', 'fees', 'limits', 'access'], checked_at: '2026-12-18',
     source_url: 'https://www.heusenstamm.de/de/buerger-und-stadt/rathaus-und-service/wertstoffhof',
   }),
   L({
@@ -66,10 +74,16 @@ export default [
     operator: 'Kommunale Betriebe Langen (KBL)', address: 'Darmstädter Straße 70, 63225 Langen', phone: '06103 595-471',
     hours: H('di,do,fr 08:00-17:00; sa 08:00-14:00'), appointment: 'none',
     access: 'Nur für Langener Bürger; Personalausweis mitbringen (Kontrollen).',
-    fees: [{ item: 'Private Selbstanlieferung bis eine Kofferraumgröße (ca. 300 l) pro Tag', price: 'kostenlos' },
-      { item: 'Altholz A I bis A III über 300 l', price: '2,00 € / 100 l' }, { item: 'Sperrmüll über 300 l', price: '5,00 € / 100 l' },
-      { item: 'Altholz A IV', price: '4,00 € / 100 l' }],
     fees_source_url: 'https://www.langen.de/de/wertstoffhof.html',
+    fees: [{ item: 'Private Selbstanlieferung bis eine Kofferraumgröße (ca. 300 l) pro Tag', price: 'kostenlos' },
+      { item: 'Altglas, Altmetall, Altpapier, Autobatterie (1 Stück), CDs, Elektrogeräte, Bildschirme, Kork, Kühlschränke, Leuchtstoffröhren (bis 10), PU-Dosen, Gelber Sack', price: 'kostenlos' },
+      { item: 'Altholz A I bis A III über 300 l', price: '2,00 € / 100 l' }, { item: 'Grünabfälle über 300 l', price: '1,50 € / 100 l' }, { item: 'Sperrmüll über 300 l', price: '5,00 € / 100 l' },
+      { item: 'Altholz A IV', price: '4,00 € / 100 l' }, { item: 'Bauschutt', price: '4,50 € / 100 l' }, { item: 'Baustellenabfälle', price: '5,00 € / 100 l' }, { item: 'Restmüll', price: '5,00 € / 100 l' },
+      { item: 'Lkw-Reifen / Pkw-Reifen', price: '20,00 € / 4,00 € pro Stück' }],
+    accepts: A({ glas: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', batterijen: 'kostenlos (eine Autobatterie)', cd: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', kurk: 'kostenlos', lampen: 'kostenlos (bis 10 Stück)', pmd: 'kostenlos',
+      hout: 'bis 300 l kostenlos, darüber 2,00 € / 100 l', tuinafval: 'bis 300 l kostenlos, darüber 1,50 € / 100 l', 'grof-restafval': 'bis 300 l kostenlos, darüber 5,00 € / 100 l', 'c-hout': '4,00 € / 100 l', puin: '4,50 € / 100 l',
+      'bouw-sloopafval': '5,00 € / 100 l', restafval: '5,00 € / 100 l', banden: 'Pkw 4,00 €, Lkw 20,00 € pro Stück' }),
+    limits: 'Eine Kofferraumgröße (ca. 300 l) pro Tag kostenfrei; Leuchtstoffröhren bis 10 Stück.', none: ['payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://www.langen.de/de/leistung-detail/leistung/31/wertstoffhof.html',
   }),
   L({
@@ -89,6 +103,8 @@ export default [
       { item: 'Altglas, Lampen, Altmetall, Kork, gelber Sack u. a.', price: 'kostenlos' }],
     fees_source_url: 'https://www.muehlheim.de/leben-wohnen/wohnen-bauen/entsorgung-stadtreinigung/wertstoffhof/',
     lat: 50.12963105, lng: 8.818901286276695,
+    accepts: A({ puin: '7,10 € je 0,1 m³ (max. 0,5 m³ pro Haushalt und Woche)', 'bouw-sloopafval': '7,10 € je 0,1 m³ (max. 0,5 m³)', tuinafval: 'bis 1 m³ kostenlos, darüber 6,45 € pro m³', glas: 'kostenlos', lampen: 'kostenlos', metaal: 'kostenlos', kurk: 'kostenlos', pmd: 'kostenlos', cartridges: '' }),
+    limits: 'Bauschutt max. 0,5 m³ pro Haushalt und Woche.', none: ['payment', 'holidays'],
     source_url: 'https://www.muehlheim.de/medien/medien-leben-wohnen/wohnen-bauen/pdf/abfallfibel-2026.pdf',
     exceptions: X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.muehlheim.de/rathaus-politik/aktuelles/aktuelle-meldungen/2026/quartal-iv/uebersicht-ueber-die-oeffnungszeiten-der-stadtverwaltung-und-ihrer-aussenstellen-ueber-den-jahreswechsel/',
@@ -110,6 +126,10 @@ export default [
       { item: 'Pkw-Altreifen (max. 4)', price: '14,48 € pro Stück' }, { item: 'Feuerlöscher (max. 2)', price: '9,83 € pro Stück' },
     ],
     fees_source_url: rodgau,
+    accepts: A({ vlakglas: 'kostenlos', textiel: 'kostenlos', frituurvet: 'kostenlos (nur in Plastikbehältern bis 3 l)', papier: 'kostenlos (max. 0,25 m³ pro Woche)', batterijen: 'kostenlos (Kfz-Batterien max. 1 Stück)',
+      puin: 'kostenlos (max. 100 l pro Woche, unbehandelt)', elektrisch: 'kostenlos', folie: 'kostenlos', cd: 'kostenlos', lampen: 'kostenlos', kurk: 'kostenlos', pmd: 'kostenlos', piepschuim: 'kostenlos (Verpackungsstyropor)', cartridges: 'kostenlos',
+      'harde-kunststof': 'kostenlos (nur bestimmte Kunststoffprodukte)', luiers: 'kostenlos', metaal: 'kostenlos', 'koel-vries': 'kostenlos', hout: 'kostenlos (nur unbelastetes Möbelinnenholz)', 'c-hout': '55,17 € pro 0,5 m³',
+      'grof-restafval': '38,58 € pro 0,5 m³', gips: '32,16 € pro 0,5 m³', banden: '14,48 € pro Stück (max. 4)' }), none: ['payment', 'phone', 'holidays'], checked_at: '2026-12-18',
     source_url: rodgau,
   }),
   L({
@@ -118,6 +138,7 @@ export default [
     hours: H('mo,di 07:00-12:00,13:00-15:45; mi 09:00-12:00,13:00-18:00; do 07:00-12:00,13:00-15:30; fr 07:00-11:45'), appointment: 'none',
     hours_note: 'Während der Gartenmüllabfuhrsaison zusätzlich samstags 9:00-14:00 Uhr.',
     notes: ['Laut Abfall-ABC der Stadt (https://www.obertshausen.de/de/service/abfall/abfall-richtig-entsorgen) nimmt der Bauhof u. a. Aluminium, Batterien, Bauschutt/Baustoffe bis 0,5 m³, Elektrogeräte, Leuchtstoffröhren, Metalle/Schrott, Kunststoff, Styropor und Naturkorken an.'],
+    accepts: A({ metaal: '', batterijen: '', puin: 'bis 0,5 m³', elektrisch: '', lampen: '', 'harde-kunststof': '', piepschuim: '', kurk: '' }), accepts_source_url: 'https://www.obertshausen.de/de/service/abfall/abfall-richtig-entsorgen',
     source_url: 'https://www.obertshausen.de/de/service/staedtische-einrichtungen/bauhof',
     checked_at: '2026-12-18',
   }),
@@ -133,6 +154,9 @@ export default [
       { item: 'Bauschutt (privatwirtschaftlich, ESO)', price: '12,00 € pro 100 l' }, { item: 'Baumischabfall (privatwirtschaftlich, ESO)', price: '20,00 € pro 100 l' },
       { item: 'Altreifen mit / ohne Felgen', price: '9,50 € / 6,00 € pro Stück' }],
     fees_source_url: roeder,
+    accepts: A({ tuinafval: 'bis 3 m³ kostenlos, darüber 10,00 € je m³', glas: 'kostenlos', pmd: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', batterijen: 'kostenlos', lampen: 'kostenlos', elektrisch: 'kostenlos', cartridges: 'kostenlos', cd: 'kostenlos',
+      puin: '12,00 € pro 100 l (ESO)', 'bouw-sloopafval': '20,00 € pro 100 l (ESO)', banden: '9,50 € / 6,00 € pro Stück (mit / ohne Felge, max. 4)' }),
+    not_accepted: ['c-hout', 'mineralwolle', 'restafval', 'grof-restafval', 'grond'], phone: '06074 911-811', none: ['payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: roeder,
   }),
   L({
@@ -145,6 +169,8 @@ export default [
       { item: 'Gartenabfälle bis 2 Säcke (100 l) pro Tag', price: 'kostenlos' }, { item: 'Gartenabfälle bis 0,5 m³ / 0,5-1 m³', price: '2,50 € / 5,00 €' },
       { item: 'Elektrogeräte, Altpapier, Altmetall, Batterien, Flachglas', price: 'kostenlos' }],
     fees_source_url: selig,
+    accepts: A({ puin: 'bis 0,5 m³ 4,00 €, bis 1 m³ 8,00 €', tuinafval: 'bis 2 Säcke (100 l) pro Tag kostenlos; bis 0,5 m³ 2,50 €, bis 1 m³ 5,00 €', 'koel-vries': 'kostenlos (nur Privathaushalte)', elektrisch: 'kostenlos',
+      papier: 'kostenlos', metaal: 'kostenlos', batterijen: 'kostenlos', vlakglas: 'kostenlos' }), not_accepted: ['bouw-sloopafval'], none: ['payment', 'phone', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: selig,
   }),
   // --- Round 4 ---
@@ -157,6 +183,7 @@ export default [
       { item: 'Elektroaltgeräte (auch Großgeräte), Altbatterien', price: 'kostenlos' },
       { item: 'Weitere Abfallarten (u. a. Flachglas)', price: 'kostenpflichtig, Preise beim Betreiber' }],
     fees_source_url: 'https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfall-und-wertstoffannahme',
+    accepts: A({ papier: 'kostenlos', metaal: 'kostenlos', elektrisch: 'kostenlos (auch Großgeräte)', batterijen: 'kostenlos', vlakglas: 'kostenpflichtig' }),
     source_url: 'https://www.mainhausen.de/bauen-umwelt-abfall/abfallwirtschaft/abfall-und-wertstoffannahme',
   }),
   ...[
@@ -170,6 +197,7 @@ export default [
       { item: 'Bauschutt bis 2 Eimer à 10 l', price: 'kostenlos' },
       { item: 'Bauschutt Pkw-Kofferraum / Kombi-Kofferraum', price: '3,00 € / 6,00 €' }],
     fees_source_url: 'https://www.hainburg.de/rathaus-politik/aktuelles/pressemitteilungen/muellabfuhrzweckverband-informiert/mzv-flyer-hainburg-2024.pdf?cid=2sd',
+    accepts: A({ elektrisch: 'kostenlos (auch Haushaltsgroßgeräte)', lampen: 'kostenlos', puin: 'bis 2 Eimer à 10 l kostenlos; Pkw-Kofferraum 3,00 €, Kombi-Kofferraum 6,00 €' }),
     source_url: 'https://www.hainburg.de/rathaus-politik/aktuelles/pressemitteilungen/muellabfuhrzweckverband-informiert/mzv-flyer-hainburg-2024.pdf?cid=2sd',
     verify: '[quelle] Einzige Quelle ist der MZV-Flyer 2024 (Text teils unleserlich); hainburg.de bietet weiterhin nur Flyer und Abfuhrkalender 2024, nichts Neueres.', checked_at: '2026-12-18',
   })),

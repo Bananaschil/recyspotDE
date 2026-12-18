@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Landkreis Kassel (06633). Abfallentsorgung Kreis Kassel (Eigenbetrieb des Landkreises) runs Recyclinghöfe at the
 // Entsorgungszentren Hofgeismar and Lohfelden. Biokompostierung Fuldatal takes only green/bio waste (out of scope).
 const src = 'https://www.abfall-kreis-kassel.de/private-haushalte/annahmestellen';
@@ -14,6 +14,8 @@ const common = {
   fees_source_url: src,
   payment: 'Bar, EC-, Debit- und Kreditkarte; keine 200-€- und 500-€-Scheine.',
   hazardous: true,
+  accepts: A({ 'grof-restafval': 'kostenlos', elektrisch: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', restafval: 'kostenpflichtig, bis 3 m³ pauschal', tuinafval: 'kostenpflichtig, bis 3 m³ pauschal', 'bouw-sloopafval': 'kostenpflichtig, bis 3 m³ pauschal' }),
+  limits: 'Kostenpflichtige Abfälle bis 3 m³ pauschal, darüber nach Gewicht.', none: ['phone', 'access', 'holidays', 'exceptions'], checked_at: '2026-12-18',
 };
 export default [
   L({ ...common, city: 'Hofgeismar', site: 'kirschenplantage', name: 'Recyclinghof Entsorgungszentrum Hofgeismar', address: 'Kirschenplantage 1, 34369 Hofgeismar',

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Kassel, documenta-Stadt (06611). Die Stadtreiniger Kassel run two Recyclinghöfe.
 const src = 'https://www.stadtreiniger.de/dienstleistungen/inhaltsseiten/recyclinghoefe.php';
 const common = {
@@ -15,6 +15,11 @@ const common = {
     { item: 'Dämmmaterial (staubdicht verpackt)', price: '86,00 € pro m³' },
   ],
   fees_source_url: src,
+  accepts: A({ glas: 'kostenlos', textiel: 'kostenlos (in Säcken)', papier: 'kostenlos', batterijen: 'kostenlos (auch Autobatterien)', tuinafval: 'kostenlos', tapijt: 'kostenlos', cd: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos',
+    vlakglas: 'kostenlos (aus Schränken, Möbeln)', folie: 'kostenlos (sauber, transparent)', 'harde-kunststof': 'kostenlos', kurk: 'kostenlos', lampen: 'kostenlos', metaal: 'kostenlos (kein Kfz-Schrott)', 'grof-restafval': 'kostenlos',
+    frituurvet: 'kostenlos (in Plastikflaschen oder Kanistern)', piepschuim: 'kostenlos (rein, weiß, sauber)', banden: '5,00 € pro Pkw-Reifen', puin: '1,10 € je 10 l; 110,00 € pro m³', 'bouw-sloopafval': '8,00 € bis 100 l; 86,00 € pro m³', restafval: '8,00 € bis 100 l',
+    asbest: '15,00 € bis 50 l (staubdicht verpackt)', mineralwolle: '86,00 € pro m³ (staubdicht verpackt)' }),
+  none: ['limits', 'holidays'], checked_at: '2026-12-18',
 };
 export default [
   L({

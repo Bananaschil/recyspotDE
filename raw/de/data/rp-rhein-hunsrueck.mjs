@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Rhein-Hunsrück Entsorgung AöR (RHE): one Wertstoffhof at the Kreismülldeponie Kirchberg (Weitersheck).
 const SRC = 'https://www.rh-entsorgung.de/wertstoffhof';
 export default [
@@ -20,6 +20,9 @@ export default [
       'Keine Sonderabfälle; diese nur am Sonderabfallsammelfahrzeug.',
       'Über Weihnachten, Silvester und am 02.01.2027 geschlossen.',
     ],
-    phone: '06763 3020-0', source_url: SRC, checked_at: '2026-12-16',
+    accepts: A({ hout: 'Mindestgebühr 4,00 €', 'c-hout': 'Mindestgebühr 7,00 €', metaal: '', 'bouw-sloopafval': 'Mindestgebühr 7,00 €', papier: '', glas: '', vlakglas: '', folie: '', restafval: 'Mindestgebühr 7,00 €', 'grof-restafval': 'Mindestgebühr 7,00 €',
+      puin: 'Mindestgebühr 4,00 € (unbelastet)', asbest: 'kostenpflichtig', mineralwolle: 'kostenpflichtig', elektrisch: '', lampen: '', cd: 'kostenlos', kurk: 'kostenlos', batterijen: 'kostenlos' }),
+    not_accepted: ['kca'],
+    phone: '06763 3020-0', source_url: SRC, checked_at: '2026-12-18',
   }),
 ];

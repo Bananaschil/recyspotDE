@@ -1,4 +1,4 @@
-import { H, L, R, X } from '../lib.mjs';
+import { H, L, R, X, A } from '../lib.mjs';
 // Landkreis Waldeck-Frankenberg (06635). The Fachdienst Abfallwirtschaft of the Landkreis runs three Entsorgungsanlagen
 // that take deliveries (incl. private Kleinmengen, see Gebührenkurzübersicht). The Kreis pages give no street addresses
 // (contact box only has phone/mail); Flechtdorf's address is on the Kreis Nachtspeicheröfen page, the Bad Wildungen street
@@ -13,7 +13,9 @@ const fees = [
   { item: 'Altholz/Bauholz (A IV)', price: '225,00 €/t' },
   { item: 'Mineralwolle', price: '400,00 €/t' },
 ];
-const W = (o) => L({ kreis: '06635', operator: op, appointment: 'none', fees, fees_source_url: B + 'gebuehrenkurzuebersicht.pdf?cid=oxu',
+const kreisAcc = { restafval: '20,00 € bis 100 kg je Anlieferung; sonst 225,00 € pro t', 'grof-restafval': '225,00 € pro t', tuinafval: 'Privat bis 250 kg kostenfrei (einmal täglich)', boomstronken: 'kostenfrei (erdfrei)',
+  papier: 'kostenfrei', elektrisch: 'kostenfrei', puin: '50,00 € pro t', hout: '70,00 € pro t (A I-A III)', 'c-hout': '225,00 € pro t', 'bouw-sloopafval': '225,00 € pro t', asbest: '250,00 € pro t (Asbestzement)', mineralwolle: '400,00 € pro t', kca: 'Kleinmengen aus Privathaushalten kostenfrei' };
+const W = (o) => L({ accepts: A(kreisAcc), none: ['payment', 'limits', 'access', 'holidays'], kreis: '06635', operator: op, appointment: 'none', fees, fees_source_url: B + 'gebuehrenkurzuebersicht.pdf?cid=oxu',
   hours_note: 'Letzte Annahme 15 Minuten vor Schließung. Sonderöffnungen/Schließtage im Kalender auf der Kreisseite.', phone: '05631 954 1746', ...o });
 // Kreis calendar "Sonderöffnung Geismar und Flechtdorf" (Saturdays 08-12) and short days 24.12./31.12.2026.
 const satBoth = ['2026-01-03', '2026-03-28', '2026-04-11', '2026-05-02', '2026-05-16', '2026-05-30', '2026-06-06', '2026-08-22', '2026-12-19', '2027-01-02'];
@@ -35,7 +37,7 @@ export default [
     hours_note: 'Angegeben sind die Öffnungszeiten Oktober bis März. ' + satNote,
     source_url: B + 'muellumladestation-geismar/', checked_at: '2026-12-18',
     verify: '[saison] Kreisseite nennt nur die Öffnungszeiten Oktober bis März, Sommerzeiten fehlen; zudem keine Straßenadresse auf einer offiziellen Seite.' }),
-  W({ city: 'Bad Wildungen', site: 'umladestation-bad-wildungen', name: 'Müllumladestation Bad Wildungen',
+  W({ city: 'Bad Wildungen', site: 'umladestation-bad-wildungen', name: 'Müllumladestation Bad Wildungen', accepts: A(Object.fromEntries(Object.entries(kreisAcc).filter(([k]) => !['tuinafval', 'boomstronken', 'puin'].includes(k)))), not_accepted: ['tuinafval', 'boomstronken', 'puin'],
     address: 'Giflitzer Straße, Bad Wildungen', address_source_url: 'https://www.bad-wildungen.de/wertstoffhof-bad-wildungen/',
     hours: H('mo-do 08:00-12:30,13:30-16:00; fr 08:00-13:30'),
     notes: ['Keine Annahme von Bioabfällen, Baum- und Astschnitt sowie Bauschutt.'],
@@ -43,7 +45,7 @@ export default [
     verify: '[quelle] Keine Hausnummer auf einer offiziellen Seite; Straße (Giflitzer Straße) nur auf der Wertstoffhof-Seite der Stadt Bad Wildungen.' }),
   // --- Round 4 ---
   L({
-    kreis: '06635', city: 'Diemelstadt', district: 'Rhoden', site: 'am-rhoder-bach', name: 'Müllannahmestation Rhoden',
+    kreis: '06635', city: 'Diemelstadt', district: 'Rhoden', site: 'am-rhoder-bach', name: 'Müllannahmestation Rhoden', accepts: A({ tuinafval: '', puin: '', metaal: '' }),
     operator: 'Stadt Diemelstadt', address: 'Am Rhoder Bach 1, 34474 Diemelstadt', phone: '+49 5694 1295',
     hours: H('sa 09:00-10:45'), appointment: 'none',
     hours_note: 'Zunächst nur samstags geöffnet.',
@@ -69,6 +71,8 @@ export default [
       'Annahme von Sperrmüll, Altmetall, tragbaren Altkleidern (in Säcken) sowie Ast-, Baum-, Strauch- und Grünschnitt.',
       'Keine Annahme von Elektrogeräten, Bauschutt, Baustellenabfällen, Altholz, Reifen, Sondermüll, Papier und Glas.',
     ],
+    accepts: A({ 'grof-restafval': 'kostenfrei (bis 3 m³)', metaal: 'kostenfrei (bis 50 kg)', textiel: 'tragbar, in Säcken', tuinafval: 'Ast- und Baumschnitt kostenfrei; Strauch-/Grünschnitt 5,00 € Kofferraum, 10,00 € Anhänger' }),
+    not_accepted: ['elektrisch', 'puin', 'bouw-sloopafval', 'hout', 'banden', 'kca', 'papier', 'glas'], holidays: 'closed', none: ['payment'],
     source_url: 'https://www.bad-wildungen.de/wertstoffhof-bad-wildungen/',
     checked_at: '2026-12-18',
   }),
@@ -83,6 +87,7 @@ export default [
     ],
     fees_source_url: 'https://www.zv-kbn.de/de/optigov/dienstleistung/39',
     notes: ['Annahme von Hausmüll, Sperrmüll, Baum- und Astschnitt, Obstbaumschnitt, Laub, Rasenschnitt und Vertikutiergut.'],
+    accepts: A({ restafval: '10,00 € je angefangene 50 kg', 'grof-restafval': '10,00 € je angefangene 50 kg', tuinafval: 'kostenlos (schredderbar)' }),
     source_url: 'https://www.zv-kbn.de/de/optigov/dienstleistung/39',
     checked_at: '2026-12-18',
   }),
@@ -98,6 +103,7 @@ export default [
     ],
     fees_source_url: 'https://www.haina.de/seite/276887/abfallwirtschaft.html',
     notes: ['Annahme von Bauschutt-Kleinmengen, Baum- und Strauchschnitt sowie Rasenschnitt.'],
+    accepts: A({ puin: '40,00 € je 0,5 m³ (bis 3 m³)', tuinafval: 'kostenlos' }), not_accepted: ['gips'],
     source_url: 'https://www.haina.de/seite/276887/abfallwirtschaft.html',
     checked_at: '2026-12-18',
     verify: '[quelle] haina.de (Saison 2026): Mi 14-17, Sa 8-12 Uhr; Abfallkalender 2027 (https://daten.verwaltungsportal.de/dateien/service/4/3/7/4/3/Abfallkalender_2027.pdf): nur Sa 8-13 Uhr, in den Wintermonaten geschlossen. Saisonbeginn 2027 offen.',
@@ -116,6 +122,7 @@ export default [
     ],
     fees_source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     notes: ['Annahme von sortenreinem und gemischtem Bauschutt sowie Baustellenmischabfällen (Folien, Kunststoffe, PVC, Steingut, Gipskartonplatten, Fenster mit Glas).'],
+    accepts: A({ puin: '40,00 € je angefangenem halben m³', 'bouw-sloopafval': '40,00 € je angefangenem halben m³', tuinafval: '15,00 € je angefangenem m³; bis 0,5 m³ 5,00 €' }), not_accepted: ['grond'],
     source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     checked_at: '2026-12-18',
     verify: '[neu] Containerplatz laut Stadt wegen Umbau geschlossen; Wiedereröffnung für das 1. Quartal 2027 geplant, Datum offen.',
@@ -130,6 +137,7 @@ export default [
     fees: [{ item: 'Bauschutt', price: '40,00 € je angefangenem halben m³' }],
     fees_source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     notes: ['Annahme von sortenreinem und verunreinigtem Bauschutt sowie Baustellenmischabfällen.'],
+    accepts: A({ puin: '40,00 € je angefangenem halben m³', 'bouw-sloopafval': '40,00 € je angefangenem halben m³' }),
     source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     checked_at: '2026-12-18',
   }),
@@ -142,6 +150,7 @@ export default [
     fees: [{ item: 'Bauschutt', price: '40,00 € je angefangenem halben m³' }],
     fees_source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     notes: ['Nur Annahme von gemischtem Bauschutt (auch verunreinigt mit Erde, Porenbeton, Gipsputz, Fliesen, Mörtel).'],
+    accepts: A({ puin: '40,00 € je angefangenem halben m³ (gemischt)' }),
     source_url: 'https://www.battenberg-eder.de/dienstleistung/anzeigen/id/6564/containerplaetze_und_-deponien-_unterhaltung_und_errichtung.html',
     checked_at: '2026-12-18',
   }),

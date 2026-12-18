@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Landkreis Limburg-Weilburg (06533). The Abfallwirtschaftsbetrieb (AWB) of the Landkreis runs one central Abfall- und
 // Wertstoffzentrum (AWZ) at the Kreisabfalldeponie in Beselich-Obertiefenbach; per the Kreis, all Selbstanlieferungen
 // (except Grünschnitt -> Kompostwerke, Schadstoffe -> Schadstoffmobil) go there.
@@ -20,6 +20,9 @@ export default [
     ],
     fees_source_url: 'https://www.landkreis-limburg-weilburg.de/fileadmin/landkreis/awb/pdf/251218_preisliste_wertstoffhof_2026.pdf',
     notes: ['Kein Grünschnitt (Kompostwerke Beselich und Weinbach-Gräveneck). Annahme u. a. von Bauschutt, Erde, Bauabfällen, Holz, Hausmüll/Sperrmüll, Asbest und Mineralfasern (gebührenpflichtig, Preisliste).'],
+    accepts: A({ papier: 'kostenfrei', textiel: 'kostenfrei', metaal: 'kostenfrei', glas: 'kostenfrei', elektrisch: 'kostenfrei', kurk: 'kostenfrei', cartridges: 'kostenfrei', cd: 'kostenfrei', batterijen: 'kostenfrei', lampen: 'kostenfrei', pmd: 'gebührenfrei',
+    puin: 'gebührenpflichtig', grond: 'gebührenpflichtig', 'bouw-sloopafval': 'gebührenpflichtig', hout: 'gebührenpflichtig', restafval: 'gebührenpflichtig', 'grof-restafval': 'gebührenpflichtig', asbest: 'gebührenpflichtig', mineralwolle: 'gebührenpflichtig' }),
+    not_accepted: ['tuinafval', 'kca'],
     source_url: src,
   }),
 ];

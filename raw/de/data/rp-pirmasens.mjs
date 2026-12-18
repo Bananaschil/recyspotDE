@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Stadt Pirmasens (WSP Wirtschafts- und Servicebetrieb): Wertstoffhof Ohmbach on the former Deponie Ohmbachtal.
 const SRC = 'https://www.pirmasens.de/leben-in-ps/planen-bauen-wohnen/abfallentsorgung/wertstoffhof-ohmbach/';
 const WINTER = H('mo,di,do,fr 09:00-12:00,13:00-17:00; sa 08:30-14:00');
@@ -23,6 +23,9 @@ export default [
     fees_source_url: SRC,
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 }), exceptions_source_url: SRC,
     notes: ['An allen gesetzlichen Feiertagen in Rheinland-Pfalz und am 24.12.2026 geschlossen.', 'Verschenk- und Tauschbörse "Die Gruschelkischd" auf dem Hof.'],
-    source_url: SRC, checked_at: '2026-12-16',
+    holidays: 'closed',
+    accepts: A({ papier: 'kostenlos', batterijen: 'kostenlos', cd: 'kostenlos', cartridges: 'kostenlos', elektrisch: 'kostenlos', lampen: 'kostenlos', kurk: 'kostenlos', 'harde-kunststof': 'kostenlos (Haushalt); aus Renovierung 5,00 € je m³', metaal: 'kostenlos',
+      'grof-restafval': 'kostenlos', hout: 'A II/III 5,00 € je m³', 'c-hout': 'A IV 10,00 € je m³', puin: '2,00 € je 10 l; 25,00 € je ½ m³', gips: '2,00 € je 10 l; 25,00 € je ½ m³', vlakglas: '1,00 € je Scheibe', tuinafval: '5,00 € bis 1 m³; darüber 15,00 € je m³' }),
+    source_url: SRC, checked_at: '2026-12-18',
   }),
 ];

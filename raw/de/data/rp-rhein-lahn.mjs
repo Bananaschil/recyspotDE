@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Rhein-Lahn-Kreis Abfallwirtschaft (Eigenbetrieb): AWZ Singhofen and UKEA Dachsenhausen.
 // Data from rlk-abfall.de (official interim site of the Kreis-Abfallwirtschaft; hours from its data bundle, sourced from the RLK Excel list of 28.10.2026).
 const SRC = 'https://rlk-abfall.de/awz/';
@@ -22,7 +22,9 @@ export default [
     ],
     fees_source_url: SRC, hazardous: true,
     notes: ['Problemabfälle, Asbest (nur in Big Bags) und Dämmmaterial nur Mo-Fr, samstags keine Annahme.', 'Nachtspeicheröfen (max. 3 Stück, unzerlegt) aus Privathaushalten kostenlos, ggf. Handling-Gebühr.'],
-    phone: '02604 9606-0', source_url: SRC, checked_at: '2026-12-16',
+    accepts: A({ 'grof-restafval': 'mit Wertscheck (über 3 m³ gebührenpflichtig)', tuinafval: 'mit Wertscheck bis 3 m³', elektrisch: 'mit Wertscheck; Kleingeräte kostenlos', metaal: 'mit Wertscheck', papier: 'kostenlos (Kleinmengen)', glas: 'kostenlos (Kleinmengen)',
+      batterijen: 'kostenlos', kca: 'kostenlos, nur Mo-Fr', puin: 'gebührenpflichtig', 'bouw-sloopafval': 'gebührenpflichtig', hout: 'A I-A III gebührenpflichtig', 'c-hout': 'A IV gebührenpflichtig', banden: 'gebührenpflichtig, max. 4', asbest: 'nur in Big Bags, nur Mo-Fr', mineralwolle: 'nur Mo-Fr' }),
+    phone: '02604 9606-0', source_url: SRC, checked_at: '2026-12-18',
   }),
   L({
     kreis: '07141', city: 'Dachsenhausen', site: 'ukea', name: 'UKEA Dachsenhausen',
@@ -36,6 +38,7 @@ export default [
     ],
     fees_source_url: SRC2,
     exceptions: X(ferien), exceptions_source_url: SRC2,
+    accepts: A({ tuinafval: 'mit Wertscheck bis 3 m³, darüber gebührenpflichtig', metaal: 'kostenlos', papier: 'kostenlos (Kleinmengen)', batterijen: 'kostenlos', elektrisch: 'kostenlos (Kleingeräte)', banden: 'gebührenpflichtig', puin: 'Kleinmengen, gebührenpflichtig', hout: 'A I-A III gebührenpflichtig' }),
     notes: ['Umschlagplatz für Kompost, Erdaushub und Altbaustoffe; Richtung Dahlheim.', 'Betriebsferien 21.12.2026 bis 31.01.2027; letzte Abgabe Freitag, 18.12.2026.'],
     phone: '06776 1848', source_url: SRC2, verify: V, checked_at: '2026-12-18',
   }),

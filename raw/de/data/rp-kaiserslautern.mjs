@@ -1,4 +1,7 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
+const sbpAcc = { textiel: 'kostenlos', papier: 'kostenlos', batterijen: 'kostenlos', cd: 'kostenlos', cartridges: 'kostenlos', elektrisch: 'kostenlos', glas: 'kostenlos', tuinafval: 'kostenlos', 'harde-kunststof': 'kostenlos',
+  lampen: 'kostenlos', kurk: 'kostenlos', folie: 'kostenlos', metaal: 'kostenlos', piepschuim: 'nur Verpackungsstyropor', hout: 'nur unbelastet, max. 0,5 m³', 'grof-restafval': 'max. 0,5 m³' };
+const sbpNo = ['c-hout', 'banden', 'mineralwolle', 'restafval'];
 // Kaiserslautern (Stadt 07312 + Landkreis 07335): ZAK Wertstoffhof Kapiteltal, Landkreis-Hof Kindsbach (run by ZAK),
 // and the three städtische Wertstoffhöfe of the Stadtbildpflege Kaiserslautern (Daennerstraße, Pfaffstraße, Erfenbach).
 const KREIS = 'https://www.kaiserslautern-kreis.de/verwaltung/abfallwirtschaft/entsorgungsstellen-und-oeffnungszeiten/wertstoffhoefe/';
@@ -14,7 +17,8 @@ const sbp = (site, name, address, hours, url, extra = {}) => L({
   kreis: '07312', city: 'Kaiserslautern', site, name, operator: 'Stadtbildpflege Kaiserslautern', address, hours,
   hours_note: LAST, access: SBP_ACCESS,
   fees: [{ item: 'Wertstoffe in haushaltsüblichen Mengen', price: 'kostenlos' }], fees_source_url: SBP,
-  phone: '0631 365-1700', source_url: url, checked_at: '2026-12-16', ...extra,
+  accepts: A(sbpAcc), not_accepted: sbpNo,
+  phone: '0631 365-1700', source_url: url, checked_at: '2026-12-18', ...extra,
   notes: [...(extra.notes || []), ...SBP_NOTES],
 });
 export default [
@@ -31,7 +35,8 @@ export default [
     limits: 'Haushaltsübliche Mengen; Anlieferung bis zu zweimal pro Woche.',
     hazardous: true,
     notes: ['Umfangreiches Annahmespektrum, auch Sonderabfälle (Sonderabfallannahmestelle), Altreifen, Mineralwolle und schadstoffbelastetes Altholz.', 'Tausch- und Verschenkbörse ("Knaudel-Ecke"); Verkauf von Kompost.'],
-    phone: '0631 34117-0', source_url: 'https://www.zak-kl.de/anlagen/wertstoffhof/', checked_at: '2026-12-16',
+    accepts: A({ kca: 'kostenlos (Problemabfall-Annahme)', banden: '', mineralwolle: '', 'c-hout': '', elektrisch: 'kostenlos' }),
+    phone: '0631 34117-0', source_url: 'https://www.zak-kl.de/anlagen/wertstoffhof/', checked_at: '2026-12-18',
   }),
   L({
     kreis: '07335', city: 'Kindsbach', site: 'wertstoffhof', name: 'Wertstoffhof Kindsbach',
@@ -48,7 +53,10 @@ export default [
       'Annahme u. a. Altholz A I–A III, Altkleider, Batterien, mineralischer Bauschutt, Elektrogeräte inkl. Kühlgeräte, Erde, Fenster aus Metall/Kunststoff, Flachglas, Gipskarton, Kunststoffe, Laminat, Metall, Papier, Styropor, kleine Mengen Sperrmüll.',
       'Nicht angenommen: Grünschnitt, Restabfall, Altreifen, Asbest, Dämmstoffe, Sonderabfälle.',
     ],
-    phone: '0631 7105-505', source_url: KREIS + 'wertstoffhof-kindsbach/', checked_at: '2026-12-16',
+    accepts: A({ hout: 'A I-A III, kostenlos', textiel: 'kostenlos', batterijen: 'kostenlos', puin: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', grond: 'kostenlos', vlakglas: 'kostenlos', gips: 'kostenlos',
+      'harde-kunststof': 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', piepschuim: 'kostenlos', 'grof-restafval': 'kleine Mengen' }),
+    not_accepted: ['tuinafval', 'restafval', 'banden', 'asbest', 'mineralwolle', 'kca'],
+    phone: '0631 7105-505', source_url: KREIS + 'wertstoffhof-kindsbach/', checked_at: '2026-12-18',
   }),
   sbp('daennerstrasse', 'Wertstoffhof Daennerstraße', 'Daennerstraße 17, 67657 Kaiserslautern',
     H('mo 07:00-12:30,13:00-16:30; di,fr 08:00-12:30,13:00-16:30; mi 10:00-12:30,13:00-18:30; sa 08:00-12:00'),
@@ -66,6 +74,7 @@ export default [
     'https://www.stadtbildpflege-kl.de/index.php?id=77', {
       appointment: 'none',
       exceptions: X({ '2026-12-24': '12:00', '2026-12-31': '12:00' }), exceptions_source_url: XMAS,
+      accepts: A(Object.fromEntries(Object.entries(sbpAcc).filter(([k]) => !['hout', 'grof-restafval'].includes(k)))), not_accepted: [...sbpNo, 'hout', 'grof-restafval', 'puin', 'koel-vries'],
       notes: ['Kein Altholz, kein Sperrmüll, kein Bauschutt; keine Kühl- und Gefriergeräte und keine Radiatoren.', 'Ausgabe kostenpflichtiger Zusatzsäcke für Restmüll und Bioabfall.'],
     }),
   sbp('erfenbach', 'Wertstoffhof Erfenbach', 'Siegelbacher Straße 187, 67659 Kaiserslautern',
@@ -79,6 +88,7 @@ export default [
       limits: 'Altholz, Sperrmüll und mineralischer Bauschutt max. 0,5 m³. Landkreis-Bewohner: Anlieferung einmal pro Monat, max. 0,5 m³ pro Wertstoffart.',
       exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: XMAS,
       notes: ['Einziger städtischer Hof mit Annahme von mineralischem Bauschutt; ReUse-Regal.'],
+      accepts: A({ ...sbpAcc, puin: 'mineralisch, max. 0,5 m³' }),
       checked_at: '2026-12-18', // Onlineanmeldung laut Stadtbildpflege-Seite Pflicht; Kreisseite enthält keine abweichende Angabe mehr
     }),
 ];

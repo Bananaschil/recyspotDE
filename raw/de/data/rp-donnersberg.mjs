@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Donnersbergkreis: Kreismülldeponie Eisenberg with Wertstoff containers (Kreisverwaltung, Ref. 65 Abfallwirtschaft).
 // Residents may also use the ZAK Wertstoffhof Kapiteltal (record in rp-kaiserslautern.mjs, serves 07333).
 const SRC = 'https://www.donnersberg.de/buergerservice-1/leistungen/RLP:entry:208371/deponie/';
@@ -29,6 +29,9 @@ export default [
       'Möbel nur zerlegt; beim Abladen hilft das Personal nicht.',
       'Vom 24.12. bis 31.12.2026 geschlossen, ab 4.1.2027 wieder geöffnet.',
     ],
-    phone: '06351 3599', source_url: SRC, checked_at: '2026-12-16',
+    accepts: A({ restafval: '230,08 € je t (unter 100 kg 11,65 €)', 'grof-restafval': '230,08 € je t; Möbel nur zerlegt', 'bouw-sloopafval': '230,08 € je t', gips: '153,50 € je t', vlakglas: '153,50 € je t', hout: '176,00 € je t',
+      banden: '6,25 € je Stück, nur Pkw ohne Felge', altolie: '2,50 € je angefangene 5 l, max. 10 l', glas: 'kostenlos', papier: 'kostenlos', metaal: 'kostenlos', textiel: 'kostenlos', elektrisch: 'kostenlos', puin: 'kostenlos bis 200 l pro Haushalt und Jahr' }),
+    not_accepted: ['koel-vries'],
+    phone: '06351 3599', source_url: SRC, checked_at: '2026-12-18',
   }),
 ];

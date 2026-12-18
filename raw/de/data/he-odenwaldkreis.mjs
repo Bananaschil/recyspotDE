@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Odenwaldkreis (06437): no public Wertstoffhof. The MZVO (Müllabfuhr-Zweckverband Odenwald) Abfall-ABC refers residents
 // to the private firms below for Altholz, Metall/Schrott, Altreifen, Bauabfälle etc. and lists them as "Private Entsorger im
 // Odenwaldkreis" with hours (user decision, round 5: such private Höfe count).
@@ -23,6 +23,7 @@ export default [
       ref('Altholz, Altmetall, Altreifen, Bauschutt, Baustellenabfälle und Sperriges'),
       `Der MZVO nennt RESO als zentrale Annahmestelle für die Direktanlieferung von Elektroaltgeräten: ${EL} und ${ELS}`,
     ],
+    accepts: A({ elektrisch: 'kostenlos (Mo-Fr 08:00-17:00)', 'koel-vries': '', batterijen: 'kostenlos', hout: 'kostenpflichtig', metaal: '', banden: 'kostenpflichtig', puin: 'kostenpflichtig', 'bouw-sloopafval': 'kostenpflichtig', 'grof-restafval': 'kostenpflichtig' }),
     source_url: 'https://www.reso-gmbh.de/wertstoffhof/', // read in the browser 2026-12-18: Hof Mo-Fr 6-18, Sa 8-12; Elektroabgabe Mo-Fr 8-17 (both MZVO lists are right)
     checked_at: '2026-12-18',
   }),
@@ -34,6 +35,7 @@ export default [
     access: 'Privater Entsorger; Anlieferung kostenpflichtig.',
     phone: '06061 94300',
     notes: [ref('Altholz, Altmetall, Altreifen, Bauschutt, Baustellenabfälle und Sperriges')],
+    accepts: A({ hout: 'kostenpflichtig', metaal: '', banden: 'kostenpflichtig', puin: 'kostenpflichtig', 'bouw-sloopafval': 'kostenpflichtig', 'grof-restafval': 'kostenpflichtig' }), checked_at: '2026-12-18',
     source_url: ABC,
   }),
   L({ ...common,
@@ -54,6 +56,7 @@ export default [
       'Nimmt laut Firma u. a. Bauschutt, Erdaushub, Bau- und Abbruchabfälle, Gipskarton, Grünschnitt, Holz, Papier/Kartonagen und Sperrmüll an; Metallankauf.',
       'Betriebsferien 23.12.2026 bis 06.01.2027.',
     ],
+    accepts: A({ puin: '', grond: '', 'bouw-sloopafval': '', gips: '', tuinafval: '', hout: '', papier: '', 'grof-restafval': '', metaal: 'Ankauf' }), not_accepted: ['elektrisch'],
     source_url: 'https://www.bcdcontainerdienst.de/',
   }),
   L({ ...common,
@@ -67,6 +70,7 @@ export default [
     hours_note: 'Weihnachtsferien: nach dem 18.12.2026 geschlossen, wieder geöffnet ab Montag, 04.01.2027.',
     exceptions: X({ '2026-12-21': 0, '2026-12-22': 0, '2026-12-23': 0, '2026-12-24': 0, '2026-12-28': 0, '2026-12-29': 0, '2026-12-30': 0, '2026-12-31': 0, '2027-01-01': 0 }),
     exceptions_source_url: 'https://schrottkoch.de/',
+    accepts: A({ metaal: 'Ankauf' }),
     source_url: 'https://schrottkoch.de/', checked_at: '2026-12-18',
     verify: '[quelle] Freitagnachmittag: Firmenseite schrottkoch.de 13:00-15:30, MZVO-Liste Private Entsorger (mzvo.de/abfall-abc) 13:00-15:00.',
   }),

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Entsorgungsbetriebe Speyer (EBS): Abfallwirtschaftshof (AWH), run by the Stadtwerke Speyer on behalf of the EBS.
 const SRC = 'https://www.stadtwerke-speyer.de/abfallwirtschaftshof';
 export default [
@@ -17,6 +17,9 @@ export default [
       'Alle fahren über die Fahrzeugwaage; Abfälle nach Sorten getrennt in die Boxen legen.',
       'Karsamstag, Heiligabend und Silvester geschlossen.',
     ],
-    phone: '06232 625-3240', source_url: SRC, checked_at: '2026-12-16',
+    accepts: A({ restafval: '6,50 € je Sack (ca. 80 l)', luiers: 'kostenlos', 'grof-restafval': 'bis 200 kg pauschal 2,00 €; darüber 26,40 Cent je kg', tuinafval: 'privat kostenlos', papier: 'kostenlos', glas: 'kostenlos', kurk: 'kostenlos', textiel: 'kostenlos',
+      metaal: 'kostenlos', elektrisch: 'kostenlos', banden: '8,50 € je Pkw-Reifen', puin: 'bis 200 kg pauschal 2,00 €; darüber 2,60 Cent je kg', boomstronken: 'Stammholz laub- und erdfrei kostenlos', vlakglas: 'bis 200 kg pauschal 2,00 €; darüber 13,10 Cent je kg', lampen: '' }),
+    accepts_source_url: 'https://www.stadtwerke-speyer.de/de/Entsorgung/Abfall/Abfallwirtschaftshof1/Gebuehren-Abfallwirtschaftshof.html',
+    phone: '06232 625-3240', source_url: SRC, checked_at: '2026-12-18',
   }),
 ];

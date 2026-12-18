@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Gießen (06531): Abfallwirtschaftszentrum (Eigenbetrieb Kreislaufwirtschaft) + kommunale Wertstoffhöfe (list by the Kreis, Stand Oktober 2026).
 const awzSrc = 'https://www.lkgi.de/sperrmuell-und-sonstige-abfaelle/';
 const awzFees = 'https://www.lkgi.de/wp-content/uploads/2023/12/Abgabemoeglichkeiten-und-Gebuehren-AWZ.pdf';
@@ -7,6 +7,8 @@ const kom = (site, city, address, phone, hours, extra = {}) => L({
   kreis: '06531', site, city, name: `Wertstoffhof ${city}`, operator: `Kommune (${city})`, address, phone, hours: H(hours), appointment: 'none',
   access: 'Haushalte können kostenlos verschiedene Wertstoffe bis ca. 0,5 m³ (Kofferraum) oder die Ladung eines kleinen Anhängers abgeben.',
   notes: ['Größere Mengen im Abfallwirtschaftszentrum Gießen (teils kostenpflichtig).'],
+  fees: [{ item: 'Verschiedene Wertstoffe aus Haushalten (bis ca. 0,5 m³ bzw. Ladung eines kleinen Anhängers)', price: 'kostenlos' }], fees_source_url: list,
+  limits: 'Bis ca. 0,5 m³ (Kofferraum) oder die Ladung eines kleinen Anhängers.', none: ['payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
   source_url: list, ...extra,
 });
 export default [
@@ -29,7 +31,13 @@ export default [
       { item: 'Asbestzement in BigBags', price: '40,00 € pauschal unter 200 kg; ab 200 kg 440,00 € pro t' },
       { item: 'Autoreifen (max. 5 Stück)', price: '4,00 € pro Stück' },
     ],
-    fees_source_url: awzFees, hazardous: true,
+    fees_source_url: awzFees, fees_year: 2026, hazardous: true, none: ['payment', 'holidays'], checked_at: '2026-12-18',
+    accepts: A({ textiel: 'kostenlos (verpackt, sauber, trocken)', batterijen: 'kostenlos', cd: 'kostenlos', cartridges: 'kostenlos', elektrisch: 'kostenlos (große und kleine, haushaltsüblich)', lampen: 'kostenlos',
+      kurk: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', kca: 'kostenlos für Privathaushalte (samstags 9-12 Uhr)',
+      asbest: '40,00 € pauschal unter 200 kg; 440,00 € pro t ab 200 kg (in BigBags)', banden: '4,00 € pro Stück (max. 5)', puin: '13,00 € pauschal unter 200 kg; 110,00 € pro t ab 200 kg (nur mineralisch)', dakleer: '61,00 € pauschal unter 200 kg; 677,00 € pro t ab 200 kg',
+      vlakglas: '9,00 € pauschal unter 200 kg; 98,00 € pro t ab 200 kg', gips: '17,00 € pauschal unter 200 kg; 169,00 € pro t ab 200 kg (Gipskarton); 22,00 € pauschal unter 200 kg; 223,00 € pro t ab 200 kg (gipshaltige Abfälle)', tuinafval: '10,00 € pauschal unter 200 kg; 93,00 € pro t ab 200 kg',
+      'harde-kunststof': '21,00 € pauschal unter 200 kg; 260,00 € pro t ab 200 kg (nicht vom Bau)', hout: '16,00 € pauschal unter 200 kg; 131,00 € pro t ab 200 kg (Innenbereich)', 'c-hout': '22,00 € pauschal unter 200 kg; 198,00 € pro t ab 200 kg (Außenbereich)',
+      mineralwolle: '97,00 € pauschal unter 200 kg; 1.079,00 € pro t ab 200 kg (vorschriftsmäßig verpackt)', restafval: '21,00 € pauschal unter 200 kg; 214,00 € pro t ab 200 kg', 'grof-restafval': '25,00 € pauschal unter 200 kg; 231,00 € pro t ab 200 kg', matrassen: '25,00 € pauschal unter 200 kg; 231,00 € pro t ab 200 kg', tapijt: '25,00 € pauschal unter 200 kg; 231,00 € pro t ab 200 kg' }),
     notes: ['Zur Anmeldung an die Waage fahren; bei kostenpflichtigen Abfällen vor und nach dem Abladen wiegen.'],
     source_url: awzSrc,
   }),

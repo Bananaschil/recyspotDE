@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Hochtaunuskreis (06434). RMD Rhein-Main Deponie GmbH (company of Main-Taunus- and Hochtaunuskreis) runs the Wertstoffhof Brandholz;
 // the Städte run their own Wertstoffhöfe. The RMD Hof Flörsheim-Wicker is in he-main-taunus.mjs.
 const rmd = 'https://www.deponiepark.de/wertstoffhoefe/';
@@ -10,6 +10,13 @@ export default [
     hours_note: 'Samstags nur für Privatkunden. Betriebsgelände bis Ende der Öffnungszeit verlassen; Zufahrt kann 15 Minuten vorher geschlossen werden.',
     exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-01-02': 0 }), exceptions_source_url: rmd,
     notes: ['Wertstoffe in haushaltsüblichen Mengen.', 'Sammelstelle für Sonderabfall nur an gesonderten Terminen.', 'Verschenk-Markt für gut erhaltene Gegenstände.'],
+    accepts: A({ hout: 'gebührenpflichtig (Preisliste)', tuinafval: 'gebührenpflichtig (Preisliste)', vlakglas: 'gebührenpflichtig (Preisliste)', 'harde-kunststof': 'gebührenpflichtig (Preisliste)', papier: 'gebührenpflichtig (Preisliste)', puin: 'gebührenpflichtig (Preisliste)', gips: 'gebührenpflichtig (Preisliste)', 'c-hout': 'gebührenpflichtig (Preisliste)', grond: 'gebührenpflichtig (Preisliste)',
+      restafval: 'gebührenpflichtig (Preisliste)', 'grof-restafval': 'gebührenpflichtig (Preisliste)', piepschuim: 'bis max. 2 m³ aus Privathaushalten', metaal: 'kostenfrei', banden: '7,00 € pro Pkw-Reifen',
+      asbest: 'nur Mo-Fr, nur in Asbest-Big-Bags, bis 1 t pro Tag', mineralwolle: 'nur Mo-Fr, nur in KMF-Big-Bags', elektrisch: '', 'koel-vries': '', lampen: '', batterijen: 'Autobatterien für Privat kostenlos' }),
+    accepts_source_url: 'https://www.deponiepark.de/wp-content/uploads/2026/03/20260309-Gebuehren-u-Preisliste-Brandholz-Stand-12.03.2026.pdf', fees_source_url: 'https://www.deponiepark.de/wp-content/uploads/2026/03/20260309-Gebuehren-u-Preisliste-Brandholz-Stand-12.03.2026.pdf', fees_year: 2026,
+    fees: [{ item: 'Pauschale private Kleinanlieferung getrennter Wertstoffe (Holz innen, Grüngut, Flachglas, Hartkunststoffe, Papier)', price: '8,00 € je Anlieferung' }, { item: 'Pkw-/Motorradreifen', price: '7,00 € pro Stück' }, { item: 'Metallschrott', price: 'kostenfrei' }],
+    limits: 'In der Regel keine Fahrzeuge über 3,5 t zul. Gesamtgewicht; Asbest bis 1 t pro Tag, KMF max. 8 Big Bags bis 120 l oder 1 Big Bag bis 1.000 l pro Tag.', payment: 'Gebühren und Preise sind sofort fällig.',
+    none: ['access', 'holidays'], checked_at: '2026-12-18',
     source_url: rmd,
   }),
   L({
@@ -23,6 +30,8 @@ export default [
     exceptions: X({ '2026-12-11': 0, '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.bad-homburg.de/betriebshof',
     notes: ['Keine Baumischabfälle, keine Hölzer aus dem Außenbereich, keine Restabfälle.'],
+    accepts: A({ 'grof-restafval': 'kleine Mengen, kostenfrei', papier: 'kostenfrei', hout: 'kostenfrei, auch Stammholz', metaal: 'kostenfrei', tuinafval: 'kostenfrei', pmd: 'Gelbe Säcke', elektrisch: 'kostenfrei (ohne Kühl- und Wärmegeräte)' }),
+    not_accepted: ['banden', 'glas', 'koel-vries', 'c-hout', 'restafval', 'bouw-sloopafval'], none: ['payment', 'phone', 'holidays'], checked_at: '2026-12-18',
     source_url: 'https://www.bad-homburg.de/de/stadt/betriebshof/abfallentsorgung/wertstoffhof',
   }),
   L({
@@ -43,6 +52,9 @@ export default [
     fees_source_url: 'https://www.friedrichsdorf.de/rathaus/buergerservice/abfallberatung-entsorgung/wertstoffhof',
     payment: 'Bargeldlose Zahlung erwünscht',
     notes: ['Angenommen u. a. Gartenabfälle, Sperrmüll, Altholz, Elektroaltgeräte, Metallschrott, Altreifen und Bauschutt.'],
+    accepts: A({ metaal: 'kostenfrei', tuinafval: 'kostenfrei', papier: 'kostenfrei', kurk: 'kostenfrei', elektrisch: 'kostenfrei', matrassen: 'kostenfrei', 'grof-restafval': 'kostenfrei', cd: 'kostenfrei', tapijt: 'kostenfrei', hout: 'kostenfrei (Möbelholz)',
+      'c-hout': '18,00 € pro 0,25 m³', banden: '12,00 € pro Stück (ohne Felge)', puin: '2,50 € pro Eimer (15 l), 40,00 € pro 0,25 m³', mineralwolle: '50,00 € pro 0,25 m³ (nur im BigBag)', asbest: '70,00 € pro 0,25 m³ (nur im BigBag)', restafval: '105,00 € pro m³' }),
+    not_accepted: ['gft', 'batterijen', 'cartridges', 'pmd'], limits: 'Kostenfreie Abgabe in haushaltsüblichen Mengen.', none: ['phone', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://www.friedrichsdorf.de/rathaus/buergerservice/abfallberatung-entsorgung/wertstoffhof',
   }),
   L({
@@ -50,10 +62,15 @@ export default [
     operator: 'BSO Bau & Service Oberursel', address: 'Ludwig-Erhard-Straße 36 (Zufahrt), 61440 Oberursel (Taunus)', phone: '06171 704-300',
     hours: H('di,mi 08:00-15:50; do 12:00-15:50; fr 09:00-17:50; sa 09:00-13:50'), appointment: 'none',
     hours_note: 'Angegeben sind Einlasszeiten. Montags geschlossen.',
-    exceptions: X({ '2026-12-31': 0, '2027-01-01': 0 }),
+    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),
     access: 'Nur für Personen mit Wohnsitz in Oberursel (Personalausweis oder Lichtbildausweis plus Wohnortnachweis).',
     limits: 'Einmal täglich haushaltsübliche Menge, insgesamt maximal 1 m³ (ein Kofferraum); Kantenlänge max. 1,20 m.',
     notes: ['Kofferraumservice u. a. für Grünschnitt, Altholz, Elektrogeräte, Metallschrott; manche Abfälle gebührenpflichtig (Gebührenübersicht auf der Seite).'],
+    accepts: A({ glas: '', hout: 'A I-III', 'c-hout': '4,00 € je Eimer (20 l), 16,00 € je Schubkarre, 50,00 € je 0,25 m³', textiel: '', metaal: '', banden: '4,00 € je Pkw-Reifen', puin: '3,00 € je Eimer (20 l), 12,00 € je Schubkarre, 37,50 € je 0,25 m³',
+      'bouw-sloopafval': '4,00 € je Eimer (20 l), 16,00 € je Schubkarre, 50,00 € je 0,25 m³', elektrisch: '', 'koel-vries': '', vlakglas: '', tuinafval: 'Grünschnitt bis 1 m Länge', lampen: '', papier: '', 'grof-restafval': 'max. Kantenlänge 1,20 m' }),
+    not_accepted: ['grond', 'restafval', 'kca', 'altolie', 'asbest', 'gasflessen', 'mineralwolle', 'frituurvet', 'pmd'],
+    fees: [{ item: 'Bauschutt je Eimer (20 l) / Schubkarre / 0,25 m³', price: '3,00 € / 12,00 € / 37,50 €' }, { item: 'Baustellenabfall je Eimer (20 l) / Schubkarre / 0,25 m³', price: '4,00 € / 16,00 € / 50,00 €' }, { item: 'Altholz A IV je Eimer (20 l) / Schubkarre / 0,25 m³', price: '4,00 € / 16,00 € / 50,00 €' }, { item: 'Pkw-Reifen / Lkw-Reifen', price: '4,00 € / 30,00 € pro Stück' }],
+    holidays: 'closed', exceptions_source_url: 'https://www.bso-oberursel.de/de/abfall-wertstoffhof/wertstoffhof/', none: ['payment'], checked_at: '2026-12-18',
     source_url: 'https://www.bso-oberursel.de/de/abfall-wertstoffhof/wertstoffhof/',
   }),
   // --- Round 4 ---
@@ -71,6 +88,9 @@ export default [
     fees_source_url: 'https://www.kronberg.de/service-verwaltung-politik/buergerservice/online-angebote/abfallkalender/abfallsystem/bau-und-recyclinghof/',
     payment: 'Gebühren vor Ort zu zahlen',
     notes: ['Gelbe Säcke, Abfallkalender, Grünabfall-Papiersäcke und Restmüllsäcke erhältlich.'],
+    accepts: A({ glas: 'kostenlos', textiel: 'kostenlos', metaal: 'kostenlos', cd: 'kostenlos', lampen: 'kostenlos', tuinafval: 'kostenlos', batterijen: 'kostenlos', elektrisch: 'kostenlos (Kleingeräte)', kurk: 'kostenlos',
+      restafval: '4,00 € bis 30 l, 9,00 € bis 70 l, 32,00 € bis 250 l, 64,00 € bis 500 l', papier: '0,50 € bis 100 l bis 7,00 € bis 1000 l', puin: '1,00 € bis 10 l bis 50,00 € bis 500 l', banden: '2,50 € Pkw, 3,00 € mit Felge' }),
+    accepts_source_url: 'https://www.kronberg.de/service-verwaltung-politik/buergerservice/online-angebote/abfallkalender/abfallsystem/bau-und-recyclinghof/', none: ['limits', 'access', 'holidays', 'exceptions'],
     source_url: 'https://www.kronberg.de/footer/oeffnungszeiten/',
     verify: '[quelle] Westerbachstraße 13 ist die Besuchsadresse der Stadtwerke; die Seiten zum Bau- und Recyclinghof nennen keine eigene Anschrift.', checked_at: '2026-12-18',
   }),
@@ -84,6 +104,7 @@ export default [
     access: 'Nur für Wehrheimer Bürger; Ausweiskontrolle, Wohnsitznachweis mitbringen.',
     limits: 'Eine Kofferraumladung.',
     notes: ['Annahme von Sperrmüll, Papier, unbehandeltem Holz, Flachglas und Bauschutt.'],
+    accepts: A({ 'grof-restafval': '', papier: '', hout: 'unbehandelt', vlakglas: '', puin: '' }), none: ['fees', 'payment', 'holidays'],
     source_url: 'https://www.wehrheim.de/bauen-umwelt/umwelt-abfallwirtschaft/abfallentsorgung/bringsystem/',
   }),
   L({
@@ -95,6 +116,7 @@ export default [
     fees_source_url: 'https://www.gemeinde-glashuetten.de/umwelt-wirtschaft/ver-und-entsorgung/abfallentsorgung/',
     payment: 'Nur Barzahlung',
     notes: ['Nur Bauschutt und kleinere Elektroteile; Windelcontainer am Bauhof.'],
+    accepts: A({ elektrisch: 'kostenfrei (kleine Elektroteile)', puin: 'gebührenpflichtig', luiers: 'Windelcontainer' }), none: ['limits', 'access', 'phone', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://www.gemeinde-glashuetten.de/umwelt-wirtschaft/ver-und-entsorgung/abfallentsorgung/',
   }),
   L({

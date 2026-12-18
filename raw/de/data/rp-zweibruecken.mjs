@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Umwelt- und Servicebetrieb Zweibrücken (UBZ): Wertstoffhof Ixheim and Abfallwirtschaftszentrum (AWZ) Rechenbachtal.
 const B = 'https://www.ubzzw.com/servicebereiche/abfall/';
 const XMAS = 'https://www.ubzzw.com/servicebereiche/wertstoffhoff-und-abfallwirtschaftszentrum-weihnachten-und-silvester/';
@@ -18,7 +18,9 @@ export default [
       'Annahme u. a. Verpackungen (Alu, Blech, Kunststoff, Glas), Akten zur Vernichtung, CDs, Elektroschrott inkl. Kühl- und Weißgeräte, unbehandeltes Holz, Kleider, Kork, Papier, Schrott, Toner, Styropor, Speiseöl.',
       'Kleinmengen Auto- und Haushaltsbatterien sowie Leuchtstoffröhren.',
     ],
-    source_url: B + 'wertstoffhof/', checked_at: '2026-12-16',
+    accepts: A({ pmd: 'kostenlos', glas: 'kostenlos', cd: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', hout: 'nur unbehandelt', textiel: 'kostenlos', kurk: 'kostenlos', papier: 'kostenlos', metaal: 'kostenlos', cartridges: 'kostenlos',
+      piepschuim: 'kostenlos', frituurvet: 'kostenlos', batterijen: 'Kleinmengen', lampen: 'Kleinmengen' }),
+    source_url: B + 'wertstoffhof/', checked_at: '2026-12-18',
   }),
   L({
     kreis: '07320', city: 'Zweibrücken', district: 'Mörsbach', site: 'awz-rechenbachtal', name: 'Abfallwirtschaftszentrum Rechenbachtal',
@@ -39,6 +41,8 @@ export default [
       'Kein Flachglas.',
       'Formulare (Entsorgungs-/Deponierungsauftrag) möglichst vorab ausfüllen; private Grünschnitt-Anlieferung ohne Formular.',
     ],
-    phone: '06332 9212-435', source_url: B + 'awz-rechenbachtal/', checked_at: '2026-12-16',
+    accepts: A({ hout: 'A2/A3 85,00 € pro t', 'c-hout': 'A4 110,00 € pro t', puin: '', grond: '', tuinafval: '51,00 € pro t (privat ohne Entsorgungsauftrag)', restafval: '', papier: '', 'grof-restafval': '', asbest: 'nur Zweibrücker Privathaushalte, Mo-Fr nach Anmeldung', mineralwolle: 'nur Zweibrücker Privathaushalte, Mo-Fr nach Anmeldung' }),
+    not_accepted: ['vlakglas', 'boomstronken'],
+    phone: '06332 9212-435', source_url: B + 'awz-rechenbachtal/', checked_at: '2026-12-18',
   }),
 ];

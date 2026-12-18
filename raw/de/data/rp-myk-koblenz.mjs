@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Abfallzweckverband Rhein-Mosel-Eifel (Mayen-Koblenz, Cochem-Zell, Koblenz) + Kommunaler Servicebetrieb Koblenz.
 export default [
   L({
@@ -26,6 +26,11 @@ export default [
     notes: ['Problemabfälle über das Umweltmobil, das regelmäßig am Wertstoffhof steht.'],
     exceptions: X({ '2026-12-24': '13:00', '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': '13:00', '2027-01-01': 0 }),
     exceptions_source_url: 'https://www.azv-rme.de/oeffnungszeiten/',
+    holidays: 'closed',
+    accepts: A({ frituurvet: 'kostenlos', glas: 'kostenlos (kein Spiegel- oder Fensterglas)', textiel: 'kostenlos', metaal: 'kostenlos', batterijen: 'kostenlos', cd: 'kostenlos', cartridges: 'kostenlos', elektrisch: 'kostenlos', tuinafval: 'kostenlos (Rasenschnitt bis 2 m³)',
+      kurk: 'kostenlos', papier: 'kostenlos', kca: 'kostenlos über das Umweltmobil', 'grof-restafval': 'kostenlos bis 6 m³ nach Anmeldung', puin: 'kostenlos bis 1 m³', grond: 'kostenlos bis 1 m³', restafval: '5,00 € Kofferraum; 10,00 € Kombi; 37,50 € pro m³',
+      'bouw-sloopafval': '5,00 € Kofferraum; 10,00 € Kombi; 50,00 € pro m³', hout: '5,00 € Kofferraum; 10,00 € Kombi; 37,50 € pro m³' }),
+    accepts_source_url: 'https://www.azv-rme.de/wertstoffhof/annahme-gebuehren/', checked_at: '2026-12-18',
     lat: 50.36825, lng: 7.386389,
     source_url: 'https://www.azv-rme.de/wertstoffhof/allgemeine-informationen/',
   }),
@@ -45,6 +50,8 @@ export default [
     phone: '0261 129-4545',
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://servicebetrieb.koblenz.de/abfallwirtschaft/wertstoffhof/',
+    holidays: 'closed', checked_at: '2026-12-18',
+    accepts: A({ 'grof-restafval': 'kostenfrei (haushaltsübliche Mengen; Kleinteile gebührenpflichtig)', elektrisch: 'kostenfrei', puin: 'gegen Gebühr, max. 100 l, 4 Mal im Jahr' }),
     lat: 50.3891943, lng: 7.5973654,
     source_url: 'https://servicebetrieb.koblenz.de/abfallwirtschaft/wertstoffhof/',
   }),

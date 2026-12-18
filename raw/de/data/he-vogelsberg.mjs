@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Vogelsbergkreis (06535). The Zweckverband Abfallwirtschaft Vogelsbergkreis (ZAV) runs the Entsorgungszentrum Vogelsberg
 // (EZV) at the Deponie Bastwald; it is the central drop-off for Elektroaltgeräte and bulky/household waste.
 const src = 'https://www.zav-online.de/entsorgungszentrum-vogelsberg.html';
@@ -14,6 +14,9 @@ export default [
       'Angenommen u. a.: Restmüll, Papier/Pappe, Batterien, Sperrmüll, Baustellenabfälle, mineralischer Bauschutt in kleinen Mengen, alle Elektroaltgeräte (privat), Altreifen, Grünabfall, Mineralfasern und Asbest (luftdicht verpackt), A4-Holz, Altmetall.',
       'Nicht angenommen: Sonderabfälle (bis auf Ausnahmen), Erdaushub, Gelber-Sack-Abfall, Altglas.',
     ],
+    accepts: A({ restafval: 'Pauschalen bis 100 kg, darüber nach Gewicht', papier: '', batterijen: '', 'grof-restafval': '', 'bouw-sloopafval': '', puin: 'nur kleine Mengen', elektrisch: 'alle Elektroaltgeräte (privat)', 'koel-vries': '', banden: '', tuinafval: '',
+    mineralwolle: 'luftdicht verpackt', asbest: '132,70 € pro t; luftdicht verpackt', 'c-hout': '', metaal: '' }), not_accepted: ['kca', 'grond', 'pmd', 'glas'],
+    none: ['payment', 'limits', 'access', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: src,
   }),
 ];

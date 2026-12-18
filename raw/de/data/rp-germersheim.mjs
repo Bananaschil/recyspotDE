@@ -1,4 +1,7 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
+const gerAcc = { metaal: 'kostenlos', banden: 'in Einzelfällen gegen Gebühr', 'bouw-sloopafval': 'gegen Gebühr', gips: 'gegen Gebühr', puin: 'gegen Gebühr', grond: 'gegen Gebühr', glas: 'kostenlos (Bruchglas)', vlakglas: 'kostenlos (Bruchglas)', cd: 'kostenlos',
+  elektrisch: 'kostenlos (Privathaushalte)', 'koel-vries': 'kostenlos (Privathaushalte)', lampen: 'kostenlos', frituurvet: 'kostenlos', tuinafval: 'Hecken- und Baumschnitt gebündelt kostenlos; Laub, Gras gegen Gebühr', hout: 'gegen Gebühr', 'c-hout': 'gegen Gebühr',
+  kurk: 'kostenlos', folie: 'gegen Gebühr', papier: 'kostenlos (Privathaushalte)', mineralwolle: 'nur luftdicht verpackt, gegen Gebühr', restafval: 'gegen Gebühr', 'grof-restafval': 'kostenlos (Privathaushalte)' };
 // Landkreis Germersheim (Kreisverwaltung, Abfallwirtschaft): Wertstoffhöfe Westheim, Berg, Rülzheim (+ Problemmüll-Sammelstelle Rülzheim).
 const B = 'https://www.abfallwirtschaft-germersheim.de/wir-nehmen-an/';
 const FEES = 'https://www.abfallwirtschaft-germersheim.de/files/abfallwirtschaft-germersheim/online-service/satzungen%20und%20wertstoffhoefe/Geb%C3%BChren%20Selbstanlieferung%20ab%202023.pdf';
@@ -18,6 +21,7 @@ const hof = (city, site, name, address, page, phone, extra = {}) => L({
   fees_source_url: FEES,
   exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
   exceptions_source_url: EXC,
+  accepts: A(gerAcc), checked_at: '2026-12-18',
   phone, source_url: B + page + '.html', ...extra,
 });
 export default [
@@ -26,10 +30,12 @@ export default [
   }),
   hof('Berg (Pfalz)', 'wertstoffhof', 'Wertstoffhof Berg', 'An der L545 zwischen Berg (Neulauterburg) und Scheibenhardt', 'wertstoffhof-berg', '07277 433', {
     district: 'Neulauterburg',
+    accepts: A({ ...gerAcc, asbest: 'gegen Gebühr, Bedingungen vorab erfragen' }),
     notes: ['Anfahrt ist ausgeschildert.', 'Asbestzementplatten gegen Gebühr nur hier (Anlieferungsbedingungen vorab erfragen).', 'Weihnachtsbäume kostenlos.'],
   }),
   hof('Rülzheim', 'wertstoffhof', 'Wertstoffhof Rülzheim', 'Mozartstraße 27, 76761 Rülzheim', 'wertstoffhof-ruelzheim', '07272 7005-0 oder 0800 2676266 (kostenlos)', {
     hazardous: true,
+    accepts: A(Object.fromEntries(Object.entries(gerAcc).filter(([k]) => k !== 'tuinafval'))), not_accepted: ['tuinafval'],
     notes: ['Auf dem Gelände der PreZero Service Süd GmbH im Gewerbegebiet Süd; Einfahrt in der Gutenbergstraße.', 'Keine Grünabfälle.', 'Problemmüll-Sammelstelle am gleichen Ort mit gleichen Öffnungszeiten; Problemmüll persönlich beim Personal abgeben.'],
   }),
 ];

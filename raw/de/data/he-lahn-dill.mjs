@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Lahn-Dill-Kreis (06532). Abfallwirtschaft Lahn-Dill (AWLD, Eigenbetrieb des Kreises) runs the AWZ Aßlar and the Wertstoffhöfe
 // in the Gemeinden; all hours from the AWLD Wertstoffhof list.
 const src = 'https://www.awld.de/de/Unsere-Standorte/Wertstoffhoefe/';
@@ -8,7 +8,9 @@ const common = {
   kreis: '06532', operator: op, appointment: 'none', source_url: src, exceptions: hol, exceptions_source_url: src,
   access: 'Nur Wertstoffe aus privaten Haushalten; Anlieferung nur mit Pkw.',
   limits: 'Max. 2 m³ pro Tag und Anlieferer; Alttextilien max. 1 m³ pro Tag.',
-  hours_note: 'An gesetzlichen Feiertagen geschlossen.',
+  hours_note: 'An gesetzlichen Feiertagen geschlossen.', holidays: 'closed', checked_at: '2026-12-18',
+  accepts: A({ tuinafval: '', hout: '', puin: '', metaal: '', cartridges: '', cd: '', papier: '', pmd: 'in transparenten Säcken', textiel: 'max. 1 m³ pro Tag' }), not_accepted: ['elektrisch'],
+  none: ['fees', 'payment', 'phone'],
   notes: ['Angenommen: Grünschnitt, Altholz, Bauschutt, Altmetall, Druckerpatronen/Toner, CDs/DVDs, Papier/Pappe, Leichtverpackungen (in transparenten Säcken), Alttextilien. Keine Elektrokleingeräte.'],
 };
 const sum = (hours, label = 'April bis Oktober') => ({ label, hours: H(hours), period: { from: '04-01', to: '10-31' } });
@@ -21,7 +23,22 @@ export default [
     hours_note: 'An gesetzlichen Feiertagen sowie Karsamstag, Heiligabend und Silvester geschlossen.',
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),
     exceptions_source_url: 'https://www.awld.de/de/Unsere-Standorte/AWZ-Asslar/',
-    fees_source_url: 'https://www.awld.de/de/Gebuehren-Preise/Preisliste-AWZ-Asslar/',
+    fees: [{ item: 'Altpapier, Altmetalle, Elektroschrott, Batterien, Leichtverpackungen, Altkleider, Altglas (ohne Flachglas)', price: 'kostenfrei' },
+      { item: 'Bauschutt, Altholz A I-III, Grünschnitt (Anlieferung im Pkw bis 2 m³/Tag; Bauschutt für Bürger des Lahn-Dill-Kreises ohne Stadt Wetzlar)', price: 'kostenfrei' },
+      { item: 'Altreifen Pkw/Zweirad', price: '8,00 €/Stk.' }, { item: 'Reifen Sondergröße bis / ab 80 cm Durchmesser', price: '25,00 € / 40,00 €/Stk.' },
+      { item: 'Altholz A I-III', price: '70,00 €/t; pauschal 25,00 € pro m³, mind. 5,00 €' }, { item: 'Altholz A IV', price: '120,00 €/t; pauschal 50,00 € pro m³, mind. 10,00 €' },
+      { item: 'Grünschnitt', price: '80,00 €/t; pauschal 10,00 € pro m³, mind. 5,00 €' },
+      { item: 'Bodenaushub unbelastet / Bauschutt sortenrein', price: '60,00 €/t; pauschal 30,00 € pro m³, mind. 6,00 €' },
+      { item: 'Asbesthaltige Abfälle (haushaltsübliche Kleinmengen)', price: '300,00 €/m³' }, { item: 'Mineralfaserhaltige Abfälle (haushaltsübliche Kleinmengen)', price: '240,00 €/m³' },
+      { item: 'Gemischte Abfälle / Baumischabfälle / Restabfälle, nicht sortierfähig', price: '280,00 €/t; pauschal 60,00 € pro m³, mind. 12,00 €' },
+      { item: 'Feuerlöscher', price: '18,00 €/Stk.' }, { item: 'Big-Bag (Verkauf)', price: '12,00 € / 18,00 €/Stk.' }],
+    fees_year: 2026, fees_source_url: 'https://www.awld.de/de/Gebuehren-Preise/Preisliste-AWZ-Asslar/',
+    accepts: A({ papier: 'kostenfrei', metaal: 'kostenfrei', elektrisch: 'kostenfrei', batterijen: 'kostenfrei', pmd: 'kostenfrei', textiel: 'kostenfrei', glas: 'kostenfrei (ohne Flachglas)',
+      puin: 'kostenfrei im Pkw bis 2 m³/Tag; sonst 60,00 €/t, pauschal 30,00 € pro m³', grond: '60,00 €/t, pauschal 30,00 € pro m³', hout: 'kostenfrei im Pkw bis 2 m³/Tag; sonst 70,00 €/t, pauschal 25,00 € pro m³',
+      'c-hout': '120,00 €/t, pauschal 50,00 € pro m³', tuinafval: 'kostenfrei im Pkw bis 2 m³/Tag; sonst 80,00 €/t, pauschal 10,00 € pro m³', boomstronken: '', banden: '8,00 €/Stk. (Pkw/Zweirad)',
+      asbest: '300,00 €/m³ (haushaltsübliche Kleinmengen)', mineralwolle: '240,00 €/m³ (haushaltsübliche Kleinmengen)', restafval: '280,00 €/t, pauschal 60,00 € pro m³', 'bouw-sloopafval': '280,00 €/t, pauschal 60,00 € pro m³' }),
+    holidays: 'closed', limits: 'Kostenfreie Wertstoffe (Bauschutt, Altholz, Grünschnitt) nur im Pkw bis 2 m³ pro Tag; unter 200 kg wird pauschal nach Volumen abgerechnet.',
+    access: 'Kostenfreier Bauschutt nur für Bürger des Lahn-Dill-Kreises (ohne Stadt Wetzlar).', none: ['payment'], checked_at: '2026-12-18',
     notes: ['Auch größere Wertstoffmengen und Elektrogeräte werden angenommen (kostenpflichtig laut Preisliste).', 'Deponie, Wertstoffhof, Asbestmonolager.'],
     source_url: 'https://www.awld.de/de/Unsere-Standorte/AWZ-Asslar/',
   }),
@@ -48,6 +65,7 @@ export default [
     hours_note: 'Samstags vom 1. Samstag im März bis zum 1. Samstag im Dezember 8-13 Uhr, April bis Oktober zusätzlich mittwochs 16-18 Uhr; danach bis Jahresende geschlossen. Im Januar und Februar nur am 1. Samstag des Monats 10-12 Uhr. An gesetzlichen Feiertagen geschlossen.',
     notes: ['Angenommen: Grünschnitt, Metallschrott, Bauschutt, unbehandeltes Holz, Papier/Pappe/Kartonagen, CDs/DVDs. Keine weiße und braune Ware.'],
     limits: 'Max. 2 m³ pro Tag und Anlieferer; laut Gemeinde nur Pkw und Pkw-Kombi.',
+    accepts: A({ tuinafval: '', metaal: '', puin: '', hout: '(unbehandelt)', papier: '', cd: '' }),
     source_url: 'https://greifenstein.de/rathaus-politik/betriebe/abfallentsorgung-von-a-z', checked_at: '2026-12-18' }),
   W({ city: 'Haiger', site: 'huettenstrasse', name: 'Wertstoffhof Haiger', address: 'Hüttenstraße 18 (Bauhof), Haiger', hours: H('sa 09:00-14:00') }),
   W({ city: 'Herborn', site: 'rehberg', name: 'Wertstoffhof Herborn', address: 'Rehberg (Stadion), Herborn', hours: H('sa 08:00-13:00') }),

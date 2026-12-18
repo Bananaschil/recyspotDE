@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Darmstadt-Dieburg (06432): Wertstoffhöfe der Städte und Gemeinden as listed by the ZAW (Zweckverband Abfall- und
 // Wertstoffeinsammlung). Hours/addresses/coordinates from the ZAW location map (MyMüll embed on zaw-online.de), fees from the ZAW page.
 const src = 'https://www.zaw-online.de/wertstoffhoefe/';
@@ -17,8 +17,18 @@ const common = {
     { item: 'Elektrokleingeräte', price: 'kostenlos' },
   ],
   notes: ['Mindestgebühr je Anlieferung 1,00 €.'],
+  access: 'Nur Kleinmengen aus dem privaten Bereich (Renovierungs- und Bauabfälle).',
+  none: ['payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
 };
-const hof = (r) => L({ ...common, ...r, notes: [...common.notes, ...(r.notes || [])] });
+const acc = { restafval: '6,50 € pro 100 l (hausmüllähnlich, brennbar)', 'bouw-sloopafval': '8,50 € pro 100 l (sperrig, überlang); 17,50 € pro 100 l (gemischt, mineralisch)', gips: '8,50 € pro 100 l (Gipskartonplatten)',
+  vlakglas: '17,50 € pro 100 l', puin: '6,50 € pro 100 l (schwer); 8,50 € pro 100 l (leichte Baumaterialien)', hout: '3,00 € pro 100 l (unbehandelt / leicht behandelt)', 'c-hout': '5,00 € pro 100 l (stark behandelt, imprägniert)', metaal: 'kostenlos (Eisenschrott)' };
+const hof = (r) => {
+  const n = (r.notes || []).join(' ');
+  const papier = n.includes("Papier/Kartonagen kostenlos") ? { papier: 'kostenlos' } : n.includes("Papier/Kartonagen gegen Gebühr") ? { papier: 'gebührenpflichtig' } : {};
+  const elektro = /Eppertshausen/.test(r.name) ? {} : { elektrisch: 'kostenlos (Kleingeräte)' };
+  const kuehl = r.site === 'loeserbecken' ? { 'koel-vries': '' } : {};
+  return L({ ...common, accepts: A({ ...acc, ...papier, ...elektro, ...kuehl }), ...(r.site === 'loeserbecken' ? {} : { not_accepted: ['koel-vries'] }), ...r, notes: [...common.notes, ...(r.notes || [])] });
+};
 const yr = (from, to, label, hours) => [{ label, hours: H(hours), period: { from, to } }];
 export default [
   hof({ city: 'Alsbach-Hähnlein', site: 'winczy', name: 'Wertstoffhof Winczy', operator: 'Fa. Johann Winczy', address: 'An der Quelllache 18, Alsbach-Hähnlein',

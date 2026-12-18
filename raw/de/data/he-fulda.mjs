@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Fulda (06631). All Wertstoffhöfe are listed (with hours, accepted waste, coordinates) in the Landkreis's Abfall-Navi
 // (https://www.landkreis-fulda.de/de/service/abfallentsorgung/abfall-navi/), which embeds the AWIDO portal of the Kreis.
 // Operators are not named there; the municipal Höfe are listed under their Stadt/Gemeinde.
@@ -13,8 +13,13 @@ const std = (gruen, extra = '') => ({
   fees_source_url: src,
   limits: 'Kleinmengen bis 1 m³ je Abfallart; Abfälle getrennt anliefern.',
   notes: [`In haushaltsüblichen Mengen auch ${extra}elektrische/elektronische Kleingeräte. Keine Elektrogroßgeräte (Kühl-/Gefriergeräte, Fernseher, Monitore).`],
+  accepts: A({ papier: 'kostenlos (bis 1 m³)', metaal: 'kostenlos (bis 1 m³)', ...(gruen ? { tuinafval: 'kostenlos (bis 1 m³)' } : {}),
+    hout: 'gebührenpflichtig (bis 1 m³)', puin: 'gebührenpflichtig (bis 1 m³)', 'bouw-sloopafval': 'gebührenpflichtig (bis 1 m³)', elektrisch: 'nur Kleingeräte in haushaltsüblichen Mengen',
+    ...(/Altglas/.test(extra) ? { glas: '' } : {}), ...(/Leuchtstoff/.test(extra) ? { lampen: '' } : {}), ...(/batterien/.test(extra) ? { batterijen: '' } : {}), ...(/korken/i.test(extra) ? { kurk: '' } : {}) }),
+  not_accepted: ['koel-vries'],
+  none: ['payment', 'access', 'holidays', 'exceptions', 'phone'], checked_at: '2026-12-18',
 });
-const W = (o) => L({ kreis: '06631', appointment: 'none', source_url: src, ...o });
+const W = (o) => L({ kreis: '06631', appointment: 'none', source_url: src, ...o, ...(o.phone && o.none ? { none: o.none.filter((k) => k !== 'phone') } : {}) });
 export default [
   W({ city: 'Kalbach', site: 'aez', name: 'Abfallwirtschafts- und Energiezentrum Kalbach (Wertstoffhof)', operator: 'Landkreis Fulda',
     address: 'Büchenberger Str. 32, 36148 Kalbach', phone: '0661 / 6006 -7879',
@@ -90,7 +95,10 @@ export default [
     kreis: '06631', city: 'Fulda', site: 'langebrueckenstrasse', name: 'Wertstoffhof Fulda',
     operator: 'Stadt Fulda', address: 'Langebrückenstraße 42, 36037 Fulda',
     hours: H('di-fr 09:00-17:30; sa 09:00-13:30'), appointment: 'none',
-    hours_note: 'Zwischen den Jahren nur am 22., 23., 29. und 30.12. geöffnet; regulär wieder ab 05.01.2027.',
+    hours_note: 'Zwischen den Jahren nur am 22., 23., 29. und 30.12. geöffnet; regulär wieder ab 05.01.2027.', checked_at: '2026-12-18',
+    accepts: A({ papier: '', glas: '', folie: '', piepschuim: '', pmd: '', metaal: '', banden: '1,50 € / 3,00 € je Stück (ohne / mit Felge, bis 5 Stück)', batterijen: '', lampen: '',
+      'grof-restafval': '3,00 € je Sperrstück (bis 3 Teile)', elektrisch: '(Kleingeräte)', puin: '3,00 € bis 50 l, 6,00 € bis 250 l, 9,00 € bis 500 l', 'bouw-sloopafval': '6,00 € bis 50 l, 12,00 € bis 250 l, 18,00 € bis 500 l', kurk: '', textiel: '' }),
+    not_accepted: ['tuinafval'], none: ['payment', 'phone', 'holidays'],
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 }),
     exceptions_source_url: 'https://www.fulda.de/serviceportal/eintrag/wertstoffhof',
     access: 'Nur für Fuldaer Bürgerinnen und Bürger; Personalausweis oder Grundabgabenbescheid für Stichproben bereithalten (bei Zweitwohnsitz Meldebescheinigung). Keine gewerblichen Wertstoffe.',

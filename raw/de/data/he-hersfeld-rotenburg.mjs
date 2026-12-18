@@ -1,4 +1,4 @@
-import { H, L, X } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Landkreis Hersfeld-Rotenburg (06632). The Abfallwirtschafts-Zweckverband (AZV) runs one Entsorgungszentrum with
 // Wertstoffannahme (the only entry in the "Wertstoffhof" category of its Abfall-Navi). Städte/Gemeinden run own
 // Recycling-/Bauhöfe; the AZV refers to the Gemeindeverwaltungen for them.
@@ -16,6 +16,8 @@ export default [
     fees: [{ item: 'Altmetalle, Altglas, Altpapier, Styropor, Verpackungsabfälle, Alttextilien, Elektroaltgeräte, Altbatterien', price: 'kostenfrei' }],
     fees_source_url: src,
     notes: ['Außerdem Anlieferung von Hausmüll, Sperrmüll, Bau- und Abbruchabfällen, Grünabfällen, Altholz und asbesthaltigen Abfällen (gebührenpflichtig). Anmeldeschein kann vorab ausgefüllt werden.'],
+    accepts: A({ metaal: 'kostenfrei', glas: 'kostenfrei', papier: 'kostenfrei', piepschuim: 'kostenfrei', pmd: 'kostenfrei', textiel: 'kostenfrei', elektrisch: 'kostenfrei', batterijen: 'kostenfrei',
+    restafval: 'gebührenpflichtig', 'grof-restafval': 'gebührenpflichtig', 'bouw-sloopafval': 'gebührenpflichtig', tuinafval: 'gebührenpflichtig', hout: 'gebührenpflichtig', asbest: 'gebührenpflichtig' }), none: ['limits', 'access', 'holidays'],
     source_url: src,
     checked_at: '2026-12-18',
   }),
@@ -36,6 +38,8 @@ export default [
     ],
     fees_source_url: 'https://webedit.dd-media.eu/webeditupload/heringen-de/dateien/St%C3%A4dt.%20Einrichtungen/Preisliste_Wertstoffhof_2025.pdf',
     notes: ['Kein Bauschutt, keine Sonderabfälle, keine Mineralwolle, kein Asbest.'],
+    accepts: A({ tuinafval: 'Gras/Laub 3,00 € je angefangene 100 l; Hecken- und Baumschnitt 4,00 € bis 0,5 m³', 'bouw-sloopafval': '3,00 € bis 50 l bis 72,00 € bis 1 m³', metaal: 'kostenlos' }),
+    not_accepted: ['puin', 'kca', 'mineralwolle', 'asbest'], none: ['payment', 'holidays', 'exceptions'],
     source_url: 'https://www.heringen.de/staedtische_einrichtungen/wertstoffhof_im_ried/wertstoffhof.html',
     verify: '[quelle] Keine Hausnummer auf einer offiziellen Seite (nur „Im Ried“); Saisongrenzen laut Stadtseite: letzter Tag 2026 am 11.11., erster Tag 2027 am 03.03.', checked_at: '2026-12-18',
   }),
@@ -58,6 +62,8 @@ export default [
       'Der MZV ist für die Abfallabfuhr in Bebra, Ronshausen und Rotenburg an der Fulda zuständig.',
       'Annahme u. a. von Sperrmüll, Altholz, Altmetall, Altreifen, Altkleidern, Altglas, Papier/Pappe, Bauschutt, Bau- und Abbruchabfällen, Erdaushub, Grünabfall, Elektroschrott, Batterien, Leuchtstoffröhren, Kunststoffen, Flachglas, Rigips und Porenbeton. Geeichte Fahrzeugwaage; Verkauf von Erde und Rindenmulch.',
     ],
+    accepts: A({ 'grof-restafval': 'gebührenpflichtig', hout: '', metaal: '', banden: '', textiel: '', glas: '', papier: '', puin: '', 'bouw-sloopafval': '', grond: '', tuinafval: '4,50 € je 500 l',
+    elektrisch: 'kostenfrei', batterijen: '', lampen: '', 'harde-kunststof': '', vlakglas: '', gips: '' }), none: ['payment', 'limits', 'access', 'holidays'],
     source_url: 'https://www.mzv-rotenburg-bebra.de/abfallberatung/wertstoffhof/wertstoffhof.html',
     checked_at: '2026-12-18',
   }),

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Saarland Höfe NOT run by the EVS: ZKE Saarbrücken, EZV Völklingen, LAZ Lebach, Städte St. Ingbert, Merzig, St. Wendel.
 const rng = (from, to) => {
   const o = {};
@@ -27,6 +27,9 @@ const zkeCommon = {
   notes: ['Leichtverpackungen nur in durchsichtigen Säcken (kostenfrei).', 'Telefonische Auskunft nur über das ZKE-Servicecenter.'],
   exceptions_source_url: zkeHours,
   source_url: zke,
+  accepts: A({ textiel: 'kostenlos', tuinafval: '', pmd: 'kostenlos (in transparenten Säcken)', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', 'grof-restafval': 'bis 1 m³ kostenlos, darüber 5,00 € pro m³',
+    restafval: '7,60 € pro 70-l-Sack (max. 3 Säcke)', banden: '3,30 € ohne, 4,40 € mit Felge', puin: '70,00 € pro t', kca: 'nur zur Schadstoff-Annahme (Wochentag je Zentrum)' }),
+  none: ['holidays'], checked_at: '2026-12-18',
 };
 
 export default [
@@ -43,6 +46,8 @@ export default [
     alt_hours: [{ label: 'Sommer (15.03.–14.11.)', hours: H('di,fr 16:00-20:00; sa 10:00-14:00'), period: { from: '03-15', to: '11-14' } }],
     payment: 'Nur Barzahlung',
     hazardous: false,
+    accepts: A({ papier: 'kostenlos', textiel: 'kostenlos', elektrisch: 'kostenlos', 'koel-vries': 'kostenlos', lampen: 'kostenlos', batterijen: 'kostenlos', metaal: 'kostenlos', tuinafval: 'kostenpflichtig' }),
+    not_accepted: ['harde-kunststof', 'grof-restafval', 'hout', 'puin', 'kca'],
     fees: [{ item: 'Papier, Kartonagen, Altkleider, Elektrogeräte, Kühlgeräte, Lampen, Kabel, Batterien, Metalle', price: 'kostenlos' }, { item: 'Grünschnitt', price: 'kostenpflichtig' }],
     limits: 'Haushaltsübliche Mengen bis 1 m³; keine Kunststoffe, kein Sperrmüll, kein Holz, kein Bauschutt, kein Sondermüll.',
     hours_note: 'Winterschließung vom 01.12.2026 bis einschließlich 31.01.2027.',
@@ -57,6 +62,9 @@ export default [
     address: 'Hans-Großwendt-Ring 6, Gewerbepark Ost, 66333 Völklingen',
     hours: H('mi,fr 08:30-17:00; sa 08:00-14:00'),
     notes: ['Mit Grünschnittannahmestelle.', 'Ökomobil (Schadstoffe) laut EZV am ersten Samstag im Monat auf dem Wertstoffhof.'],
+    accepts: A({ 'grof-restafval': 'bis 1 m³ kostenlos, darüber gegen Entgelt', elektrisch: 'kostenlos (Fernseher, Monitore gegen Entgelt)', batterijen: 'kostenlos (auch Kfz-Batterien)', metaal: 'kostenlos bis 30 kg', pmd: 'kostenlos (transparente Säcke)',
+      puin: 'gegen Entgelt', 'bouw-sloopafval': 'gegen Entgelt', gips: 'gegen Entgelt', hout: 'gegen Entgelt', 'koel-vries': 'gegen Entgelt', banden: 'gegen Entgelt', tuinafval: 'separate Einfahrt; vom 28.11.2026 bis 02.03.2027 geschlossen' }),
+    access: 'Nur für Abfälle aus privaten Völklinger Haushalten.',
     exceptions: X(rng('2026-12-24', '2027-01-05')), exceptions_source_url: 'https://www.ezv-vk.de/aktuelles.php',
     hours_note: 'Vom 24.12.2026 bis einschließlich 05.01.2027 geschlossen, ab 06.01.2027 wieder zu den gewohnten Zeiten.',
     source_url: 'https://www.ezv-vk.de/wertstoffhof.php', checked_at: '2026-12-18' }),
@@ -74,6 +82,9 @@ export default [
     ],
     fees_source_url: 'https://www.lebach.de/fileadmin/Dokumente_und_Grafiken/Abfall/Wertstoffhof/A4_Preisliste_WEH_neu_01.01.2026.pdf',
     limits: 'Max. 2 m³ pro Tag; kostenfrei bis 1 m³.',
+    accepts: A({ papier: 'kostenlos', elektrisch: 'kostenlos', batterijen: 'kostenlos (auch Starterbatterien)', metaal: 'kostenlos', kurk: 'kostenlos', 'grof-restafval': 'bis 1 m³ kostenlos, darüber 10,00 € je angefangenem m³',
+      tuinafval: 'gebührenpflichtig; nur 01.02.-30.11. und nur für Lebacher', hout: 'gebührenpflichtig', 'c-hout': 'gebührenpflichtig', puin: 'gebührenpflichtig (ohne Gips)', 'bouw-sloopafval': 'gebührenpflichtig' }),
+    not_accepted: ['dakleer', 'mineralwolle', 'banden'], holidays: 'closed', checked_at: '2026-12-18',
     notes: ['Keine Annahme von Bitumen, Dachpappe, Stein- und Glaswolle, Autoreifen und schadstoffhaltigen Flüssigkeiten.', 'Grünschnitt nur vom 01.02. bis 30.11. und nur für Lebacher Bürger.', 'Keine Annahme von gewerblichen Entsorgern und Entrümplern.'],
     hours_note: 'Geschlossen an Feiertagen, Fastnachtsdienstag, Karsamstag, am Tag des Mariä-Geburtsmarktes, Heiligabend und Silvester.',
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),
@@ -108,6 +119,9 @@ export default [
     limits: 'Max. 5 m³ pro Tag und Grundstück; Sperrmüll max. 3 m³; Möbel müssen zerlegt angeliefert werden.',
     hazardous: true,
     notes: ['Kein Restabfall, kein Grünschnitt, keine Dämmstoffe; Sperrmüll nicht in Säcken.'],
+    accepts: A({ papier: 'kostenlos', metaal: 'kostenlos', elektrisch: 'kostenlos', glas: 'kostenlos', folie: 'kostenlos', 'harde-kunststof': 'kostenlos', batterijen: 'kostenlos', 'grof-restafval': '4,00 € Pkw, 7,00 € Anhänger', hout: '4,00 € Pkw, 7,00 € Anhänger',
+      puin: '7,00 € Pkw, 10,00 € Anhänger', 'bouw-sloopafval': '7,00 € Pkw, 10,00 € Anhänger', kca: '7,00 € Pkw', banden: '3,00 € ohne, 4,00 € mit Felge' }),
+    not_accepted: ['restafval', 'tuinafval', 'mineralwolle'],
     source_url: 'https://www.merzig.de/leben-in-merzig/abfall-und-abwasser/wertstoffzentrum/' }),
 
   // --- Kreisstadt St. Wendel

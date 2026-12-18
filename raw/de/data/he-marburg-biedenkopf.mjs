@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Landkreis Marburg-Biedenkopf (06534). Abfallwirtschaft Lahn-Fulda (ALF) runs the Entsorgungszentrum in Marburg-Wehrda;
 // the Stadt Marburg (DBM) and some Städte/Gemeinden run their own Wertstoffhöfe.
 const alf = 'https://www.a-lf.de/lk-marburg-biedenkopf/oeffnungszeiten-und-preise/';
@@ -20,6 +20,8 @@ export default [
     fees_source_url: 'https://www.a-lf.de/uploads/Gebuehren_und_Preise/2026-01-01_Gebuehren_MR_ALF.pdf',
     payment: 'Bar oder EC-Karte',
     notes: ['Abfälle unter 200 kg werden als Kleinmenge pauschal abgerechnet.', 'Keine Gelben Säcke.'],
+    accepts: A({ restafval: '225,00 € pro t', 'grof-restafval': '225,00 € pro t', tuinafval: '78,00 € pro t; Kleinmengen ab 1,50 €', puin: '80,00 € pro t; bis 50 l pauschal 8,00 € (max. 1 t)', asbest: '190,00 € pro t (in Big Bags; nicht Fr ab 12 Uhr und Sa)',
+    mineralwolle: '355,00 € pro t; 80-l-Sack 3,50 €', banden: '250,00 € pro t' }), not_accepted: ['pmd'], holidays: 'closed', limits: 'Bauschutt max. 1 t pro Anlieferung; unter 200 kg pauschal als Kleinmenge.', none: ['access'], checked_at: '2026-12-18',
     source_url: alf,
   }),
   L({
@@ -32,6 +34,8 @@ export default [
     fees_source_url: 'https://dbm.marburg.de/portal/seiten/preisliste-servicehof-am-krekel-900004069-23001.html?rubrik=900000008',
     payment: 'Kartenzahlung möglich',
     notes: ['Auch ein Kofferraum voll Sperrmüll kann abgegeben werden.', 'Gelbe Säcke können in Marburg nur hier abgegeben werden.'],
+    accepts: A({ papier: 'kostenlos', metaal: 'kostenlos (Kleinmengen)', pmd: 'kostenlos (Gelbe Säcke)', restafval: 'kostenpflichtig (in Säcken)', gips: 'kostenpflichtig (geringe Mengen)', banden: 'kostenpflichtig', 'grof-restafval': 'ein Kofferraum voll' }),
+    limits: 'Sperrmüll bis ein Kofferraum voll; Rigips nur geringe Mengen.', none: ['holidays', 'exceptions'],
     source_url: 'https://dbm.marburg.de/stadtunterhaltung/servicehof-am-krekel/',
   }),
   L({
@@ -42,6 +46,7 @@ export default [
     hours_note: 'Abweichungen an Feiertagen und zwischen den Jahren, siehe Abfallkalender.',
     fees_source_url: 'https://stadtallendorf.de/loadDocument.phtml?FID=2605.11562.1&Ext=PDF',
     notes: ['Angenommen u. a. Metalle, Elektroschrott, Kühlgeräte, Altpapier, Styropor, Gelbe Säcke sowie Kleinmengen Grünschnitt, Bauschutt, Sperrmüll und Restmüll.', 'Am zweiten Samstag im Monat 10-12 Uhr Sondermüllfahrzeug des Landkreises.'],
+    accepts: A({ metaal: '', elektrisch: '', 'koel-vries': '', papier: '', piepschuim: '', pmd: 'Gelbe Säcke', tuinafval: 'Kleinmengen', puin: 'Kleinmengen', 'grof-restafval': 'Kleinmengen', restafval: 'Kleinmengen' }),
     source_url: 'https://stadtallendorf.de/Leben/Ver-und-Entsorgung/Abfallwirtschaft/Wertstoffhof/',
   }),
   // --- Round 4: INTEGRAL gGmbH (Elektroaltgeräte im Auftrag der Kommunen, z. B. laut kirchhain.de) ---
@@ -53,6 +58,7 @@ export default [
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),
     exceptions_source_url: 'https://integral-online.de/dienstleistung/recyclinghof',
     notes: ['Annahme von Elektro- und Elektronik-Altgeräten und Metallschrott sowie Altkleidern; keine sonstigen Abfälle.', 'Kostenlose Abholung von Elektroaltgeräten im ganzen Landkreis nach Anmeldung (06421 944 144).'],
+    accepts: A({ elektrisch: '', 'koel-vries': '', metaal: '', textiel: '' }), none: ['fees', 'limits', 'payment', 'access', 'holidays'], checked_at: '2026-12-18',
     source_url: 'https://integral-online.de/dienstleistung/recyclinghof',
   }),
   L({
@@ -63,6 +69,7 @@ export default [
     exceptions: X({ '2026-12-28': 0, '2026-12-29': 0, '2026-12-30': 0, '2026-12-31': 0, '2027-01-01': 0 }),
     exceptions_source_url: 'https://integral-online.de/dienstleistung/recyclinghof',
     notes: ['Annahme von Elektro- und Elektronik-Altgeräten und Metallschrott; keine sonstigen Abfälle.'],
+    accepts: A({ elektrisch: '', 'koel-vries': '', metaal: '' }), none: ['fees', 'limits', 'payment', 'access', 'holidays'],
     source_url: 'https://integral-online.de/dienstleistung/recyclinghof', checked_at: '2026-12-18',
     verify: '[quelle] INTEGRAL (integral-online.de, Stand Dez. 2026) nennt Mo-Fr 7:30-16:00; biedenkopf.de (Elektro-Altgeräte) nennt Mo-Do 7:30-15:00, Fr 7:30-13:00.',
   }),

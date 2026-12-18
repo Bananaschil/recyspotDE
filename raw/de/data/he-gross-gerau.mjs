@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Kreis Groß-Gerau (06433). Riedwerke Kreis Groß-Gerau / AWS Abfall-Wirtschafts-Service GmbH run the Abfallzentrum Büttelborn,
 // the Sonnenwerk Bischofsheim and several municipal Wertstoffhöfe; Rüsselsheim/Raunheim via Städteservice, Kelsterbach via FFR GmbH.
 const aws = 'https://aws-service.com/entsorgung/wertstoffhoefe/';
@@ -7,6 +7,10 @@ const op = 'AWS Abfall-Wirtschafts-Service GmbH (Riedwerke Kreis Groß-Gerau)';
 const xmasLong = X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-28': 0, '2026-12-29': 0, '2026-12-30': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0 });
 const xmasShort = X({ '2026-12-24': 0, '2026-12-31': 0 });
 const gruenFrei = 'Grünabfall für Bürger aus Biebesheim, Büttelborn, Nauheim, Stockstadt, Trebur, Gernsheim und Riedstadt kostenlos.';
+// Feiertage: aws-service.com nennt keine Regel; holidays nur wo eine Seite es sagt.
+const awsNone = { none: ['payment', 'access', 'limits', 'holidays', 'phone'], checked_at: '2026-12-18' };
+const awsSmall = (x = {}) => A({ restafval: '8,50 € pro 100 l', 'grof-restafval': '8,50 € pro 100 l', puin: '7,50 € pro 100 l (max. 5 % Fremdstoffe)', hout: '5,00 € pro 100 l (A1-A3)', banden: '7,50 € pro Stück',
+  tuinafval: 'kostenlos für Bürger aus Biebesheim, Büttelborn, Nauheim, Stockstadt, Trebur, Gernsheim und Riedstadt', metaal: 'kostenlos', papier: 'kostenlos', textiel: 'kostenlos', elektrisch: 'kostenlos', ...x });
 const smallFees = [
   { item: 'Rest-/Sperrmüll', price: '8,50 € pro 100 l' },
   { item: 'Bauschuttgemisch (max. 5 % Fremdstoffe)', price: '7,50 € pro 100 l' },
@@ -32,6 +36,9 @@ export default [
     fees: [...tonFees, { item: 'Asbesthaltige Abfälle', price: '166,60 € pro t (Mindestpreis 7,50 €)' }, { item: 'Mineralfaser-Dämmstoffe', price: '666,40 € pro t (Mindestpreis 10,00 €)' }],
     fees_source_url: 'https://aws-service.com/wertstoffhof/buettelborn/',
     notes: ['Mengen unter 200 kg werden pauschal abgerechnet.', gruenFrei, 'Asbest luftdicht in BigBags/Asbestsäcken, Mineralwolle in verschlossenen reißfesten Säcken anliefern.'],
+    accepts: A({ asbest: '166,60 € pro t (mind. 7,50 €), luftdicht verpackt', mineralwolle: '666,40 € pro t (mind. 10,00 €)', puin: '53,55 € pro t (mind. 7,50 €); Pkw-Kofferraum sortenrein 7,50 €', grond: '53,55 € pro t (mind. 7,50 €)',
+      restafval: '291,55 € pro t (mind. 8,50 €); Pkw 8,50 €', 'bouw-sloopafval': '291,55 € pro t (mind. 8,50 €)', piepschuim: '702,10 € pro t (mind. 8,50 €)', tuinafval: '53,55 € pro t (mind. 7,50 €); ' + 'kostenlos für Bürger aus Biebesheim, Büttelborn, Nauheim, Stockstadt, Trebur, Gernsheim und Riedstadt',
+      hout: '77,35 € pro t (mind. 7,50 €)', 'c-hout': '180,00 € pro t (mind. 7,50 €)', banden: '7,50 € bis 16 Zoll, 15,00 € größer 16 Zoll' }), ...awsNone,
     source_url: aws,
   }),
   L({
@@ -42,6 +49,9 @@ export default [
     fees: [...tonFees, { item: 'Bauschutt sortenrein, PKW-Kofferraum (bis 100 l)', price: '7,50 €' }, { item: 'Grünabfall, PKW-Kofferraum (bis 80 l)', price: '7,50 €' }, { item: 'Altreifen bis 16" / größer 16"', price: '7,50 € / 15,00 € pro Stück' }],
     fees_source_url: 'https://aws-service.com/wertstoffhof/bischofsheim/',
     notes: ['Rüsselsheimer Bürger: Bauschutt (100 l), Grünabfall, Sperrmüll und unbehandeltes Altholz (je 1 m³) pro Woche kostenlos; Ausweiskontrolle am Wiegehaus.', 'Für Bischofsheimer ist nur Grünabfall aus Privathaushalten kostenlos.', 'Alle Elektroaltgeräte werden angenommen.'],
+    accepts: A({ restafval: '291,55 € pro t (mind. 8,50 €); Pkw 8,50 €', 'bouw-sloopafval': '291,55 € pro t (mind. 8,50 €)', puin: '53,55 € pro t (mind. 7,50 €); Pkw-Kofferraum sortenrein 7,50 €', grond: '53,55 € pro t (mind. 7,50 €)',
+      tuinafval: '53,55 € pro t (mind. 7,50 €); Pkw-Kofferraum 7,50 €', piepschuim: '702,10 € pro t (mind. 8,50 €)', hout: '77,35 € pro t (mind. 7,50 €)', 'c-hout': '180,00 € pro t (mind. 7,50 €)', banden: '7,50 € bis 16 Zoll, 15,00 € größer 16 Zoll',
+      textiel: 'kostenlos', elektrisch: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos' }), ...awsNone,
     source_url: aws,
   }),
   L({
@@ -51,7 +61,7 @@ export default [
     exceptions: xmasLong, exceptions_source_url: awsHol,
     fees: [...smallFees.slice(0, 1), { item: 'Bauschuttgemisch (max. 5 % Fremdstoffe)', price: '7,50 € pro 100 l' }, { item: 'Holz A1-A3', price: '5,00 € pro 100 l' }, { item: 'Holz A4', price: '8,50 € pro 100 l' }, ...smallFees.slice(3)],
     fees_source_url: 'https://aws-service.com/wertstoffhof/gernsheim/',
-    notes: [gruenFrei], source_url: aws,
+    notes: [gruenFrei], accepts: awsSmall({ 'c-hout': '8,50 € pro 100 l' }), ...awsNone, source_url: aws,
   }),
   L({
     kreis: '06433', city: 'Trebur', site: 'bauhof', name: 'Wertstoffhof Trebur', operator: op,
@@ -60,7 +70,7 @@ export default [
     exceptions: xmasLong, exceptions_source_url: awsHol,
     fees: [{ item: 'Bauschutt/Erdaushub', price: '7,50 € pro 100 l' }, { item: 'Restmüll/Baumischabfall', price: '8,50 € pro 100 l' }, ...smallFees.slice(2)],
     fees_source_url: 'https://aws-service.com/wertstoffhof/trebur/',
-    notes: [gruenFrei], source_url: aws,
+    notes: [gruenFrei], accepts: awsSmall({ grond: '7,50 € pro 100 l', 'bouw-sloopafval': '8,50 € pro 100 l' }).filter((a) => a.type !== 'grof-restafval'), ...awsNone, source_url: aws,
   }),
   L({
     kreis: '06433', city: 'Riedstadt', district: 'Erfelden', site: 'erfelden', name: 'Wertstoffhof Riedstadt-Erfelden', operator: op,
@@ -70,7 +80,7 @@ export default [
     exceptions: xmasLong, exceptions_source_url: awsHol,
     fees: [...smallFees.slice(0, 2), { item: 'Erdaushub sortenrein', price: '7,50 € pro 100 l' }, ...smallFees.slice(2)],
     fees_source_url: 'https://aws-service.com/wertstoffhof/erfelden/',
-    notes: [gruenFrei], source_url: aws,
+    notes: [gruenFrei], accepts: awsSmall({ grond: '7,50 € pro 100 l (sortenrein)' }), ...awsNone, source_url: aws,
   }),
   L({
     kreis: '06433', city: 'Mörfelden-Walldorf', site: 'an-den-nussbaeumen', name: 'Wertstoffhof Mörfelden-Walldorf', operator: op,
@@ -82,6 +92,8 @@ export default [
     exceptions: xmasLong, exceptions_source_url: awsHol,
     fees: [{ item: 'Rest-/Sperrmüll, Bauschuttgemisch, Holz A1-A4', price: '2,00 € pro 100 l' }, { item: 'Altreifen ohne / mit Felge', price: '2,00 € / 4,00 € pro Stück' }, { item: 'Grünabfall, Metalle, Papier/Kartonagen, E-Schrott', price: 'kostenlos' }],
     fees_source_url: 'https://aws-service.com/wertstoffhof/moerfelden-walldorf/',
+    accepts: A({ restafval: '2,00 € pro 100 l', 'grof-restafval': '2,00 € pro 100 l', puin: '2,00 € pro 100 l', hout: '2,00 € pro 100 l', 'c-hout': '2,00 € pro 100 l', banden: '2,00 € ohne / 4,00 € mit Felge pro Stück',
+      tuinafval: 'kostenlos', metaal: 'kostenlos', papier: 'kostenlos', elektrisch: 'kostenlos' }), ...awsNone, none: ['payment', 'limits', 'holidays', 'phone'],
     source_url: aws,
   }),
   L({
@@ -90,6 +102,7 @@ export default [
     hours: H('mo,do 09:00-18:00; di,mi,fr 09:00-17:00; sa 08:00-17:00'), appointment: 'none',
     hours_note: 'An Feiertagen geschlossen.',
     exceptions: X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 }), exceptions_source_url: 'https://www.staedteservice.de/ueber-uns/adressenffnungszeiten/',
+    holidays: 'closed', checked_at: '2026-12-18',
     source_url: 'https://www.staedteservice.de/ueber-uns/adressenffnungszeiten/',
   }),
   L({
@@ -98,6 +111,7 @@ export default [
     hours: H('mi 13:00-16:15; sa 09:00-11:45'), appointment: 'none',
     hours_note: 'An Feiertagen geschlossen.',
     exceptions: X({ '2026-12-26': 0 }), exceptions_source_url: 'https://www.staedteservice.de/ueber-uns/adressenffnungszeiten/',
+    holidays: 'closed', checked_at: '2026-12-18',
     source_url: 'https://www.staedteservice.de/ueber-uns/adressenffnungszeiten/',
   }),
   L({
@@ -107,6 +121,8 @@ export default [
     access: 'Nur für Kelsterbacher Bürgerinnen und Bürger mit Abfällen aus Kelsterbach; Ausweiskontrolle möglich. Keine Gewerbeabfälle.',
     limits: 'Haushaltsübliche Mengen: pro Öffnungstag 3 m³ bzw. 100 kg.',
     notes: ['Angenommen u. a. Gartenabfälle, Batterien, Leuchtstoffröhren, Styropor, Metallschrott, Sperrmüll, Bauschutt (sortenrein), Holz, Elektroschrott.', 'Mineralwolle nur verschlossen in KMF-Säcken. Kein Asbest, keine Dachpappe.'],
+    accepts: A({ tuinafval: '', batterijen: 'Klein- und Autobatterien', lampen: '', piepschuim: 'sauber', metaal: '', 'grof-restafval': '', 'bouw-sloopafval': 'hausmüllähnlich', puin: 'sortenrein', hout: '', elektrisch: '', mineralwolle: 'nur verschlossen in KMF-Säcken' }),
+    not_accepted: ['asbest', 'dakleer'], none: ['fees', 'payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://kelsterbach.de/Stadt-Region/Abfallentsorgung/Wertstoffhof/',
   }),
   L({
@@ -119,6 +135,9 @@ export default [
     exceptions_source_url: 'https://www.gigu.de/service-rathaus/standorte-oeffnungszeiten/recyclinghof/',
     access: 'Nur für Privatpersonen, kein gewerblicher Zugang.',
     notes: ['Einige Abfallarten kostenfrei, andere gegen Gebühr. Sammelcontainer für Elektrokleingeräte.'],
+    accepts: A({ tuinafval: 'Äste bis 5 cm Durchmesser', metaal: 'ohne Kfz-Teile', puin: '0,10 € pro kg (bis ca. 100 kg)', banden: '2,50 € ohne / 5,00 € mit Felge pro Stück', lampen: 'Glühbirnen und Halogenröhren', elektrisch: 'Kleingeräte' }),
+    fees: [{ item: 'Reiner Bauschutt (bis ca. 100 kg)', price: '0,10 € pro kg' }, { item: 'Pkw-Altreifen ohne / mit Felge', price: '2,50 € / 5,00 € pro Stück' }], fees_source_url: 'https://www.gigu.de/service-rathaus/standorte-oeffnungszeiten/recyclinghof/',
+    limits: 'Bauschutt nur in kleinen Mengen bis etwa 100 kg; Äste bis 5 cm Durchmesser.', none: ['payment', 'phone', 'holidays'],
     source_url: 'https://www.gigu.de/service-rathaus/standorte-oeffnungszeiten/recyclinghof/',
     checked_at: '2026-12-18',
     verify: '[quelle] Keine Straße/Hausnummer auf einer offiziellen Seite; Stadt nennt nur die Lage zwischen den Stadtteilen nahe der A60-Auffahrt.',
@@ -132,6 +151,9 @@ export default [
       { item: 'Bauschutt (bis 250 l pro Anlieferung), Metallschrott (bis 2 m³)', price: '5,00 € je Anlieferung' }, { item: 'Altreifen', price: '5,00 € pro Stück' }],
     fees_source_url: 'https://www.nauheim.de/Bauen-Umwelt-Entwicklung/Ver-und-Entsorgung/Bauhof/',
     notes: ['Keine Elektrogroßgeräte, kein Sperrmüll, kein Sondermüll, kein behandeltes Holz.'],
+    accepts: A({ tuinafval: 'kostenlos', papier: 'kostenlos', glas: 'kostenlos', textiel: 'kostenlos', elektrisch: 'kostenlos (Kleingeräte)', lampen: 'kostenlos', kurk: 'kostenlos', cd: 'kostenlos', batterijen: 'kostenlos',
+      puin: '5,00 € je Anlieferung (bis 250 l)', metaal: '5,00 € je Anlieferung (bis 2 m³)', banden: '5,00 € pro Stück' }), not_accepted: ['koel-vries', 'grof-restafval', 'kca', 'c-hout'], hazardous: false, payment: 'Gebühr gegen Quittung am Recyclinghof',
+    limits: 'Bauschutt bis 250 l, Metallschrott bis 2 m³ pro Anlieferung.', none: ['phone', 'access', 'holidays', 'exceptions'],
     source_url: 'https://www.nauheim.de/Bauen-Umwelt-Entwicklung/Ver-und-Entsorgung/Bauhof/',
     verify: '[saison] Gemeindeseite zeigt nur die Winterzeiten (Dez. bis Anfang März); Sommerzeiten ab März derzeit nicht online, im Frühjahr prüfen.', checked_at: '2026-12-18',
   }),

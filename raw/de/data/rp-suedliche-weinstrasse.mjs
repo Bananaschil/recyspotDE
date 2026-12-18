@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Eigenbetrieb WertstoffWirtschaft (EWW) Landkreis Südliche Weinstraße: WertstoffWirtschaftszentren Nord (Edesheim) and Süd (Billigheim-Ingenheim).
 // Grünabfall-Annahmestellen (Offenbach, Annweiler, Kirrweiler, Steinfeld, Rohrbach) are green-only and out of scope.
 const SRC = 'https://www.suedliche-weinstrasse.de/einrichtungen/eww/wertstoffwirtschaftszentren/';
@@ -8,7 +8,18 @@ const hof = (city, site, name, address, hours, satDates, extra = {}) => L({
   rules: [R('08:00-12:00', { dates: satDates })],
   hours_note: 'Annahmeschluss jeweils eine halbe Stunde vor Schließung. Samstags nur an einzelnen Terminen (etwa alle zwei Wochen) von 8 bis 12 Uhr geöffnet; Termine bis Dezember 2027 auf der Seite der Kreisverwaltung und im SÜW-WertstoffWegweiser.',
   appointment: 'none',
-  fees: [{ item: 'Sperrmüll, Haushalts- und Gewerbeabfälle, Bauschutt, Holz, Teppiche', price: 'gebührenpflichtig' }],
+  fees: [
+    { item: 'Abfälle zur Beseitigung', price: '285,79 € pro t bzw. 85,74 € pro m³' },
+    { item: 'Bioabfälle', price: '110,52 € pro t' },
+    { item: 'Bauschutt unbelastet', price: '68 € pro t bzw. 98 € pro m³' },
+    { item: 'Gipskartonplatten', price: '245 € pro t' },
+    { item: 'Holz A3 / A4', price: '80 € / 115 € pro t' },
+    { item: 'Altreifen bis 80 cm', price: '4 € pro Stück' },
+  ],
+  fees_year: 2027,
+  accepts: A({ restafval: '285,79 € pro t', 'grof-restafval': '285,79 € pro t', tuinafval: 'privat bis 3 m³ ohne Entgelt, sonst 25 € pro m³', puin: '68 € pro t bzw. 98 € pro m³', gips: '245 € pro t', hout: 'A3 80 € pro t', 'c-hout': 'A4 115 € pro t',
+    boomstronken: '55 € pro t', banden: '4 € (bis 80 cm)', altolie: '0,20 € pro l', piepschuim: 'nur Verpackung, 7,50 € pro m³', elektrisch: '', metaal: '' }),
+  not_accepted: ['grond'], checked_at: '2026-12-18',
   fees_source_url: 'https://www.suedliche-weinstrasse.de/einrichtungen/eww/gebuehren-privatr-entgelte/',
   notes: ['Nimmt fast alle Wertstoff- und Abfallarten an, z. B. Grünabfälle, Elektrogeräte, Aluminium und Weißblech.', 'Bei Unklarheit vorher anrufen: 06341 940-440.'],
   exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),

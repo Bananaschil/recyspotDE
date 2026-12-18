@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Schwalm-Eder-Kreis (06634). Abfallwirtschaft Lahn-Fulda (ALF) runs the Entsorgungszentrum Wabern and the Müllumschlagstation
 // Schwalmstadt (both take small private deliveries). The Kompostierungsanlage Homberg takes only green waste (out of scope).
 const src = 'https://www.a-lf.de/schwalm-eder-kreis/oeffnungszeiten-und-preise/';
@@ -15,6 +15,7 @@ export default [
     fees_source_url: 'https://www.a-lf.de/uploads/Gebuehren_und_Preise/2026-01-01_Gebuehren_SEK_ALF.pdf',
     payment: 'EC-Karte an der Waage (Kleinanlieferplatz); keine Kartenzahlung bei Grünabfällen.',
     notes: ['Annahme von Schadstoffkleinmengen laut Abfallratgeber der ALF.'],
+    accepts: A({ banden: '250,00 € pro t', tuinafval: 'im Dezember und Januar keine Annahme', kca: 'Kleinmengen' }), holidays: 'closed', none: ['limits', 'access'], checked_at: '2026-12-18',
     source_url: src,
   }),
   L({
@@ -34,6 +35,8 @@ export default [
     ],
     fees_source_url: 'https://www.a-lf.de/uploads/Gebuehren_und_Preise/2025-02-11-Preisliste_MUS_Schwalmstadt.pdf',
     limits: 'Max. 8 Reifen pro Anlieferung.',
+    accepts: A({ hout: '7,00 € bis 0,2 m³', restafval: '7,00 € bis 0,2 m³', 'grof-restafval': '7,00 € bis 0,2 m³', puin: '8,00 € bis 50 l; 150,00 € pro m³', mineralwolle: '3,50 € pro 80-l-Sack', papier: 'kostenlos', metaal: 'kostenlos', cd: 'kostenlos', banden: 'max. 8 pro Anlieferung' }),
+    holidays: 'closed', none: ['payment', 'access'], checked_at: '2026-12-18',
     source_url: src,
   }),
   // --- Round 4 ---
@@ -57,6 +60,8 @@ export default [
     ],
     fees_source_url: 'https://www.melsungen.de/leben-in-melsungen/abfall/',
     notes: ['Annahme von Grünabfall, Altkleidern und Bauschutt-Kleinmengen.'],
+    accepts: A({ tuinafval: 'bis 0,5 m³ pro Tag kostenlos, darüber 2,50 € je 0,5 m³', textiel: '', puin: '5,00 € pauschal (Pkw/Kombi ohne Anhänger), sonst 23,00 € je 0,5 m³' }),
+    limits: 'Pflanzliche Abfälle kostenlos bis 0,5 m³ (Kofferraum) pro Tag.', none: ['payment', 'phone', 'holidays'], checked_at: '2026-12-18',
     source_url: 'https://www.melsungen.de/leben-in-melsungen/abfall/',
   }),
   // --- Round 6 ---
@@ -71,6 +76,7 @@ export default [
       'Annahme von privatem Grünabfall, unbelastetem Bauschutt (Kleinmengen), Elektro-Kleingeräten (Kantenlänge unter 30 cm) und Altkleidern.',
       'Grünabfall und Bauschutt sind gebührenpflichtig (Satzung über die Benutzung von Sammelplätzen für pflanzliche Abfälle und Bauschuttkleinmengen).',
     ],
+    accepts: A({ tuinafval: 'gebührenpflichtig, nach 3 Fraktionen getrennt', puin: 'gebührenpflichtig, max. 1 m³', elektrisch: 'Kleingeräte unter 30 cm Kantenlänge', textiel: '' }), none: ['payment', 'access', 'holidays', 'exceptions'],
     source_url: 'https://www.frielendorf.de/rathaus-politik/verwaltung/abfallbeseitigung/service-am-bauhof/',
     checked_at: '2026-12-18',
   }),
@@ -85,6 +91,7 @@ export default [
     fees: [{ item: 'Bauschutt', price: '23,00 € je angefangenen ½ m³' }],
     fees_source_url: 'https://www.neuental.de/abfallkalender.html',
     notes: ['Annahme von Grünabfällen, Baum- und Heckenschnitt, Bauschutt-Kleinmengen und Elektro-Kleingeräten (Kantenlänge unter 30 cm).'],
+    accepts: A({ tuinafval: 'nach 3 Fraktionen getrennt', puin: '23,00 € je angefangenen ½ m³', elektrisch: 'Kleingeräte unter 30 cm Kantenlänge' }), none: ['payment', 'phone', 'access', 'holidays', 'exceptions'],
     source_url: 'https://www.neuental.de/abfallkalender.html',
     checked_at: '2026-12-18',
   }),

@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Main-Taunus-Kreis (06436). RMD Rhein-Main Deponie GmbH runs the Wertstoffhof Flörsheim-Wicker; the Städte run their own Wertstoffhöfe.
 const rmd = 'https://www.deponiepark.de/wertstoffhoefe/';
 export default [
@@ -11,6 +11,13 @@ export default [
     fees_source_url: rmd,
     limits: 'Für Bürger aus Hochheim und Flörsheim (Ausweis) pro Arbeitstag kostenlos: bis 600 l bestimmter Wertstoffe (Holz A I-III, Papier/Pappe, Grünabfälle, Hartkunststoffe, Flachglas) oder 50 l Bauschutt; größere Mengen werden insgesamt verwogen und berechnet.',
     notes: ['Mindestlast 200 kg wird berechnet.', 'Sammelstelle für Sonderabfall nur an gesonderten Terminen.', 'Kompostverkauf: 250 l für 4 €.'],
+    accepts: A({ hout: 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim bis 0,6 m³ pro Tag frei', tuinafval: 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim bis 0,6 m³ pro Tag frei', vlakglas: 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim bis 0,6 m³ pro Tag frei', 'harde-kunststof': 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim bis 0,6 m³ pro Tag frei', papier: 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim bis 0,6 m³ pro Tag frei', puin: 'gebührenpflichtig (Preisliste); für Flörsheim/Hochheim 50 l recyclingfähig frei', gips: 'gebührenpflichtig (Preisliste)', 'c-hout': 'gebührenpflichtig (Preisliste)', grond: 'gebührenpflichtig (Preisliste)',
+      restafval: 'gebührenpflichtig (Preisliste)', 'grof-restafval': 'gebührenpflichtig (Preisliste)', piepschuim: 'bis max. 2 m³ aus Privathaushalten', metaal: 'kostenfrei', banden: '7,00 € pro Pkw-Reifen',
+      asbest: 'nur Mo-Fr, nur in Asbest-Big-Bags, bis 1 t pro Tag', mineralwolle: 'nur Mo-Fr, nur in KMF-Big-Bags', elektrisch: 'für private Anlieferungen aus dem Main-Taunus-Kreis kostenfrei', 'koel-vries': '', lampen: '', batterijen: 'Autobatterien für Privat kostenlos' }),
+    accepts_source_url: 'https://www.deponiepark.de/wp-content/uploads/2026/03/20260309-Gebuehren-u-Preisliste-Wicker-Stand-12.03.2026.pdf', fees_year: 2026,
+    fees: [{ item: 'Bürger aus Flörsheim/Hochheim: bis 0,6 m³ Holz A I-III, Papier, Grünabfälle, Hartkunststoffe, Flachglas oder 50 l recyclingfähiger Bauschutt pro Tag', price: 'kostenfrei' }, { item: 'Pauschale private Kleinanlieferung getrennter Wertstoffe', price: '8,00 € je Anlieferung' }, { item: 'Pkw-/Motorradreifen', price: '7,00 € pro Stück' }, { item: 'Metallschrott', price: 'kostenfrei' }],
+    payment: 'Gebühren und Preise sind sofort fällig.', access: 'Freimengen nur für Bürger aus Flörsheim und Hochheim (Personalausweis); Hausmüll/Sperrmüll nur aus dem RMA-Gebiet.',
+    none: ['holidays'], checked_at: '2026-12-18',
     source_url: rmd,
   }),
   L({
@@ -21,6 +28,8 @@ export default [
     fees: [{ item: 'Anlieferung', price: 'grundsätzlich kostenfrei; Gebühren für einzelne Problemstoffe' }],
     fees_source_url: 'https://www.hofheim.de/politik-und-verwaltung/wertstoffhof',
     notes: ['Angenommen u. a. Altpapier, Bauschutt, Styropor, Windeln, Gartenabfälle, Kork, Metalle, Baustellenmischabfälle.'],
+    accepts: A({ papier: '', puin: 'bis 120 l', batterijen: '', cd: '', elektrisch: 'Kleingeräte', lampen: 'Leuchtstoffröhren', piepschuim: '', luiers: '', tuinafval: 'bis 0,5 m³', kurk: '', metaal: '', 'harde-kunststof': '', banden: '', 'c-hout': 'Türen und Fenster ohne Glas, belastetes Gebrauchtholz', 'bouw-sloopafval': '' }),
+    none: ['payment', 'holidays', 'exceptions'], checked_at: '2026-12-18',
     source_url: 'https://www.hofheim.de/politik-und-verwaltung/wertstoffhof',
   }),
   L({
@@ -38,6 +47,7 @@ export default [
     access: 'Für Bürgerinnen und Bürger von Bad Soden; bei Bedarf Personalausweis als Wohnsitznachweis.',
     exceptions: X({ '2027-01-02': 0, '2027-03-27': 0, '2027-03-29': 0, '2027-05-01': 0, '2027-05-17': 0, '2027-12-25': 0 }),
     notes: ['Auch Gartenabfall-Annahmestelle (15.02.-04.12.2027 kostenlos); Stammholz und Baumwurzeln nur hier.'],
+    accepts: A({ tuinafval: 'kostenlos', boomstronken: 'Stammholz und Baumwurzeln', elektrisch: 'Kleingeräte' }), accepts_source_url: 'https://www.bad-soden.de/stadt/abfall/mein-abfallkalender/badsoden-abfallkalender-2027.pdf?cid=zxm', checked_at: '2026-12-18',
     source_url: 'https://www.bad-soden.de/stadt/abfall/mein-abfallkalender/badsoden-abfallkalender-2027.pdf?cid=zxm',
   }),
   L({
@@ -54,6 +64,7 @@ export default [
     hours: H('mo,di,do 16:00-18:00; sa 09:00-13:00'), appointment: 'none',
     alt_hours: [{ label: 'Dezember bis Februar', hours: H('di 16:00-18:00; sa 09:00-12:00'), period: { from: '12-01', to: '02-28' } }],
     notes: ['Papier, Glas, Metalle, Elektrokleingeräte, Grüngut.'],
+    accepts: A({ papier: '', glas: '', metaal: '', elektrisch: 'Kleingeräte', tuinafval: '' }),
     source_url: 'https://www.sulzbach-taunus.de/kundenservice-rathaus/service/dienstleistungen-a-z/bauhof',
   }),
   L({
@@ -64,6 +75,8 @@ export default [
     access: 'Für Krifteler Bürgerinnen und Bürger; keine gewerblichen Abfälle.',
     fees: [{ item: 'Kleine Mengen Sperrmüll, Papier/Kartonagen, Metall, Batterien, Elektrokleingeräte, Grünabfall, Korken, Leuchtstoffröhren, Gelbe Säcke, Styropor, unbehandeltes Altholz', price: 'kostenlos' }],
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0, '2027-03-26': 0, '2027-03-27': 0, '2027-03-29': 0 }),
+    accepts: A({ 'grof-restafval': 'kleine Mengen, kostenlos', papier: 'kostenlos', metaal: 'kostenlos', batterijen: 'kostenlos', elektrisch: 'kostenlos (Kleingeräte)', tuinafval: 'kostenlos', kurk: 'kostenlos', lampen: 'kostenlos (Leuchtstoffröhren)', pmd: 'Gelbe Säcke', piepschuim: 'kostenlos', hout: 'kostenlos (unbehandelt)' }),
+    limits: 'Sperrmüll nur in kleinen Mengen; keine gewerblichen Abfälle.', none: ['payment', 'phone', 'holidays'],
     source_url: 'https://www.kriftel.de/rathaus-politik/verwaltung/abfall/abfallsammelstelle/',
     verify: '[saison] Gemeindeseite zeigt nur die Winterzeiten (01.11.2026 bis 30.04.2027); Sommerzeiten ab Mai nicht angegeben.', checked_at: '2026-12-18',
   }),

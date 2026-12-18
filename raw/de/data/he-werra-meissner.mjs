@@ -1,4 +1,4 @@
-import { H, L, X } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Werra-Meißner-Kreis (06636). One Abfallentsorgungsanlage / Wertstoffhof of the Kreis at the Deponie Am Breitenberg
 // (Meißner-Weidenhausen), run for the Kreis by Fehr-Knettenbrech. The Zweckverband Abfallwirtschaft (ZVA WMK) page
 // "Selbstanlieferung von Abfällen" names only this site.
@@ -23,6 +23,7 @@ export default [
       'Selbstanlieferung u. a. von Restmüll, Sperrmüll, Bauschutt, Altholz, Grünabfall, Elektro-Altgeräten und Sonderabfall. Kosten und Anlieferbedingungen nur beim Betreiber erfragen.',
       'Sonderabfälle aus Haushalten werden montags und samstags während der Öffnungszeiten persönlich angenommen (Pressemitteilung des Kreises, Febr. 2026).',
     ],
+    accepts: A({ restafval: '', 'grof-restafval': '', puin: '', hout: '', tuinafval: 'Mindestgebühr 11,66 € bis 90 kg', elektrisch: '', kca: 'montags und samstags persönlich' }), none: ['payment', 'limits', 'access', 'holidays'],
     source_url: zva,
     checked_at: '2026-12-18',
   }),

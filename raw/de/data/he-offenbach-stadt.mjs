@@ -1,4 +1,4 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 // Offenbach am Main, Stadt (06413). Wertstoffhof Dieselstraße, run by the Stadtwerke Offenbach group (Stadtservice / ESO).
 const src = 'https://www.offenbach.de/stadtwerke/stadtservice/Entsorgung/Wertstoffhof/wertstoffhof.php';
 export default [
@@ -14,6 +14,10 @@ export default [
     hazardous: true,
     hours_note: 'Schadstoffannahme (z. B. Farben und Lacke) jeden Samstag 08:30-14:00 Uhr.',
     notes: ['Annahme u. a. von Altmetall, Altreifen, Bauschutt (mineralisch), Glas/Flachglas, Sperrmüll-Kleinteilen, Styropor, Textilien und Batterien.'],
+    phone: '069 840004545', checked_at: '2026-12-18', none: ['payment', 'holidays', 'exceptions'],
+    accepts: A({ batterijen: 'Akkus bis 500 g, Auto- und Haushaltsbatterien', metaal: '', banden: '4 Pkw-Reifen pro Jahr kostenlos', puin: 'nur mineralisch, unbelastet', gips: '', elektrisch: '', tuinafval: '', hout: '', papier: 'ohne Mengenbegrenzung',
+      glas: '', vlakglas: '', kca: 'samstags 08:30-14:00 Uhr', 'grof-restafval': 'kleine Sperrmüllteile', piepschuim: 'nur Formteile aus Verpackungen', textiel: '', pmd: 'ohne Mengenbegrenzung',
+      asbest: 'gebührenpflichtig', mineralwolle: 'gebührenpflichtig', 'c-hout': 'gebührenpflichtig' }), not_accepted: ['restafval', 'grond'],
     source_url: src,
   }),
 ];

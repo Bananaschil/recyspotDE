@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, X, A } from '../lib.mjs';
 // Wiesbaden (06414): ELW – Entsorgungsbetriebe der Landeshauptstadt Wiesbaden. Three Wertstoffhöfe + Kleinannahmestelle auf der Deponie.
 const src = 'https://www.elw.de/wertstoffhoefe/kleinannahmestelle';
 const flyer = 'https://www.elw.de/fileadmin/elw_webseite/PDF/Wertstoffhofflyer_2026_02.pdf';
@@ -13,6 +13,14 @@ const common = {
   kreis: '06414', city: 'Wiesbaden', operator: 'ELW – Entsorgungsbetriebe der Landeshauptstadt Wiesbaden', appointment: 'none',
   access: 'Nur für Wiesbadenerinnen und Wiesbadener; Abfälle aus anderen Städten und Gemeinden werden nicht angenommen.',
   fees, fees_source_url: flyer, payment: 'Kartenzahlung möglich', source_url: src,
+  accepts: A({ glas: 'kostenfrei', textiel: 'kostenfrei', papier: 'kostenfrei', puin: 'kostenfrei (sortenrein, ohne Anhaftungen)', cd: 'kostenfrei', elektrisch: 'kostenfrei', 'koel-vries': 'kostenfrei', tuinafval: 'kostenfrei (Äste bis 12 cm)',
+    metaal: 'kostenfrei', 'grof-restafval': 'kostenfrei (Möbel)', matrassen: 'kostenfrei', kurk: 'kostenfrei (Flaschenkorken)', restafval: '7,50 € je angefangene 80 l', 'bouw-sloopafval': '10,40 € je angefangene 80 l',
+    gips: '10,40 € je angefangene 80 l', tapijt: '10,40 € je angefangene 80 l', vlakglas: '10,40 € je angefangene 80 l', dakleer: '10,40 € je angefangene 80 l', hout: 'Staffelpreis', 'c-hout': 'Staffelpreis',
+    mineralwolle: '23,40 € pro 700-l-KMF-Sack', banden: '5,20 € ohne / 10,50 € mit Felge pro Stück' }),
+  accepts_source_url: flyer,
+  exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: 'https://www.elw.de/aktuelle-meldungen/leerungstermine-rund-um-weihnachten-und-silvester',
+  none: ['holidays'], checked_at: '2026-12-18',
+  verify: '[2027] ELW und Grünflächenamt werden zum 1. Januar 2027 der Eigenbetrieb „Stadtservice Wiesbaden“; Betreibername und Website danach prüfen. https://www.elw.de/aktuelle-meldungen/die-elw-und-das-gruenflaechenamt-werden-zum-1-januar-2027-der-stadtservice-wiesbaden',
 };
 const hof = (r) => L({
   ...common, hours: H('di-fr 08:30-17:00; sa 08:30-16:00'),

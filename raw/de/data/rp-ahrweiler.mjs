@@ -1,4 +1,8 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
+const freeAcc = { metaal: 'frei', elektrisch: 'frei', 'koel-vries': 'frei', tuinafval: 'privat frei', papier: 'frei', kca: 'privat frei (haushaltsübliche Menge)', glas: 'frei (Behälterglas)', pmd: 'frei, max. 100 l pro Tag',
+  hout: '151 € pro t; unter 200 kg 30 €', puin: '75 € pro t; unter 200 kg 15 €', banden: 'ab 4,50 € pro Stück' };
+const fullAcc = A({ ...freeAcc, restafval: '286 € pro t; unter 200 kg 46,28 €', 'bouw-sloopafval': '286 € pro t; unter 200 kg 46,28 €', 'grof-restafval': 'privat mit Wertscheck 2x pro Jahr frei', asbest: '380 € pro t; unter 200 kg 75 €',
+  'c-hout': '151 € pro t; unter 200 kg 30 €', mineralwolle: '950 € pro t; unter 200 kg 190 €' });
 // AWB Ahrweiler AöR: AWZ Niederzissen, WSZ Remagen-Kripp, UWZ Leimbach.
 const B = 'https://www.meinawb.de/';
 const EXC = 'https://www.meinawb.de/weihnachten-und-neujahr-geänderte-abfuhrtermine-und-öffnungszeiten';
@@ -22,7 +26,7 @@ const hof = (city, site, name, address, page, hours, extra = {}) => L({
   fees_source_url: B + page, hazardous: true,
   limits: 'Verkaufsverpackungen max. 100 l (0,1 m³) pro Tag.',
   exceptions: X({ '2026-12-24': '12:00', '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': '12:00', '2027-01-01': 0 }),
-  exceptions_source_url: EXC,
+  exceptions_source_url: EXC, appointment: 'none', accepts: fullAcc, accepts_source_url: B + page, checked_at: '2026-12-18',
   source_url: B + page, ...extra,
 });
 const SPLIT = H('mo-fr 08:00-12:00,13:00-16:00; sa 08:30-13:00');
@@ -35,6 +39,7 @@ export default [
   hof('Remagen', 'kripp', 'Wertstoffzentrum Remagen-Kripp', 'Ringofenstraße, 53424 Remagen', 'wsz-remagen-kripp', SPLIT, {
     district: 'Kripp',
     fees: [...common, { item: 'Erdaushub unbelastet', price: '€ 46 pro t; Kleinmenge unter 200 kg € 9' }],
+    accepts: A({ ...freeAcc, kca: 'privat frei, nur mittwochs', hout: '151 € pro t; unter 200 kg 30 €; Kofferraum 15 €', grond: '46 € pro t; unter 200 kg 9 €' }),
     fees_source_url: FEES,
     notes: ['Hinter Beton-Union.', 'Problemabfälle privat nur mittwochs 10-12 und 13-15 Uhr.'],
   }),

@@ -1,4 +1,7 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
+const WACC = { papier: 'kostenlos', metaal: 'kostenlos', glas: 'kostenlos', elektrisch: 'kostenlos', batterijen: 'kostenlos', lampen: 'kostenlos', textiel: 'kostenlos', pmd: 'kostenlos (Wertstoffsäcke)', 'grof-restafval': 'Hausrat kostenlos bis 4 m³ pro Quartal',
+  puin: 'bis 10 l kostenlos; verwertbar 1,00 €, nicht verwertbar 2,50 € je 100 l', tuinafval: '1,00 € je 100 l (Laub kostenlos)', grond: '1,00 € je 100 l', hout: 'A I-III 1,00 € je 100 l', 'c-hout': 'A IV 2,00 € je 100 l', restafval: '2,50 € je 100 l',
+  banden: '5,00 € je Stück (bis 22 Zoll, max. 8 pro Jahr)', altolie: 'kostenlos bis 10 l', gips: '2,50 € je 100 l (nicht verwertbarer Bauschutt)', vlakglas: '1,00 € je 100 l (verwertbarer Bauschutt)' };
 // ebwo AöR (Entsorgungs- und Baubetrieb der Stadt Worms): Wertstoffhof Bobenheimer Straße plus the small Wertstoffhöfe
 // attached to the Kompostanlage Entenpfuhl and the Bauschuttdeponie Worms-Nord.
 const B = 'https://www.ebwo.de/de/web/ebwo/';
@@ -21,9 +24,9 @@ export default [
     appointment: 'none',
     access: GEW,
     limits: RULES + ' Keine Anlieferung mit Lkw.',
-    fees: FEES, fees_source_url: WSH,
+    fees: FEES, fees_source_url: WSH, accepts: A(WACC),
     notes: ['Nähe Weinsheim, beschildert.', 'Altöl bis 10 Liter und wasserlösliche Farben/Lacke kostenlos; lösemittelhaltige Farben nur bei der mobilen Schadstoffsammlung.'],
-    source_url: WSH, checked_at: '2026-12-16',
+    source_url: WSH, checked_at: '2026-12-18',
   }),
   L({
     kreis: '07319', city: 'Worms', district: 'Industriegebiet Worms-Nord III', site: 'entenpfuhl', name: 'Wertstoffhof an der Kompostanlage Entenpfuhl',
@@ -36,7 +39,8 @@ export default [
     fees: [{ item: 'Grünabfall (Kompostanlage)', price: '€ 18,00 je m³' }, { item: 'Laub', price: 'gebührenfrei' }, { item: 'Stämme über 30 cm Ø, Wurzelballen', price: '€ 30,00 je m³' }],
     fees_source_url: B + 'Kompostanlage.php',
     notes: ['Direkt neben der Kläranlage; Zufahrt nur über die Straße Langgewann, nicht direkt von der B 9.', 'Grünabfall ohne Mengenbegrenzung, aber ohne Fremdstoffe.'],
-    source_url: B + 'Kompostanlage.php', checked_at: '2026-12-16',
+    accepts: A({ tuinafval: '18,00 € je m³ (Laub kostenlos)', boomstronken: '30,00 € je m³ (Stämme über 30 cm, Wurzelballen)' }),
+    source_url: B + 'Kompostanlage.php', checked_at: '2026-12-18',
   }),
   L({
     kreis: '07319', city: 'Worms', district: 'Worms-Nord', site: 'bauschuttdeponie', name: 'Bauschuttdeponie Worms-Nord mit Wertstoffhof',
@@ -49,6 +53,7 @@ export default [
     fees_source_url: B + 'Bauschuttdeponie.php',
     payment: 'Bar, EC-Karte, Kredit- und Debitkarte.',
     notes: ['Über einen ausgeschilderten Wirtschaftsweg ab Firma Hasit, direkt neben der A61.', 'Größere Mengen Bauschutt, Erdaushub, Gipskarton und Asbest (angefeuchtet, in Folie) gegen Gebühr nach Gewicht.'],
-    source_url: B + 'Bauschuttdeponie.php', checked_at: '2026-12-16',
+    accepts: A({ papier: 'kostenlos', pmd: 'kostenlos (Wertstoffsäcke)', 'grof-restafval': 'Hausrat kostenlos bis 4 m³', tuinafval: 'Laub kostenlos', puin: 'bis 10 l kostenlos, größere Mengen nach Gewicht', metaal: 'kostenlos', glas: 'kostenlos', asbest: '280,00 € je t (angefeuchtet, in Folie)', grond: 'nach Gewicht', gips: 'nach Gewicht' }),
+    source_url: B + 'Bauschuttdeponie.php', checked_at: '2026-12-18',
   }),
 ];
