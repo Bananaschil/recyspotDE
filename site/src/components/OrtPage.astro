@@ -2,34 +2,47 @@
 import Base from '../layouts/Base.astro';
 import LocationCard from './LocationCard.astro';
 import LeadBlock from './LeadBlock.astro';
-import { DAYS, ortUrl, needsVerification, kreisUrl, landOf, landUrl, orteInKreis, isOpenLoc, list, plural, inK } from '../lib/data.mjs';
+import { DAYS, ortUrl, hasEn, needsVerification, kreisUrl, landOf, landUrl, orteInKreis, isOpenLoc, list, plural, inK, homeUrl, GUIDE_URL } from '../lib/data.mjs';
+import { T } from '../lib/i18n.mjs';
 import { periodActive } from '../lib/season.mjs';
-const { o } = Astro.props;
+// English versions exist only for towns in kreisfreie Städte (hasEn).
+const { o, lang = 'de' } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
 const k = o.kreis;
 const land = landOf(k);
 const term = o.term;
 const locs = o.locations;
 const open = locs.filter(isOpenLoc);
 const n = locs.length;
-const variants = [
+const variants = en ? [
+  `Recycling centre ${o.name} (${term}): opening hours and fees`,
+  `Recycling centre ${o.name}: opening hours and fees`,
+  `${o.name} recycling centre: opening hours`,
+  `${o.city} recycling centre`,
+] : [
   `${term} ${o.name}: Öffnungszeiten, Gebühren und Annahme`,
   `${term} ${o.name}: Öffnungszeiten und Gebühren`,
   `${term} ${o.name}: Öffnungszeiten`,
   `${term} ${o.city}: Öffnungszeiten`,
 ];
 const title = variants.find((v) => v.length <= 65) || variants[3];
-const names = (xs) => list(xs.map((l) => l.name));
+const names = (xs) => list(xs.map((l) => l.name), lang);
 const sat = open.filter((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat'));
 const appts = open.map((l) => l.appointment);
 const kreisTotal = k.locations.length;
-const summary = [
+const summary = (en ? [
+  n === 1 ? `${o.city} has one recycling centre (${term}): ${locs[0].name}.` : `${o.city} has ${n} recycling centres (${plural(term)}): ${names(locs)}.`,
+  open.length && sat.length === open.length ? (open.length > 1 ? 'All of them are also open on Saturday.' : 'Also open on Saturday.') : sat.length ? `Open on Saturday: ${names(sat)}.` : open.length ? 'Closed on Saturday.' : '',
+  appts.length && appts.every((a) => a === 'required') ? 'By appointment only.' : '',
+] : [
   n === 1 ? `In ${o.city} gibt es einen ${term}: ${locs[0].name}.` : `In ${o.city} gibt es ${n} ${plural(term)}: ${names(locs)}.`,
   open.length && sat.length === open.length ? (open.length > 1 ? 'Alle haben auch samstags geöffnet.' : 'Auch samstags geöffnet.') : sat.length ? `Samstags geöffnet: ${names(sat)}.` : open.length ? 'Samstags ist geschlossen.' : '',
   appts.length && appts.every((a) => a === 'required') ? 'Anlieferung nur mit Termin.' : '',
   !k.isCity && kreisTotal > n ? `${inK(k).replace(/^i/, "I")} gibt es insgesamt ${kreisTotal} Höfe.` : '',
-].filter(Boolean).join(' ');
+]).filter(Boolean).join(' ');
 const clip = (x, max = 155) => (x.length <= max ? x : x.slice(0, x.lastIndexOf(' ', max)).replace(/[,;:]$/, '') + '…');
-const withTail = summary + ' Öffnungszeiten, Gebühren und angenommene Abfälle von der offiziellen Quelle.';
+const withTail = summary + (en ? ' Opening hours, fees and accepted waste from the official source.' : ' Öffnungszeiten, Gebühren und angenommene Abfälle von der offiziellen Quelle.');
 const description = withTail.length <= 158 ? withTail : clip(summary);
 
 function postalAddress(l) {
@@ -41,7 +54,7 @@ function postalAddress(l) {
     addressCountry: 'DE',
   };
 }
-const pageUrl = new URL(ortUrl(o), Astro.site).href;
+const pageUrl = new URL(ortUrl(o, lang), Astro.site).href;
 function scheduleOn(l, iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return (l.alt_hours || []).find((a) => periodActive(a.period, { y, m, d }))?.hours || l.hours;
@@ -68,32 +81,34 @@ const schema = {
       }) } : {}),
     })),
     { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
-      { '@type': 'ListItem', position: 2, name: land.name, item: new URL(landUrl(land), Astro.site).href },
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(homeUrl(lang), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: land.name, item: new URL(landUrl(land, lang), Astro.site).href },
       ...(!k.isCity ? [{ '@type': 'ListItem', position: 3, name: k.label, item: new URL(kreisUrl(k), Astro.site).href }] : []),
       { '@type': 'ListItem', position: k.isCity ? 3 : 4, name: o.city },
     ] },
   ],
 };
 const others = orteInKreis(k).filter((x) => x.slug !== o.slug);
+const alternates = hasEn(o) ? { de: ortUrl(o, 'de'), en: ortUrl(o, 'en') } : null;
 ---
-<Base title={title} description={description} noindex={needsVerification(o)} schema={schema}>
+<Base title={title} description={description} noindex={needsVerification(o)} schema={schema} lang={lang} alternates={alternates}>
   <div class="narrow">
-    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span><a href={landUrl(land)}>{land.name}</a>{!k.isCity && <><span aria-hidden="true">›</span><a href={kreisUrl(k)}>{k.label}</a></>}<span aria-hidden="true">›</span>{o.city}</p>
+    <p class="crumbs"><a href={homeUrl(lang)}>{t.home}</a><span aria-hidden="true">›</span><a href={landUrl(land, lang)}>{land.name}</a>{!k.isCity && <><span aria-hidden="true">›</span><a href={kreisUrl(k)}>{k.label}</a></>}<span aria-hidden="true">›</span>{o.city}</p>
     <h1>{title}</h1>
     <p class="lede">{summary}</p>
+    {en && <p class="muted">Access rules, fees and notes are shown in German, exactly as the official source words them. <a href={GUIDE_URL}>How German recycling centres work →</a></p>}
   </div>
-  <h2 class="list-h">{n === 1 ? `${term} ${o.city}` : `${n} ${plural(term)} in ${o.city}`}</h2>
-  {n > 1 && <ul class="jump" aria-label="Höfe auf dieser Seite">{locs.map((l) => <li><a href={`#${l.id}`}>{l.name}</a></li>)}</ul>}
+  <h2 class="list-h">{en ? (n === 1 ? `Recycling centre ${o.city}` : `${n} recycling centres in ${o.city}`) : n === 1 ? `${term} ${o.city}` : `${n} ${plural(term)} in ${o.city}`}</h2>
+  {n > 1 && <ul class="jump" aria-label={en ? 'Locations on this page' : 'Höfe auf dieser Seite'}>{locs.map((l) => <li><a href={`#${l.id}`}>{l.name}</a></li>)}</ul>}
 
-  {locs.map((l) => <LocationCard l={l} />)}
+  {locs.map((l) => <LocationCard l={l} lang={lang} />)}
 
-  <LeadBlock city={o.city} />
+  <LeadBlock city={o.city} lang={lang} />
 
   {others.length > 0 && (
     <section class="narrow">
-      <h2>Weitere Höfe {inK(k)}</h2>
-      <ul class="cities">{others.map((x) => <li><a href={ortUrl(x)}>{x.city}{x.locations.length > 1 && <span class="muted">{x.locations.length}</span>}</a></li>)}</ul>
+      <h2>{en ? `More recycling centres in ${k.label}` : `Weitere Höfe ${inK(k)}`}</h2>
+      <ul class="cities">{others.map((x) => <li><a href={ortUrl(x, lang)}>{x.city}{x.locations.length > 1 && <span class="muted">{x.locations.length}</span>}</a></li>)}</ul>
     </section>
   )}
 
@@ -102,7 +117,10 @@ const others = orteInKreis(k).filter((x) => x.slug !== o.slug);
     // Per Hof: pick the schedule that applies today, mark it "gilt jetzt", highlight today's row,
     // set the open/closed badge (weekly hours + irregular rules + holiday exceptions) and list the next rule dates.
     const now = brusselsNow();
-    const WD: Record<string, string> = { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' };
+    const en = document.documentElement.lang === 'en';
+    const WD: Record<string, string> = en
+      ? { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' }
+      : { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' };
     document.querySelectorAll<HTMLElement>('article.loc').forEach((el) => {
       const rules = el.dataset.rules ? JSON.parse(el.dataset.rules) : [];
       if (rules.length) {
@@ -113,7 +131,7 @@ const others = orteInKreis(k).filter((x) => x.slug !== o.slug);
         const next = nextRuleDates(rules, now, 8).filter((x) => !shut.has(x.date) && !fixed.includes(x.date.slice(5))).slice(0, 3);
         const box = el.querySelector<HTMLElement>('.next-dates');
         if (box && next.length) {
-          box.querySelector('span')!.textContent = next.map((x) => { const [, m, d] = x.date.split('-'); return `${WD[x.day]} ${+d}.${+m}.`; }).join(', ');
+          box.querySelector('span')!.textContent = next.map((x) => { const [, m, d] = x.date.split('-'); return en ? `${WD[x.day]} ${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]}` : `${WD[x.day]} ${+d}.${+m}.`; }).join(', ');
           box.hidden = false;
         }
       }

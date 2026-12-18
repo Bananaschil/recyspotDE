@@ -1,17 +1,19 @@
 ---
 import { PARTNERS } from '../config.mjs';
-const { city } = Astro.props;
+import { T } from '../lib/i18n.mjs';
+const { city, lang = 'de' } = Astro.props;
+const t = T[lang];
 const items = Object.entries(PARTNERS).filter(([, p]) => p.url);
 ---
 {items.length > 0 && (
   <section class="cta">
-    <p class="cta-tag">Anzeige</p>
-    <h2>Zu viel für eine Fahrt zum Wertstoffhof{city ? ` in ${city}` : ''}?</h2>
+    <p class="cta-tag">{t.sponsored}</p>
+    <h2>{t.leadTitle(city)}</h2>
     <div class="grid">
       {items.map(([key, p]) => (
         <a href={p.url} rel="sponsored nofollow" target="_blank" data-partner={key} data-track="Partner click" data-track-partner={key} data-track-page={Astro.url.pathname}>
-          <strong>{p.label} →</strong>
-          <span>{p.blurb}</span>
+          <strong>{(lang === 'en' && p.label_en) || p.label} →</strong>
+          <span>{(lang === 'en' && p.blurb_en) || p.blurb}</span>
         </a>
       ))}
     </div>

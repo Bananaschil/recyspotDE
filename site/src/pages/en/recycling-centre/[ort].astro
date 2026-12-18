@@ -1,0 +1,10 @@
+---
+import OrtPage from '../../../components/OrtPage.astro';
+import { orte, hasEn } from '../../../lib/data.mjs';
+// English pages for the towns in kreisfreie Städte only.
+export function getStaticPaths() {
+  return orte().filter(hasEn).map((o) => ({ params: { ort: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+---
+<OrtPage o={o} lang="en" />

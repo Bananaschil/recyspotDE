@@ -2,6 +2,7 @@
 import raw from '../data/locations-de.json';
 import KREISE from '../data/kreise.json';
 import WASTE_JSON from '../data/waste-de.json';
+import { WASTE_EN } from './waste-en.mjs';
 
 export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 export const locations = raw.locations;
@@ -73,7 +74,9 @@ export function orte() {
   _orte = all.sort((a, b) => a.city.localeCompare(b.city, 'de'));
   return _orte;
 }
-export const ortUrl = (o) => `/wertstoffhof/${o.slug}/`;
+// English pages exist for the towns in kreisfreie Städte (where most expats live); other towns are German only.
+export const hasEn = (o) => o.kreis.isCity;
+export const ortUrl = (o, lang = 'de') => (lang === 'en' && hasEn(o) ? `/en/recycling-centre/${o.slug}/` : `/wertstoffhof/${o.slug}/`);
 let _ortByKey = null;
 export const ortOf = (l) => (_ortByKey ||= new Map(orte().map((o) => [`${o.kreis.code}|${o.city}`, o]))).get(`${l.kreis}|${l.city}`);
 let _ortsByKreis = null;
@@ -81,10 +84,10 @@ export const orteInKreis = (k) => (_ortsByKreis ||= orte().reduce((m, o) => m.se
 export const needsVerification = (o) => o.locations.some(blocking);
 
 // Kreis page; a kreisfreie Stadt links to its Ort page instead (the town with the most Höfe).
-export function kreisUrl(k) {
+export function kreisUrl(k, lang = 'de') {
   if (!k.isCity) return `/kreis/${k.slug}/`;
   const os = [...orteInKreis(k)].sort((a, b) => b.locations.length - a.locations.length);
-  return os.length ? ortUrl(os[0]) : `/kreis/${k.slug}/`;
+  return os.length ? ortUrl(os[0], lang) : `/kreis/${k.slug}/`;
 }
 export const kreisHasPage = (k) => !k.isCity || !orteInKreis(k).length;
 
@@ -101,7 +104,7 @@ export function laender() {
   for (const L of _laender) L.locations = L.kreise.flatMap((k) => k.locations);
   return _laender;
 }
-export const landUrl = (L) => `/bundesland/${L.slug}/`;
+export const landUrl = (L, lang = 'de') => (lang === 'en' ? `/en/state/${L.slug}/` : `/bundesland/${L.slug}/`);
 export const landOf = (k) => laender().find((L) => L.name === k.land);
 export const HOME_TERM = 'Wertstoffhof';
 
@@ -117,8 +120,12 @@ export function wasteTypes() {
   _waste = [...map.values()].sort((a, b) => b.locations.length - a.locations.length);
   return _waste;
 }
-export const wasteUrl = (type) => `/annahme/${type}/`;
+export const wasteLabel = (type, lang = 'de') => (lang === 'en' ? WASTE_EN[type]?.[1] : WASTE[type]) || WASTE[type] || type;
+export const wasteUrl = (type, lang = 'de') => (lang === 'en' ? `/en/what-to-bring/${WASTE_EN[type]?.[0] || type}/` : `/annahme/${type}/`);
+export const wasteIndexUrl = (lang = 'de') => (lang === 'en' ? '/en/what-to-bring/' : '/annahme/');
+export const homeUrl = (lang = 'de') => (lang === 'en' ? '/en/' : '/');
+export const GUIDE_URL = '/en/guide/';
 export const WASTE_INDEX_URL = '/annahme/';
 
-// German list: "a, b und c".
-export const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' und ' + xs[xs.length - 1]);
+// "a, b und c" / "a, b and c".
+export const list = (xs, lang = 'de') => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + (lang === 'en' ? ' and ' : ' und ') + xs[xs.length - 1]);

@@ -14,16 +14,22 @@ export const PARTNERS = {
   entruempelung: {
     label: 'Entrümpelung anfragen',
     blurb: 'Ganze Wohnung, Keller oder Dachboden? Vergleiche kostenlos Angebote von Entrümpelungsfirmen in deiner Nähe.',
+    label_en: 'House clearance',
+    blurb_en: 'Clearing a flat, cellar or attic? Compare free quotes from clearance companies near you.',
     url: '',
   },
   container: {
     label: 'Container mieten',
     blurb: 'Zu viel für eine Fahrt? Ein Container wird geliefert und wieder abgeholt.',
+    label_en: 'Rent a skip',
+    blurb_en: 'Too much for one trip? A container is delivered and collected again.',
     url: '',
   },
   umzug: {
     label: 'Umzugsangebote einholen',
     blurb: 'Du ziehst um? Hol dir Angebote von Umzugsfirmen aus deiner Region.',
+    label_en: 'Moving quotes',
+    blurb_en: 'Moving house? Get quotes from removal companies in your area.',
     url: '',
   },
 };

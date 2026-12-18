@@ -1,0 +1,22 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { CONTACT_EMAIL, OPERATOR } from '../../config.mjs';
+---
+<InfoPage page="privacy" lang="en" title="Privacy: no cookies, no forms" h1="Privacy statement"
+  description="Recyspot sets no cookies and has no forms of its own. Read which technical data the hosting and the anonymous visitor statistics process."
+  updated="2026-12-18">
+  <p class="lede">In short: Recyspot sets no cookies, has no accounts or forms and does not track you. Below is exactly what data is processed. The German <a href="/datenschutz/" hreflang="de">Datenschutzerklärung</a> is the binding version.</p>
+  <h2>Who is responsible</h2>
+  <p>{OPERATOR.name}<br />{OPERATOR.street}<br />{OPERATOR.city}<br />Netherlands<br />Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+  <h2>What data we process</h2>
+  <ul>
+    <li><strong>Hosting.</strong> The site runs on Vercel Inc. (United States). To serve pages and protect the site, Vercel processes technical data such as your IP address and browser type in server logs (Art. 6(1)(f) GDPR).</li>
+    <li><strong>Visitor statistics.</strong> We count visits with Vercel Web Analytics. It works without cookies and builds no profiles; we only see totals, such as visits per page, country and device type. In the same way we count clicks on certain buttons and links (for example "get directions" or a partner link), without knowing who clicks.</li>
+    <li><strong>Search box.</strong> When you search, your browser loads a list of towns from our server. What you type stays in your browser and is not sent to us.</li>
+    <li><strong>Email.</strong> If you email us, we use your address and message only to reply and handle the correction, and delete the email within a year.</li>
+  </ul>
+  <h2>Links to other services</h2>
+  <p>If you follow a link to a district, a waste company, Google Maps or a partner, you leave Recyspot and that site's privacy policy applies.</p>
+  <h2>Your rights</h2>
+  <p>You can ask us which data we hold about you and have it corrected or deleted: email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. You can also complain to a data protection supervisory authority.</p>
+</InfoPage>

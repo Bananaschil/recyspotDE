@@ -1,65 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
 import LeadBlock from './LeadBlock.astro';
-import { orte, ortUrl, kreise, laender, landUrl, locations, isOpenLoc, wasteTypes, wasteUrl, WASTE_INDEX_URL } from '../lib/data.mjs';
+import { orte, ortUrl, hasEn, kreise, laender, landUrl, locations, isOpenLoc, wasteTypes, wasteUrl, wasteLabel, wasteIndexUrl, GUIDE_URL } from '../lib/data.mjs';
+import { T } from '../lib/i18n.mjs';
 import { SITE_NAME } from '../config.mjs';
+const { lang = 'de' } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
 const nLocs = locations.filter(isOpenLoc).length;
 const nOrte = orte().length;
 const nKreise = kreise().filter((k) => k.locations.length).length;
 const POPULAR = ['grof-restafval', 'puin', 'asbest', 'tuinafval', 'elektrisch', 'kca', 'hout', 'banden', 'mineralwolle', 'zonnepanelen'];
 const popular = POPULAR.map((t) => wasteTypes().find((w) => w.type === t)).filter(Boolean);
 // Biggest towns by number of Höfe (then by Kreis population) as quick links.
-const big = [...orte()].sort((a, b) => b.locations.length - a.locations.length || b.kreis.pop - a.kreis.pop).slice(0, 40).sort((a, b) => a.city.localeCompare(b.city, 'de'));
-const title = 'Wertstoffhof finden: Öffnungszeiten, Gebühren und Annahme';
-const description = `Öffnungszeiten, Gebühren, Termine und angenommene Abfälle von ${nLocs} Wertstoff- und Recyclinghöfen in Deutschland, direkt von Kreis, Stadt oder Entsorger.`;
+const big = [...orte()].filter((o) => !en || hasEn(o)).sort((a, b) => b.locations.length - a.locations.length || b.kreis.pop - a.kreis.pop).slice(0, 40).sort((a, b) => a.city.localeCompare(b.city, 'de'));
+const title = en ? 'Recycling centres in Germany: opening hours and fees' : 'Wertstoffhof finden: Öffnungszeiten, Gebühren und Annahme';
+const description = en
+  ? `Opening hours, fees, appointments and accepted waste of ${nLocs} recycling centres (Wertstoffhöfe) in Germany, straight from the district or city.`
+  : `Öffnungszeiten, Gebühren, Termine und angenommene Abfälle von ${nLocs} Wertstoff- und Recyclinghöfen in Deutschland, direkt von Kreis, Stadt oder Entsorger.`;
 const site = new URL('/', Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', '@id': `${site}#org`, name: SITE_NAME, url: site, logo: new URL('/icon-512.png', Astro.site).href },
-    { '@type': 'WebSite', '@id': `${site}#website`, name: SITE_NAME, url: site, inLanguage: 'de-DE', publisher: { '@id': `${site}#org` } },
+    { '@type': 'WebSite', '@id': `${site}#website`, name: SITE_NAME, url: site, inLanguage: ['de-DE', 'en'], publisher: { '@id': `${site}#org` } },
   ],
 };
 ---
-<Base title={title} description={description} headerSearch={false} schema={schema}>
+<Base title={title} description={description} headerSearch={false} schema={schema} lang={lang} alternates={{ de: '/', en: '/en/' }}>
   <section class="hero">
-    <span class="eyebrow">Alle Wertstoff- und Recyclinghöfe in Deutschland</span>
-    <h1>Wertstoffhof finden</h1>
-    <p class="lede">Öffnungszeiten, Gebühren, Termine und was angenommen wird. Jede Angabe stammt vom Landkreis, der Stadt oder dem öffentlichen Entsorger selbst, mit Prüfdatum.</p>
-    <form class="search hsearch-home" role="search" action="#" onsubmit="return false">
-      <label for="q">Ort oder Landkreis suchen</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="z. B. München, Landkreis Harburg, Köln…" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" />
+    <span class="eyebrow">{en ? 'Every recycling centre in Germany' : 'Alle Wertstoff- und Recyclinghöfe in Deutschland'}</span>
+    <h1>{en ? 'Find a recycling centre' : 'Wertstoffhof finden'}</h1>
+    <p class="lede">{en
+      ? 'Opening hours, fees, appointments and what you can bring to the recycling centre (Wertstoffhof). Every detail comes from the district, the city or the public waste company itself, with a check date.'
+      : 'Öffnungszeiten, Gebühren, Termine und was angenommen wird. Jede Angabe stammt vom Landkreis, der Stadt oder dem öffentlichen Entsorger selbst, mit Prüfdatum.'}</p>
+    <form class="search hsearch-home" role="search" action="#" onsubmit="return false" data-lang={lang}>
+      <label for="q">{t.search}</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder={en ? 'e.g. Berlin, Munich, Frankfurt am Main…' : 'z. B. München, Landkreis Harburg, Köln…'} role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" />
       <ul id="q-list" class="hresults" role="listbox" hidden></ul>
     </form>
-    <ul class="stats"><li>{nLocs} Höfe</li><li>{nOrte} Orte</li><li>{nKreise} Kreise und Städte</li></ul>
+    <ul class="stats">{en
+      ? <><li>{nLocs} recycling centres</li><li>{nOrte} towns</li><li>{nKreise} districts and cities</li></>
+      : <><li>{nLocs} Höfe</li><li>{nOrte} Orte</li><li>{nKreise} Kreise und Städte</li></>}</ul>
+    {en && <a class="hero-note" href={GUIDE_URL}>New to Germany? How recycling centres work →</a>}
   </section>
 
   <section>
-    <h2>Nach Bundesland</h2>
+    <h2>{t.byState}</h2>
     <ul class="tiles">
-      {laender().map((L) => <li><a href={landUrl(L)}>{L.name} <small>{L.locations.length}</small></a></li>)}
+      {laender().map((L) => <li><a href={landUrl(L, lang)}>{L.name} <small>{L.locations.length}</small></a></li>)}
     </ul>
   </section>
 
   <section>
-    <h2>Wo kann ich das abgeben?</h2>
+    <h2>{en ? 'Where can I take it?' : 'Wo kann ich das abgeben?'}</h2>
     <ul class="tiles">
-      {popular.map((w) => <li><a href={wasteUrl(w.type)}>{w.label} <small>{w.locations.length}</small></a></li>)}
-      <li><a href={WASTE_INDEX_URL}>Alle Abfallarten →</a></li>
+      {popular.map((w) => <li><a href={wasteUrl(w.type, lang)}>{wasteLabel(w.type, lang)} <small>{w.locations.length}</small></a></li>)}
+      <li><a href={wasteIndexUrl(lang)}>{en ? 'All waste types →' : 'Alle Abfallarten →'}</a></li>
     </ul>
   </section>
 
-  <LeadBlock />
+  <LeadBlock lang={lang} />
 
   <section class="region">
-    <h2>Orte mit den meisten Höfen</h2>
-    <ul class="cities">{big.map((o) => <li><a href={ortUrl(o)}>{o.city}{o.locations.length > 1 && <span class="muted">{o.locations.length}</span>}</a></li>)}</ul>
+    <h2>{en ? 'Cities' : 'Orte mit den meisten Höfen'}</h2>
+    <ul class="cities">{big.map((o) => <li><a href={ortUrl(o, lang)}>{o.city}{o.locations.length > 1 && <span class="muted">{o.locations.length}</span>}</a></li>)}</ul>
   </section>
 
   <script>
     import { track } from '@vercel/analytics';
     // Home search: same index as the header search, shown as a suggestion list under the big input.
     const input = document.getElementById('q') as HTMLInputElement;
+    const en = input.closest('form')?.dataset.lang === 'en';
     const list = document.getElementById('q-list') as HTMLUListElement;
     const norm = (s: string) => s.toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -67,7 +79,7 @@ const schema = {
     let loading: Promise<void> | null = null;
     let noResultSent = false;
     const load = () => loading ||= fetch('/suchindex.json').then((r) => r.json()).then((data: any[]) => {
-      rows = data.map(([name, sub, n, url, extra]) => ({ name, sub: `${sub}${n ? ` · ${n} ${n > 1 ? 'Höfe' : 'Hof'}` : ''}`, url, keys: ' ' + norm(`${name} ${extra}`) }));
+      rows = data.map(([name, sub, n, url, extra, enUrl]) => ({ name, sub: `${sub}${n ? ` · ${n} ${en ? (n > 1 ? 'centres' : 'centre') : (n > 1 ? 'Höfe' : 'Hof')}` : ''}`, url: (en && enUrl) || url, keys: ' ' + norm(`${name} ${extra}`) }));
     }).catch(() => { loading = null; });
     const render = () => {
       const q = norm(input.value);
@@ -76,7 +88,7 @@ const schema = {
         .filter((x) => x.s < 9).sort((a, b) => a.s - b.s || a.r.name.localeCompare(b.r.name, 'de')).slice(0, 10);
       list.innerHTML = hits.length
         ? hits.map(({ r }, i) => `<li role="option" id="q-o${i}"><a href="${r.url}" data-track="Search select" data-track-from="home" data-track-position="${i + 1}"><strong>${esc(r.name)}</strong><span>${esc(r.sub)}</span></a></li>`).join('')
-        : '<li class="empty">Nichts gefunden. Versuche eine andere Schreibweise oder wähle dein Bundesland.</li>';
+        : `<li class="empty">${en ? 'Nothing found. Try another spelling or pick your state.' : 'Nichts gefunden. Versuche eine andere Schreibweise oder wähle dein Bundesland.'}</li>`;
       if (!hits.length && !noResultSent && q.length > 2) { noResultSent = true; track('Search no result', { from: 'home' }); }
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');

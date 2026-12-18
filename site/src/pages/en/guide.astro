@@ -1,0 +1,105 @@
+---
+// English guide for expats: how German recycling centres (Wertstoffhöfe) work. Every number comes from the data.
+import Base from '../../layouts/Base.astro';
+import { locations, isOpenLoc, orte, hasEn, ortUrl, wasteUrl, wasteLabel, wasteIndexUrl, laender, landUrl } from '../../lib/data.mjs';
+const L = locations.filter(isOpenLoc);
+const n = L.length;
+const c = (f) => L.filter(f).length;
+const pct = (x) => `${Math.round((x / n) * 100)}%`;
+const apptNone = c((l) => l.appointment === 'none');
+const apptAlways = c((l) => l.appointment === 'required');
+const resident = c((l) => /Einwohner|Bürger|wohnhaft|Wohnsitz|ansässig|Privathaushalt|privat/i.test(l.access || ''));
+const proof = c((l) => /Ausweis|Personalausweis|Meldebescheinigung|Nachweis/i.test(l.access || ''));
+const sat = c((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat'));
+const sun = c((l) => (l.hours.sun || []).length);
+const irregular = c((l) => (l.rules || []).length);
+const hazardous = c((l) => l.hazardous);
+const cardOnly = c((l) => /nur (mit )?(EC|Karte|bargeldlos)|keine Barzahlung|kein Bargeld|nur Kartenzahlung/i.test(l.payment || ''));
+const cashOnly = c((l) => /nur (in )?bar|nur Bargeld/i.test(l.payment || ''));
+const acc = (t) => c((l) => (l.accepts || []).some((a) => a.type === t));
+const names = [['Wertstoffhof', /wertstoffhof/i], ['Recyclinghof', /recyclinghof/i], ['Wertstoffsammelstelle', /sammelstelle/i], ['Entsorgungszentrum', /entsorgungs/i], ['Wertstoffzentrum / Recyclingzentrum', /wertstoffzentrum|recyclingzentrum/i]]
+  .map(([w, re]) => [w, c((l) => re.test(l.name))]);
+const TOP = ['metaal', 'elektrisch', 'papier', 'tuinafval', 'glas', 'puin', 'hout', 'grof-restafval', 'banden', 'kca', 'asbest', 'zonnepanelen'];
+const cities = orte().filter(hasEn).sort((a, b) => b.kreis.pop - a.kreis.pop).slice(0, 24);
+const title = 'Recycling centres in Germany: a guide for expats';
+const description = `How German recycling centres (Wertstoffhöfe) work: who can use them, appointments, fees, what to bring and the German words you need. Based on ${n} centres.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: title, inLanguage: 'en', dateModified: '2026-12-18', author: { '@type': 'Organization', name: 'Recyspot' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/en/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'How recycling centres work' },
+    ] },
+  ],
+};
+---
+<Base title={title} description={description} schema={schema} lang="en" current="guide">
+  <article class="prose">
+    <p class="crumbs"><a href="/en/">Home</a><span aria-hidden="true">›</span>How recycling centres work</p>
+    <h1>How recycling centres work in Germany</h1>
+    <p class="lede">Bulky items, garden waste, old electronics and rubble don't go in your household bins in Germany: you take them to a <strong>Wertstoffhof</strong> or <strong>Recyclinghof</strong>, run by your district or city. This guide explains how they work, based on the official information of the {n} centres on Recyspot. To find yours, <a href="/en/">search your town</a>.</p>
+
+    <h2>What is a Wertstoffhof?</h2>
+    <p>A Wertstoffhof ("recyclables yard") is a public drop-off site where you sort your waste into containers yourself. The name depends on the region and the waste company:</p>
+    <ul>{names.map(([w, k]) => <li><strong lang="de">{w}</strong>: {k} centres</li>)}</ul>
+    <p>They do the same job. Waste disposal in Germany is organised per district (Landkreis) or independent city (kreisfreie Stadt), so the rules, fees and what is accepted differ from one district to the next, even between neighbouring towns.</p>
+
+    <h2>Who can use it</h2>
+    <p>The centres are paid for through local waste fees, so they are meant for households in that district or city.</p>
+    <ul>
+      <li><strong>{resident}</strong> centres say explicitly that they are for residents or private households.</li>
+      <li><strong>{proof}</strong> ask for ID, proof of address or a similar document.</li>
+      <li>Businesses often pay different fees or have to use a different site.</li>
+    </ul>
+    <p>The access rules for each centre are on its page under "Who can use it", in German, exactly as the operator publishes them.</p>
+
+    <h2>Do you need an appointment?</h2>
+    <p>Almost never. <strong>{apptNone} of {n}</strong> centres ({pct(apptNone)}) let you drive up during opening hours. Only <strong>{apptAlways}</strong> work by appointment only; their pages link to the booking page.</p>
+
+    <h2>When are they open?</h2>
+    <p><strong>{sat} of {n}</strong> are open on Saturday. {sun === 0 ? 'None open on Sunday.' : `Only ${sun} open on Sunday.`} Many smaller centres are only open a few hours a week. <strong>{irregular}</strong> centres follow a pattern such as "the 1st and 3rd Saturday of the month"; their pages list the next dates. Centres are normally closed on public holidays, which differ per state.</p>
+
+    <h2>What does it cost?</h2>
+    <p>Fees are set per district or city. A common pattern:</p>
+    <ul>
+      <li>Recyclables such as metal, paper, glass, electrical appliances and garden waste in household quantities are often <strong>free</strong>.</li>
+      <li>Bulky waste (Sperrmüll), rubble (Bauschutt), treated wood, tyres and asbestos usually cost something, per load, per item or per weight.</li>
+      <li>Payment varies: <strong>{cashOnly}</strong> centres say cash only, <strong>{cardOnly}</strong> say card only.</li>
+    </ul>
+    <p>Each centre's page lists the fees as published, in German, with the year they apply to.</p>
+
+    <h2>What can you bring?</h2>
+    <p>How many of the {n} centres accept each of the main streams:</p>
+    <ul>{TOP.map((t) => <li><a href={wasteUrl(t, 'en')}>{wasteLabel(t, 'en')}</a>: {acc(t)}</li>)}</ul>
+    <p>See <a href={wasteIndexUrl('en')}>all waste types</a>. Normal household rubbish (Restmüll) belongs in your own bin; only {acc('restafval')} centres take it.</p>
+
+    <h2>Hazardous waste and asbestos</h2>
+    <p>Paint, chemicals, oils and other hazardous household waste (<span lang="de">Schadstoffe</span> or <span lang="de">Problemabfälle</span>) are accepted at <strong>{hazardous}</strong> of the centres. Many districts also collect it on set dates with a mobile collection; check your district's website. Asbestos is accepted at only {acc('asbest')} centres, usually wrapped and in small amounts.</p>
+
+    <h2>Bulky waste collection at home</h2>
+    <p>Many districts also collect bulky waste (<span lang="de">Sperrmüll</span>) from your door, usually after you register online or with a card. Recyspot only covers drop-off sites; check your district or city website for collection.</p>
+
+    <h2>Useful German words</h2>
+    <table class="fees">
+      <tr><th lang="de">Wertstoffhof / Recyclinghof</th><td>recycling centre</td></tr>
+      <tr><th lang="de">Sperrmüll</th><td>bulky household waste</td></tr>
+      <tr><th lang="de">Bauschutt</th><td>rubble</td></tr>
+      <tr><th lang="de">Grünschnitt / Gartenabfälle</th><td>garden waste</td></tr>
+      <tr><th lang="de">Elektroschrott / Elektroaltgeräte</th><td>electrical appliances</td></tr>
+      <tr><th lang="de">Schadstoffe / Problemabfälle</th><td>hazardous household waste</td></tr>
+      <tr><th lang="de">Altholz</th><td>waste wood</td></tr>
+      <tr><th lang="de">Restmüll</th><td>residual household waste</td></tr>
+      <tr><th lang="de">haushaltsübliche Mengen</th><td>household quantities</td></tr>
+      <tr><th lang="de">Termin</th><td>appointment</td></tr>
+      <tr><th lang="de">kostenlos / gebührenpflichtig</th><td>free / charged</td></tr>
+      <tr><th lang="de">Personalausweis</th><td>ID card</td></tr>
+    </table>
+
+    <h2>Recycling centres in the big cities</h2>
+    <ul class="cities">{cities.map((o) => <li><a href={ortUrl(o, 'en')}>{o.city}</a></li>)}</ul>
+    <p>Or browse by state:</p>
+    <ul class="cities">{laender().map((x) => <li><a href={landUrl(x, 'en')}>{x.name}</a></li>)}</ul>
+    <p class="updated">Last updated: 18 December 2026</p>
+  </article>
+</Base>

@@ -1,0 +1,19 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../../config.mjs';
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Recyspot: correction')}`;
+---
+<InfoPage page="contact" lang="en" title="Contact: report a mistake to Recyspot" h1="Contact"
+  description="Opening hours, a fee or an appointment rule not right? Email us. For appointments and questions about a recycling centre, contact the company that runs it."
+  updated="2026-12-18">
+  <p class="lede">Found opening hours, a fee or an appointment rule that is wrong or out of date? Let us know. Corrections come first. You can write in English or German.</p>
+  <p><a class="mailbox" href={mail}>✉ {CONTACT_EMAIL}</a></p>
+  <h2>What helps</h2>
+  <ul>
+    <li>The name of the recycling centre or the town.</li>
+    <li>What is wrong, and what the right answer is.</li>
+    <li>A link to the official page of the district, city or waste company that confirms it. Without an official source we cannot change anything.</li>
+  </ul>
+  <h2>What we cannot help with</h2>
+  <p>We are not a municipality or waste company. For an appointment, your waste fees, a bulky waste card (Sperrmüllkarte) or a complaint about a recycling centre, contact the company named on the centre.</p>
+</InfoPage>

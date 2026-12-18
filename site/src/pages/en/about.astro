@@ -1,0 +1,29 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { locations, orte, isOpenLoc } from '../../lib/data.mjs';
+import { CONTACT_EMAIL } from '../../config.mjs';
+const n = locations.filter(isOpenLoc).length;
+---
+<InfoPage page="about" lang="en" title="About Recyspot: where the information comes from" h1="About Recyspot"
+  description={`Recyspot brings together opening hours, fees, appointment rules and accepted waste of ${n} German recycling centres, straight from the official source.`}
+  updated="2026-12-18">
+  <p class="lede">Recyspot puts the opening hours, appointment rules, access rules, fees and accepted waste of German recycling centres (Wertstoffhöfe and Recyclinghöfe) in one place. Today it lists {n} centres in {orte().length} towns. The site is in German, with English pages for the independent cities and an <a href="/en/guide/">English guide</a>.</p>
+
+  <h2>Where the information comes from</h2>
+  <p>Every detail comes straight from the district (Landkreis), the city or the public waste company that runs the centre. We never copy from other directory sites, because they are often out of date.</p>
+  <ul>
+    <li>Each centre shows a link to the official source and the date we last checked it.</li>
+    <li>If something is unclear or two official sources disagree, we look into it. Until then the page is kept out of search engines.</li>
+    <li>What we cannot confirm, we leave out rather than guess.</li>
+    <li>Access rules, fees and notes are shown in German, exactly as the source words them. Days, times and waste types are translated.</li>
+  </ul>
+
+  <h2>Who makes Recyspot</h2>
+  <p>Recyspot is an independent project, not affiliated with any municipality or waste company. For appointments, fees or a complaint about a recycling centre, contact the company that runs it; it is named on every centre. The legal notice is in the <a href="/impressum/" hreflang="de">Impressum</a>.</p>
+
+  <h2>How the site is paid for</h2>
+  <p>The information is free. Some pages carry links to partners, for example for house clearance or renting a skip. These are marked as sponsored. If you request something through such a link, we may receive a fee. That never affects the information about the recycling centres.</p>
+
+  <h2>Spotted a mistake?</h2>
+  <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, ideally with a link to the official page that shows the correct answer. We correct it as soon as we have confirmed it at the source.</p>
+</InfoPage>

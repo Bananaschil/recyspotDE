@@ -413,3 +413,7 @@ table.hol td.hol-shut { color: var(--muted); font-weight: 500; }
 .rules li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .next-dates { margin-top: 8px; }
 .hsearch-home .hresults { z-index: 5; }
+
+/* menu items stay on one line; on phones the menu row may wrap */
+.navlink { white-space: nowrap; }
+@media (max-width: 899px) { .mainnav { flex-wrap: wrap; } }

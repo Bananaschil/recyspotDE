@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { wasteTypes, wasteUrl, wasteLabel, wasteIndexUrl, locations, isOpenLoc, homeUrl } from '../lib/data.mjs';
+import { T } from '../lib/i18n.mjs';
+const { lang = 'de' } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const types = wasteTypes().map((w) => ({ ...w, label: wasteLabel(w.type, lang) }));
+const total = locations.filter(isOpenLoc).filter((l) => (l.accepts || []).length).length;
+const title = en ? 'What can you take to a German recycling centre? All waste types' : 'Was nimmt der Wertstoffhof an? Alle Abfallarten';
+const description = en
+  ? `For each type of waste: which of the ${total} recycling centres in Germany accept it, with conditions and fees. Bulky waste, rubble, asbestos and more.`
+  : `Für jede Abfallart: welche der ${total} Wertstoffhöfe in Deutschland sie annehmen, mit Bedingungen und Gebühren: Sperrmüll, Bauschutt, Asbest und mehr.`;
+const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: t.home, item: new URL(homeUrl(lang), Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: t.wasteMenu },
+] };
+---
+<Base title={title} description={description} current="waste" schema={schema} lang={lang} alternates={{ de: wasteIndexUrl('de'), en: wasteIndexUrl('en') }}>
+  <div class="narrow">
+    <p class="crumbs"><a href={homeUrl(lang)}>{t.home}</a><span aria-hidden="true">›</span>{t.wasteMenu}</p>
+    <h1>{en ? 'What can you take to the recycling centre?' : 'Was nimmt der Wertstoffhof an?'}</h1>
+    <p class="lede">{en
+      ? `Not every recycling centre accepts everything, and fees differ from district to district. Pick a type of waste to see where you can take it. The number is how many of the ${total} centres accept it.`
+      : `Nicht jeder Hof nimmt alles an, und die Gebühren unterscheiden sich von Kreis zu Kreis. Wähle eine Abfallart und sieh, wo du sie abgeben kannst. Die Zahl ist die Anzahl der Höfe (von ${total}), die sie annehmen.`}</p>
+  </div>
+  <ul class="tiles">
+    {types.map((w) => <li><a href={wasteUrl(w.type, lang)}>{w.label} <small>{w.locations.filter(({ l }) => isOpenLoc(l)).length}</small></a></li>)}
+  </ul>
+</Base>

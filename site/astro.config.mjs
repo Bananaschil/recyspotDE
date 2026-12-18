@@ -1,16 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { SITE_URL } from './src/config.mjs';
-import { orte, ortUrl, needsVerification, kreise, kreisHasPage, isOpenLoc, blocking } from './src/lib/data.mjs';
+import { orte, ortUrl, hasEn, needsVerification, kreise, kreisHasPage, isOpenLoc, blocking } from './src/lib/data.mjs';
 
 // Per-URL facts for the sitemap: noindex pages are left out, lastmod = newest checked_at on the page.
 const skip = new Set();
 const lastmod = new Map();
 for (const o of orte()) {
-  const u = ortUrl(o);
   const newest = o.locations.map((l) => l.checked_at).filter(Boolean).sort().pop();
-  if (needsVerification(o)) skip.add(u);
-  else if (newest) lastmod.set(u, newest);
+  for (const u of hasEn(o) ? [ortUrl(o, 'de'), ortUrl(o, 'en')] : [ortUrl(o)]) {
+    if (needsVerification(o)) skip.add(u);
+    else if (newest) lastmod.set(u, newest);
+  }
 }
 for (const k of kreise().filter(kreisHasPage)) {
   const locs = k.locations.filter(isOpenLoc);

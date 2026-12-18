@@ -1,0 +1,20 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../../config.mjs';
+---
+<InfoPage page="disclaimer" lang="en" title="Disclaimer: always check the official source" h1="Disclaimer"
+  description="Recyspot's information comes from the official source, with a check date. Opening hours can change; if in doubt, check with the operator before you go."
+  updated="2026-12-18">
+  <p class="lede">We do our best to keep every detail correct and up to date, but recycling centres sometimes change their hours or rules at short notice. If in doubt, check with the operator before you set off. The German <a href="/haftungsausschluss/" hreflang="de">Haftungsausschluss</a> is the binding version.</p>
+  <h2>How current the information is</h2>
+  <ul>
+    <li>All information comes from the official website, waste calendar or fee regulations of the district, city or waste company. Each centre shows its source and check date.</li>
+    <li>Opening hours can differ temporarily: on public holidays, between Christmas and New Year, in icy or stormy weather, during works or when it is very busy.</li>
+    <li>Fees usually change on 1 January.</li>
+  </ul>
+  <h2>Liability</h2>
+  <p>Recyspot is a free information service. We are not liable for damage or costs caused by information on this site being incomplete, out of date or wrong, such as a wasted trip to a closed recycling centre. The operator's official source always takes precedence.</p>
+  <h2>Links to other sites</h2>
+  <p>We link to the sites of districts, cities, waste companies, Google Maps and partners. We have no control over their content or privacy policies.</p>
+  <p>Spotted a mistake? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</InfoPage>

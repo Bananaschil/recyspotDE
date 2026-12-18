@@ -4,7 +4,7 @@ import { locations, orte, isOpenLoc } from '../lib/data.mjs';
 import { CONTACT_EMAIL } from '../config.mjs';
 const n = locations.filter(isOpenLoc).length;
 ---
-<InfoPage page="about" title="Über Recyspot: woher die Angaben stammen" h1="Über Recyspot"
+<InfoPage page="about" lang="de" title="Über Recyspot: woher die Angaben stammen" h1="Über Recyspot"
   description={`Recyspot sammelt Öffnungszeiten, Gebühren, Terminregeln und angenommene Abfälle von ${n} Wertstoffhöfen in Deutschland, direkt von der offiziellen Quelle.`}
   updated="2026-12-18">
   <p class="lede">Recyspot bringt die Öffnungszeiten, Terminregeln, Zugangsregeln, Gebühren und angenommenen Abfälle der Wertstoff- und Recyclinghöfe in Deutschland an einen Ort. Derzeit sind {n} Höfe in {orte().length} Orten erfasst.</p>

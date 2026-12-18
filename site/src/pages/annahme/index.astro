@@ -1,22 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { wasteTypes, wasteUrl, locations, isOpenLoc } from '../../lib/data.mjs';
-const types = wasteTypes();
-const total = locations.filter(isOpenLoc).filter((l) => (l.accepts || []).length).length;
-const title = 'Was nimmt der Wertstoffhof an? Alle Abfallarten';
-const description = `Für jede Abfallart: welche der ${total} Wertstoffhöfe in Deutschland sie annehmen, mit Bedingungen und Gebühren: Sperrmüll, Bauschutt, Asbest und mehr.`;
-const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
-  { '@type': 'ListItem', position: 2, name: 'Was wird angenommen?' },
-] };
+import WasteIndex from '../../components/WasteIndex.astro';
 ---
-<Base title={title} description={description} current="waste" schema={schema}>
-  <div class="narrow">
-    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span>Was wird angenommen?</p>
-    <h1>Was nimmt der Wertstoffhof an?</h1>
-    <p class="lede">Nicht jeder Hof nimmt alles an, und die Gebühren unterscheiden sich von Kreis zu Kreis. Wähle eine Abfallart und sieh, wo du sie abgeben kannst. Die Zahl ist die Anzahl der Höfe (von {total}), die sie annehmen.</p>
-  </div>
-  <ul class="tiles">
-    {types.map((w) => <li><a href={wasteUrl(w.type)}>{w.label} <small>{w.locations.filter(({ l }) => isOpenLoc(l)).length}</small></a></li>)}
-  </ul>
-</Base>
+<WasteIndex lang="de" />

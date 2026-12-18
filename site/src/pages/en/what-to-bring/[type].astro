@@ -1,0 +1,10 @@
+---
+import WastePage from '../../../components/WastePage.astro';
+import { wasteTypes } from '../../../lib/data.mjs';
+import { WASTE_EN } from '../../../lib/waste-en.mjs';
+export function getStaticPaths() {
+  return wasteTypes().map((w) => ({ params: { type: WASTE_EN[w.type]?.[0] || w.type }, props: { w } }));
+}
+const { w } = Astro.props;
+---
+<WastePage w={w} lang="en" />

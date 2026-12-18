@@ -2,25 +2,31 @@
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import { WORDMARK } from '../config.mjs';
-import { INFO_PAGES } from '../lib/i18n.mjs';
+import { T, INFO_PAGES } from '../lib/i18n.mjs';
 // Cookieless page-view counts; only active on Vercel once Web Analytics is switched on in the project.
 import Analytics from '@vercel/analytics/astro';
-import { laender, landUrl, WASTE_INDEX_URL } from '../lib/data.mjs';
-const { title, description, noindex = false, schema = null, current = '', headerSearch = true } = Astro.props;
-// current: 'laender' | 'waste' marks the active menu item.
+import { laender, landUrl, wasteIndexUrl, homeUrl, GUIDE_URL } from '../lib/data.mjs';
+// lang: 'de' | 'en'. alternates: { de, en } paths when the page exists in both languages (hreflang + language pill).
+// current: 'laender' | 'waste' | 'guide' marks the active menu item.
+const { title, description, noindex = false, schema = null, current = '', headerSearch = true, lang = 'de', alternates = null } = Astro.props;
+const t = T[lang];
+const other = lang === 'de' ? 'en' : 'de';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const home = '/';
+const home = homeUrl(lang);
 const provs = laender();
 const [w1, w2] = WORDMARK;
 ---
 <!doctype html>
-<html lang="de">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && <link rel="alternate" hreflang="de-DE" href={new URL(alternates.de, Astro.site)} />}
+    {alternates && <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(alternates.de, Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -30,44 +36,46 @@ const [w1, w2] = WORDMARK;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
-    <a class="skip" href="#inhoud">Zum Inhalt</a>
+    <a class="skip" href="#inhoud">{t.skip}</a>
     <header class="topbar" data-header>
       <div class="wrap bar">
         <a class="brand" href={home}><Logo size={30} /><span>{w1}<b>{w2}</b></span></a>
 
         {headerSearch && (
-          <div class="hsearch" role="search" data-empty="Nichts gefunden">
-            <label class="sr" for="hq">Ort oder Landkreis suchen</label>
-            <input id="hq" type="search" placeholder="Ort oder Landkreis suchen…" autocomplete="off" spellcheck="false"
+          <div class="hsearch" role="search" data-empty={t.searchEmpty} data-lang={lang}>
+            <label class="sr" for="hq">{t.search}</label>
+            <input id="hq" type="search" placeholder={t.searchShort} autocomplete="off" spellcheck="false"
               role="combobox" aria-expanded="false" aria-controls="hq-list" aria-autocomplete="list" />
-            <ul id="hq-list" class="hresults" role="listbox" aria-label="Ort oder Landkreis suchen" hidden></ul>
+            <ul id="hq-list" class="hresults" role="listbox" aria-label={t.search} hidden></ul>
           </div>
         )}
 
-        <nav class="mainnav" aria-label="Hauptmenü">
+        <nav class="mainnav" aria-label={t.menu}>
           <details class="dd" data-dd>
             <summary class={`navlink${current === 'laender' ? ' is-current' : ''}`}>
-              Bundesländer
+              {t.states}
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </summary>
             <div class="dd-panel">
               <ul>{provs.map((p) => (
-                <li><a href={landUrl(p)} aria-current={Astro.url.pathname === landUrl(p) ? 'page' : undefined}>
+                <li><a href={landUrl(p, lang)} aria-current={Astro.url.pathname === landUrl(p, lang) ? 'page' : undefined}>
                   {p.name}<small>{p.locations.length}</small>
                 </a></li>
               ))}</ul>
             </div>
           </details>
-          <a class={`navlink${current === 'waste' ? ' is-current' : ''}`} href={WASTE_INDEX_URL} aria-current={current === 'waste' ? 'page' : undefined}>Was wird angenommen?</a>
+          <a class={`navlink${current === 'waste' ? ' is-current' : ''}`} href={wasteIndexUrl(lang)} aria-current={current === 'waste' ? 'page' : undefined}>{t.wasteMenu}</a>
+          {lang === 'en' && <a class={`navlink${current === 'guide' ? ' is-current' : ''}`} href={GUIDE_URL} aria-current={current === 'guide' ? 'page' : undefined}>How it works</a>}
         </nav>
 
         <div class="tools">
           {headerSearch && (
             <button class="iconbtn" type="button" data-search-toggle aria-controls="hq" aria-expanded="false">
-              <span class="sr">Ort suchen</span>
+              <span class="sr">{t.search}</span>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="m13 13 5 5" /></svg>
             </button>
           )}
+          {alternates && <a class="pill" href={alternates[other]} hreflang={other === 'de' ? 'de-DE' : 'en'} lang={other} data-track="Language switch" data-track-to={other}>{t.otherLangShort}<span class="sr">{' '}{t.otherLang}</span></a>}
         </div>
       </div>
     </header>
@@ -100,6 +108,7 @@ const [w1, w2] = WORDMARK;
       });
 
       if (box && input && list) {
+        const en = box.dataset.lang === 'en';
         const norm = (s: string) => s.toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
         const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
         type Row = { name: string; sub: string; url: string; keys: string; n: number };
@@ -108,11 +117,11 @@ const [w1, w2] = WORDMARK;
         let active = -1;
         let noResultSent = false;
         const load = () => loading ||= fetch('/suchindex.json').then((r) => r.json()).then((data: any[]) => {
-          // Row: [name, Kreis · Land, number of Höfe, url, extra search words]
-          rows = data.map(([name, sub, n, url, extra]) => ({
+          // Row: [name, Kreis · Land, number of Höfe, url, extra search words, English url or '']
+          rows = data.map(([name, sub, n, url, extra, enUrl]) => ({
             name,
-            sub: `${sub}${n ? ` · ${n} ${n > 1 ? 'Höfe' : 'Hof'}` : ''}`,
-            url,
+            sub: `${sub}${n ? ` · ${n} ${en ? (n > 1 ? 'centres' : 'centre') : (n > 1 ? 'Höfe' : 'Hof')}` : ''}`,
+            url: (en && enUrl) || url,
             keys: ' ' + norm(`${name} ${extra}`), n,
           }));
         }).catch(() => { loading = null; });
@@ -163,23 +172,25 @@ const [w1, w2] = WORDMARK;
       <div class="wrap">
         <div>
           <a class="brand" href={home}><Logo size={26} /><span>{w1}<b>{w2}</b></span></a>
-          <p class="tagline">Alle Wertstoff- und Recyclinghöfe in Deutschland</p>
-          <p>Alle Angaben stammen direkt vom Landkreis, der Stadt oder dem öffentlichen Entsorger, mit Quelle und Prüfdatum für jeden Hof.</p>
+          <p class="tagline">{t.tagline}</p>
+          <p>{t.footer}</p>
         </div>
         <div class="foot-cols">
           <div>
-            <h2>Nach Bundesland</h2>
-            <ul>{provs.map((p) => <li><a href={landUrl(p)}>{p.name}</a></li>)}</ul>
+            <h2>{t.byState}</h2>
+            <ul>{provs.map((p) => <li><a href={landUrl(p, lang)}>{p.name}</a></li>)}</ul>
           </div>
           <div>
-            <h2>Über diese Seite</h2>
+            <h2>{t.siteInfo}</h2>
             <ul class="stack">
-              <li><a href={WASTE_INDEX_URL}>Was wird angenommen?</a></li>
-              {Object.values(INFO_PAGES).map((pg) => <li><a href={pg[0]}>{pg[1]}</a></li>)}
+              {lang === 'en' && <li><a href={GUIDE_URL}>How recycling centres work</a></li>}
+              <li><a href={wasteIndexUrl(lang)}>{t.wasteMenu}</a></li>
+              {Object.values(INFO_PAGES).map((pg) => <li><a href={pg[lang][0]}>{pg[lang][1]}</a></li>)}
+              <li><a href={lang === 'de' ? '/en/' : '/'} lang={other}>{t.otherLang}</a></li>
             </ul>
           </div>
         </div>
-        <p class="fineprint">© {new Date().getFullYear()} Recyspot · Unabhängiges Projekt, nicht verbunden mit einer Kommune oder einem Entsorger.</p>
+        <p class="fineprint">© {new Date().getFullYear()} Recyspot · {t.rights}</p>
       </div>
     </footer>
     <Analytics />

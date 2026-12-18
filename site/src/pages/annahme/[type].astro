@@ -1,63 +1,9 @@
 ---
-// "Wo kann ich X abgeben?": per Land, the Kreise whose Höfe accept one waste stream, with counts and example conditions.
-import Base from '../../layouts/Base.astro';
-import { wasteTypes, laender, kreisUrl, locations, isOpenLoc, WASTE_INDEX_URL } from '../../lib/data.mjs';
+import WastePage from '../../components/WastePage.astro';
+import { wasteTypes } from '../../lib/data.mjs';
 export function getStaticPaths() {
   return wasteTypes().map((w) => ({ params: { type: w.type }, props: { w } }));
 }
 const { w } = Astro.props;
-const label = w.label;
-const rows = w.locations.filter(({ l }) => isOpenLoc(l));
-const total = locations.filter(isOpenLoc).filter((l) => (l.accepts || []).length).length;
-const pct = Math.round((rows.length / total) * 100);
-const no = locations.filter((l) => (l.not_accepted || []).includes(w.type)).length;
-const free = rows.filter(({ price }) => /^(kostenlos|kostenfrei|gebührenfrei|gratis)/i.test(price) && !/€/.test(price)).length;
-const short = label.replace(/\s*\(.*\)$/, '');
-const title = [`${short.replace(/ und Leuchtstoffröhren$/, '')} abgeben: Wertstoffhöfe in ganz Deutschland`, `${short} abgeben: alle Wertstoffhöfe`].find((t) => t.length <= 65) || `${short} abgeben`;
-const lede = [
-  `${rows.length} der ${total} Wertstoff- und Recyclinghöfe in dieser Übersicht nehmen ${short} an (${pct} %).`,
-  free ? `Bei ${free} davon ist die Abgabe laut offizieller Quelle kostenlos.` : '',
-  no ? `${no} Höfe nehmen ${short} ausdrücklich nicht an.` : '',
-  'Oft gilt das nur für Einwohner des Kreises und in haushaltsüblichen Mengen; die Bedingungen stehen bei jedem Hof.',
-].filter(Boolean).join(' ');
-const description = `Wo kann ich ${short.replace(/ und Leuchtstoffröhren$/, "")} abgeben? ${rows.length} Wertstoffhöfe in Deutschland nehmen es an. Nach Bundesland und Kreis, mit Bedingungen und Gebühren.`;
-const byKreis = new Map();
-for (const r of rows) byKreis.set(r.l.kreis, [...(byKreis.get(r.l.kreis) || []), r]);
-const groups = laender().map((L) => ({
-  L, items: L.kreise.filter((k) => byKreis.has(k.code)).map((k) => {
-    const rs = byKreis.get(k.code);
-    const prices = [...new Set(rs.map((r) => r.price).filter(Boolean))];
-    return { k, n: rs.length, of: k.locations.filter(isOpenLoc).length, price: prices.length === 1 ? prices[0] : prices.length ? 'je nach Hof unterschiedlich' : '' };
-  }),
-})).filter((g) => g.items.length);
-const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Start', item: new URL('/', Astro.site).href },
-  { '@type': 'ListItem', position: 2, name: 'Was wird angenommen?', item: new URL(WASTE_INDEX_URL, Astro.site).href },
-  { '@type': 'ListItem', position: 3, name: label },
-] };
 ---
-<Base title={title} description={description} current="waste" schema={schema}>
-  <div class="narrow">
-    <p class="crumbs"><a href="/">Start</a><span aria-hidden="true">›</span><a href={WASTE_INDEX_URL}>Was wird angenommen?</a><span aria-hidden="true">›</span>{label}</p>
-    <h1>Wo kann ich {short} abgeben?</h1>
-    <p class="lede">{lede}</p>
-    <ul class="jump">{groups.map(({ L, items }) => <li><a href={`#${L.slug}`}>{L.name} <span class="muted">{items.reduce((s, x) => s + x.n, 0)}</span></a></li>)}</ul>
-  </div>
-  {groups.map(({ L, items }) => (
-    <section id={L.slug}>
-      <h2>{L.name}</h2>
-      <table class="list waste-list">
-        <thead><tr><th scope="col">Kreis / Stadt</th><th scope="col">Höfe</th><th scope="col">Bedingungen und Gebühr</th></tr></thead>
-        <tbody>
-          {items.map(({ k, n, of, price }) => (
-            <tr>
-              <th scope="row"><a href={kreisUrl(k)}>{k.name}</a></th>
-              <td>{n === of ? (n === 1 ? '1 Hof' : `alle ${n}`) : `${n} von ${of}`}</td>
-              <td>{price || <span class="muted">keine Angaben</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  ))}
-</Base>
+<WastePage w={w} lang="de" />
