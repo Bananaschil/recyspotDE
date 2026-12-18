@@ -1,5 +1,7 @@
 # DE data: where it stands and how to resume
 
+**Update 2026-12-18 (round 8, in the new repo `D:ecyspot DE`):** every field filled for every Hof (same schema as recyspot NL): `accepts` (fixed WASTE keys in `lib.mjs`, `A()`), `not_accepted`, `fees_year`, `holidays`, `none` (checked, not published). 3,514 locations; accepts on 3,413 (avg 13.5 types); 2027 fees on 347; 432 `verify` (saison 187, quelle 161, 2027 52, blocked 23, neu 9). The rise in verify is new findings, e.g. 106 ZAW Donau-Wald Höfe with winter hours only. Remaining gaps: `node raw/de/gaps.mjs` (accepts 88: Gießen 14, Südwestpfalz 10, Traunstein 19, Ravensburg Gemeinde-Höfe 20, singles). Coordinates: only 1,229 official; geocoding source not decided (Herbert: OSM/Nominatim vs official-only vs BKG licence). Removed in round 8: Weinböhla (ZAOE, closes 31.12.2026). Known new Höfe 2027: ZAOE Coswig and Neustadt/Sa., Lübbecke Borsigstraße, Karlsruhe Schäferstraße closes.
+
 State on 2026-12-18 after round 7 (branch `de-data`; no PR, not merged): **3,514 locations, 386 of 400 Kreise done, 95.9% of the population, 187 records flagged `verify`.** 14 Kreise (3.4 million people) are still open; run `node raw/de/open.mjs` for the list.
 
 **Is it finished? No.** The collection is about 96% done, and the data is not ready to publish. Four things are left (below). The German site itself does not exist yet: so far there is only data (`site/src/data/locations-de.json`).
