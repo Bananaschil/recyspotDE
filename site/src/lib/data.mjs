@@ -16,7 +16,9 @@ export const slug = (s) =>
 export const isOpenLoc = (l) => !String(l.status || '').startsWith('closed');
 // A record blocks indexing when it has an open question about its data. "[2027]" only means next year's fees
 // are not published yet; the 2026 values are correct, so that tag does not block.
-export const blocking = (l) => !!l.verify && !l.verify.startsWith('[2027]');
+import { coreDoubt } from './verify-rule.mjs';
+// A page is noindex while a location on it has an open doubt about a core fact (see verify-rule.mjs).
+export const blocking = (l) => coreDoubt(l);
 
 // "Recyclinghof" in the west, "Wertstoffhof" elsewhere: use the word most of the town's own Höfe are called.
 export function termFor(locs) {

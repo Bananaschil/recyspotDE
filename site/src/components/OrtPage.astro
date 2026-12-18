@@ -19,14 +19,15 @@ const variants = en ? [
   `Recycling centre ${o.name} (${term}): opening hours and fees`,
   `Recycling centre ${o.name}: opening hours and fees`,
   `${o.name} recycling centre: opening hours`,
-  `${o.city} recycling centre`,
+  `${o.name} recycling centre`,
 ] : [
   `${term} ${o.name}: Öffnungszeiten, Gebühren und Annahme`,
   `${term} ${o.name}: Öffnungszeiten und Gebühren`,
   `${term} ${o.name}: Öffnungszeiten`,
-  `${term} ${o.city}: Öffnungszeiten`,
+  `${term} ${o.name}`,
 ];
-const title = variants.find((v) => v.length <= 65) || variants[3];
+// Last resort keeps the Kreis for ambiguous town names, so two Freudenbergs never share a title.
+const title = variants.find((v) => v.length <= 65) || (o.name === o.city ? variants[3] : `${term} ${o.city} (${k.name.replace(/,.*$/, '')})`);
 const names = (xs) => list(xs.map((l) => l.name), lang);
 const sat = open.filter((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat'));
 const appts = open.map((l) => l.appointment);
