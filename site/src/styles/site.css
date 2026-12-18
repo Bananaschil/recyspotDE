@@ -159,13 +159,14 @@ h3 { font-size: 1.05rem; font-weight: 750; margin: 22px 0 8px; }
 /* ---------- home hero + search ---------- */
 .hero {
   background: var(--signal); color: var(--signal-ink); border-radius: calc(var(--radius) + 6px);
-  padding: clamp(20px, 4vw, 40px); margin: 8px 0 28px; position: relative; overflow: hidden;
+  padding: clamp(20px, 4vw, 40px); margin: 8px 0 28px; position: relative;
 }
 .hero h1 { margin-top: 0; max-width: 18ch; }
 .hero .lede, .hero .eyebrow { color: var(--signal-ink); opacity: 0.85; }
 .hero::after {
   content: ''; position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%;
   border: 28px solid rgba(20, 33, 27, 0.08); pointer-events: none;
+  clip-path: inset(0 40px 40px 0 round 0 0 calc(var(--radius) + 6px) 0);
 }
 .search { margin-top: 18px; max-width: 560px; position: relative; z-index: 1; }
 .search label { display: block; font-weight: 700; margin-bottom: 6px; }
