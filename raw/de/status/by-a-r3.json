@@ -1,0 +1,16 @@
+{
+  "09184": "partial: 20 Höfe in by-muenchen-lk.mjs; missing Kirchheim b. München (Aschheimer Weg 10, hours only in Bürgerinfo PDF that redirects to HTML / old docs), Schäftlarn (Wertstoffhof im Rathaushof, hours not on site), Taufkirchen (taufkirchen-mucl.de TLS error, meintaufkirchen.de has no Wertstoffhof page): blocked: https://www.taufkirchen-mucl.de/rathaus-buergerservice/umwelt-abfallwirtschaft/wertstoffhof",
+  "09189": "partial: 21 Höfe in by-traunstein-lk.mjs (Landkreis list has ~35 at https://www.traunstein.com/assets/abfallwirtschaft/wertstoffhofuebersicht.pdf / addresses in https://www.schleching.de/storage/sites/4/2023/11/Wertstoffhof.pdf); hours not found on official Gemeinde sites for Altenmarkt (Trostberger Str. 13), Bergen (Grabenstätter Str. 30), Chieming/Egerer (Engfeldstr. 5), Inzell (Gewerbegebiet See 12), Kienberg (Schnaitseer Str. 23), Obing (Lohenfeld 13), Pittenhart (Straßberg 10), Reit im Winkl (Loferaustr. 19), Schleching (Kampenwandstr. 13), Siegsdorf (Am Hochgatter 1), Tittmoning (Mühlbachstr. 5), Unterwössen (Streichenweg 22) and Oberwössen (Taubenseestr.) – Unterwössen/Schleching pages list the Höfe without hours",
+  "09780": "done",
+  "09376": "partial: 20 of 23 Landkreis-Recyclinghöfe in by-schwandorf-lk.mjs (found by probing detail pages FID=41.1203–41.1230.1 of https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/ ; the list page renders empty and the site returns 404 to non-browser user agents); 3 remaining Höfe not identified (Interkommunaler Recyclinghof Städtedreieck for Burglengenfeld/Teublitz/Maxhütte has no address on https://www.zv-staedtedreieck.de/das-sind-wir/interkommunaler-recyclinghof)",
+  "09778": "blocked: https://www.landratsamt-unterallgaeu.de/buergerservice/abfallentsorgung/wertstoffhoefe-anlagen (Landkreis-Wertstoffhöfe only in the embedded abfall.io \"Abfallkompass\" JS widget, no static list; needs a browser)",
+  "09777": "done",
+  "09188": "done",
+  "09190": "done",
+  "09373": "done",
+  "09771": "done",
+  "09176": "done",
+  "09671": "done",
+  "09574": "done",
+  "09571": "partial: 55 Höfe with hours (Abfallratgeber 2026); street address added only for Dietenhofen (Industriestr. 27, from dietenhofen.de). The Landkreis list/pages give only location descriptions (e.g. Bauhof, Kläranlage); the rest need Gemeinde sites one by one (homepage link search found Wertstoffhof pages only for Windsbach and Dietenhofen; the Windsbach page has no street address). Abfallratgeber 2027 PDF not yet online."
+}

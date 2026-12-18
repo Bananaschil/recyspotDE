@@ -1,0 +1,51 @@
+import { H, L } from '../lib.mjs';
+// Kreis Soest: ESG (Entsorgungswirtschaft Soest GmbH) lists all Annahmeorte; Soest and Warstein Höfe are run by Stadt Soest / Fa. Lobbe.
+const k = '05974';
+const p = (s) => `https://www.esg-soest.de/${s}`;
+const sperr = [
+  { item: 'Sperrmüll/gemischte Bauabfälle, Kleinmengen bis 150 l', price: '€ 6,00' },
+  { item: 'Sperrmüll/gemischte Bauabfälle, Pkw-Kofferraum bis ca. 500 l', price: '€ 12,00' },
+  { item: 'Sperrmüll/gemischte Bauabfälle, Pkw bis ca. 800 l', price: '€ 18,00' },
+  { item: 'Sperrmüll/gemischte Bauabfälle, größere Fahrzeuge oder Anhänger', price: '€ 178,00 pro t, mindestens € 24,00' },
+  { item: 'Elektroaltgeräte aus Privathaushalten', price: 'kostenfrei' },
+  { item: 'Papier, Pappe, Kartonagen', price: 'kostenfrei' },
+];
+const common = { kreis: k, operator: 'Entsorgungswirtschaft Soest GmbH (ESG)', appointment: 'none', phone: '02921 353-111', checked_at: '2026-12-08',
+  limits: 'Unter 200 kg Abrechnung nach Pauschalen, darüber nach Gewicht.' };
+export default [
+  L({ ...common, city: 'Erwitte', site: 'huechtchenweg', name: 'Abfallwirtschaftszentrum Erwitte', address: 'Hüchtchenweg 5, 59597 Erwitte',
+    hours: H('mo-fr 07:30-17:00; sa 08:00-12:00'), hazardous: true,
+    fees: sperr, fees_source_url: p('erwitte-abfallwirtschaftszentrum'),
+    notes: ['Schadstoffe aus privaten Haushalten werden angenommen.'],
+    source_url: p('erwitte-abfallwirtschaftszentrum') }),
+  L({ ...common, city: 'Geseke', site: 'kahrweg', name: 'Wertstoffhof Geseke (Boden- und Bauschuttdeponie)', address: 'Kahrweg 12, 59590 Geseke',
+    hours: H('mo-fr 07:30-16:00; sa 09:00-13:00'),
+    fees: sperr, fees_source_url: p('geseke-wertstoffhof'),
+    notes: ['Schadstoffe aus privaten Haushalten nur an einzelnen Samstagsterminen (2026 zuletzt am 12. Dezember).', 'Bodendeponie samstags nur nach Vereinbarung.'],
+    source_url: p('geseke-wertstoffhof') }),
+  L({ ...common, city: 'Lippstadt', site: 'bertramstrasse', name: 'Wertstoffhof Lippstadt', address: 'Bertramstraße 3, 59557 Lippstadt',
+    hours: H('mo-fr 07:00-17:00; sa 07:00-13:00'),
+    fees: [...sperr,
+      { item: 'Garten- und Parkabfälle', price: '€ 49,00 pro t, mindestens € 6,00; Kleinmengen bis 150 l € 3,00' },
+      { item: 'Pkw-/Kradreifen bis 20 Zoll (max. 12 Stück)', price: '€ 6,00 pro Stück' }],
+    fees_source_url: p('lippstadt-wertstoffhof'),
+    notes: ['Schadstoffe aus privaten Haushalten 2-mal im Monat kostenlos; kein Altöl.'],
+    source_url: p('lippstadt-wertstoffhof') }),
+  L({ ...common, city: 'Soest', site: 'doyenweg', name: 'Wertstoffhof der Stadt Soest', operator: 'Stadt Soest', address: 'Doyenweg 21, 59494 Soest',
+    hours: H('di-fr 07:30-12:00,13:00-17:00; sa 09:00-13:30'), hazardous: true,
+    access: 'Elektroaltgeräte und Schadstoffe kostenlos für Privathaushalte aus dem ganzen Kreis Soest; weitere Abfälle nur für Bürger der Stadt Soest.',
+    payment: 'EC-Karte möglich',
+    fees_source_url: 'https://www.esg-soest.de/media-files/pdf-dateien/preislisten/2026/2026_annahmelistewhofsoest.pdf',
+    source_url: p('soest-wertstoffhof') }),
+  L({ ...common, city: 'Warstein', site: 'zum-puddelhammer', name: 'Wertstoffhof der Fa. Lobbe, Warstein', operator: 'Fa. Lobbe (Konzession Stadt Warstein und ESG)', address: 'Zum Puddelhammer 21, 59581 Warstein',
+    hours: H('di,mi 09:00-17:00; fr 09:00-17:00; sa 09:00-13:00'),
+    access: 'Abfälle aus privaten Haushalten und beseitigungspflichtige Restabfälle aus Gewerbe.',
+    fees_source_url: 'https://www.esg-soest.de/media-files/pdf-dateien/preislisten/2026/2026_annahmelistewhofwarstein.pdf',
+    notes: ['Schadstoffe nur an 2 Terminen im Jahr am Sammelfahrzeug, Elektroaltgeräte nur an festen Sammelterminen.'],
+    source_url: p('warstein-wertstoffhof') }),
+  L({ ...common, city: 'Werl', site: 'scheidinger-strasse', name: 'Abfallwirtschaftszentrum Werl', address: 'Scheidinger Straße 39-41, 59457 Werl',
+    hours: H('mo-fr 07:30-17:00; sa 08:00-12:00'), hazardous: true,
+    fees: sperr, fees_source_url: p('werl-abfallwirtschaftszentrum'),
+    notes: ['Schadstoffe aus privaten Haushalten werden angenommen.'],
+    source_url: p('werl-abfallwirtschaftszentrum') }),
+];

@@ -1,0 +1,61 @@
+import { H, L, R as rule } from '../lib.mjs';
+// Landkreis Schwandorf: 23 Recyclinghöfe of the Landkreis (sites and staff provided by the Gemeinden).
+// General rules: https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/
+// Hours from the Landkreis address directory (one page per Hof, FID 41.xxxx.1). Note: the site answers 404 to non-browser user agents.
+const gen = 'https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/';
+const src = (n) => `https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/index.php?object=tx,3300.1&ModID=9&FID=41.${n}.1&kuo=2&NavID=1901.77`;
+const R = (n, city, site, address, hours, o = {}) => L({
+  kreis: '09376', city, site, name: `Recyclinghof ${city}`, operator: 'Landkreis Schwandorf', address, hours: H(hours),
+  appointment: 'none', checked_at: '2026-12-16',
+  access: 'Für Bürger, die an die öffentliche Abfallentsorgung des Landkreises angeschlossen sind. Keine Anlieferung durch Gewerbebetriebe.',
+  fees: [{ item: 'Anlieferung zu den Öffnungszeiten', price: 'kostenlos' }], fees_source_url: gen,
+  limits: 'Höchstens 0,5 m³ pro Öffnungstag. Elektrogroßgeräte nur in Schwandorf und Oberviechtach.',
+  hours_note: 'Einlass in der Regel bis 15 Minuten vor Schließung.',
+  source_url: src(n), ...o,
+});
+const WINTERZEIT = { wintertime: true, offset_days: 0 };
+export default [
+  R(1203, 'Bodenwöhr', 'blechhammer', 'Willi-Illbruck-Straße, Gewerbegebiet Blechhammer, 92439 Bodenwöhr', 'mi 16:00-18:00; sa 09:00-12:00',
+    { alt_hours: [{ label: 'November bis März', hours: H('sa 09:00-12:00'), period: { from: '11-01', to: '03-31' } }] }),
+  R(1204, 'Bruck i.d. OPf.', 'grubmuehlstrasse', 'Grubmühlstraße 6 (Bauhof), 92436 Bruck i. d. OPf.', 'mi 14:00-17:00; sa 09:00-13:00',
+    { alt_hours: [{ label: 'Winter (Dezember bis Februar)', hours: H('mi 15:00-17:00; sa 09:00-12:00'), period: { from: '12-01', to: '02-28' } }] }),
+  R(1207, 'Dieterskirchen', 'horneckgasse', 'Horneckgasse (Bauhof), 92542 Dieterskirchen', '',
+    { rules: [rule('sa 09:00-12:00', { weeks: 'odd' })], hours_note: 'Nur jeden zweiten Samstag (ungerade Kalenderwoche). Einlass in der Regel bis 15 Minuten vor Schließung.' }),
+  R(1209, 'Maxhütte-Haidhof', 'carl-zeiss-strasse', 'Carl-Zeiss-Straße 2, 93142 Maxhütte-Haidhof', 'do 14:00-17:00; sa 09:00-12:00',
+    { notes: ['Neben dem interkommunalen Recyclinghof in Teublitz (Am Eisenwerk 10) weiterhin in der Liste des Landkreises geführt.'] }),
+  R(1210, 'Nabburg', 'bruennlweg', 'Brünnlweg 19 (städtischer Bauhof), 92507 Nabburg', 'fr 13:00-17:00; sa 08:00-12:00'),
+  R(1211, 'Neukirchen-Balbini', 'fronauer-strasse', 'Fronauer Straße 36 (Bauhof), 92445 Neukirchen-Balbini', 'sa 10:00-12:00',
+    { alt_hours: [{ label: 'April bis September (Freitag ungerade, Samstag gerade Kalenderwochen)', hours: H(''), period: { from: '04-01', to: '09-30' } }],
+      rules: [rule('fr 16:00-18:00', { weeks: 'odd', period: { from: '04-01', to: '09-30' }, label: 'April bis September' }),
+        rule('sa 10:00-12:00', { weeks: 'even', period: { from: '04-01', to: '09-30' }, label: 'April bis September' })],
+      hours_note: 'April bis September: Samstag nur in geraden, Freitag nur in ungeraden Kalenderwochen; Oktober bis März jeden Samstag. Einlass in der Regel bis 15 Minuten vor Schließung.' }),
+  R(1212, 'Neunburg vorm Wald', 'aeussere-neukirchner-strasse', 'Äußere Neukirchner Straße, 92431 Neunburg vorm Wald', 'di 09:00-10:45; do 17:00-18:45; sa 09:00-12:45',
+    { hours_note: 'Donnerstagstermin entfällt von Oktober bis April witterungsabhängig. Einlass in der Regel bis 15 Minuten vor Schließung.' }),
+  R(1214, 'Nittenau', 'bodensteiner-strasse', 'Bodensteiner Straße 47 (städtischer Bauhof), 93149 Nittenau', 'mi 13:00-16:00; fr 13:00-16:00; sa 09:00-12:00'),
+  R(1215, 'Oberviechtach', 'am-schiessanger', 'Am Schießanger 16 (städtischer Bauhof), 92526 Oberviechtach', 'mi 08:30-11:30; sa 08:30-11:30',
+    { limits: 'Höchstens 0,5 m³ pro Öffnungstag. Hier auch Elektrogroßgeräte.' }),
+  R(1216, 'Pfreimd', 'naabweg', 'Naabweg (Bauhof), 92536 Pfreimd', 'mi 15:00-18:00; sa 09:00-12:00',
+    { alt_hours: [{ label: 'Winterzeit', hours: H('mi 13:00-16:00; sa 09:00-12:00'), period: WINTERZEIT }] }),
+  R(1217, 'Schmidgaden', 'lerchenfeld', 'Am Grüngutplatz im Lerchenfeld, 92546 Schmidgaden', 'sa 08:00-11:00'),
+  R(1218, 'Schönsee', 'eslarner-strasse', 'Eslarner Straße (Bauschuttdeponie), 92539 Schönsee', 'fr 13:00-16:00; sa 08:00-10:30'),
+  R(1219, 'Schwandorf', 'bayernwerk', 'Bayernwerk 18 (ehemaliges Bayernwerkgelände), 92421 Schwandorf', 'di 11:00-18:00; mi,do 11:00-17:00; fr 11:00-16:00; sa 08:00-12:00',
+    { limits: 'Höchstens 0,5 m³ pro Öffnungstag. Hier auch Elektrogroßgeräte.', notes: ['An Karsamstagen immer geschlossen.'] }),
+  R(1221, 'Schwarzenfeld', 'naabstrasse', 'Naabstraße 19 (alte Kläranlage), 92521 Schwarzenfeld', 'do 15:00-18:00; sa 09:00-12:00',
+    { alt_hours: [{ label: 'November bis März', hours: H('do 14:00-17:00; sa 09:00-12:00'), period: { from: '11-01', to: '03-31' } }] }),
+  R(1225, 'Teunz', 'fuchsberg', 'Fuchsberg (ehemaliger Steinbruch), 92552 Teunz', 'sa 09:00-12:00', { district: 'Fuchsberg', name: 'Recyclinghof Teunz-Fuchsberg' }),
+  R(1226, 'Thanstein', 'hebersdorf', 'Hebersdorf 1 (Bauhof), 92554 Thanstein', 'sa 09:00-11:00'),
+  R(1227, 'Trausnitz', 'klaeranlage', 'In der Kläranlage, 92555 Trausnitz', 'sa 09:30-12:00', { notes: ['Grüngutannahme samstags 15-16 Uhr.'] }),
+  R(1228, 'Wackersdorf', 'bauhofstrasse', 'Bauhofstraße 3, 92442 Wackersdorf', 'mi 13:00-17:00; sa 08:00-11:30'),
+  R(1229, 'Wernberg-Köblitz', 'nuernberger-strasse', 'Nürnberger Straße, 92533 Wernberg-Köblitz', 'di 09:00-12:00; sa 08:00-12:00'),
+  R(1230, 'Winklarn', 'johann-metzler-strasse', 'Johann-Metzler-Straße 31 (nahe Bauhof), 92559 Winklarn', 'sa 09:00-11:00'),
+  R(2232, 'Schwarzhofen', 'general-stephan-strasse', 'General-Stephan-Straße 14 (Bauhof), 92447 Schwarzhofen', 'sa 10:00-12:00',
+    { source_url: 'https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/Schwarzhofen-Recyclinghof.php?object=tx,3300.1.1&ModID=9&FID=41.2232.1&NavID=1901.77' }),
+  R(0, 'Steinberg am See', 'am-bauhof', 'Am Bauhof 5, 92449 Steinberg am See', 'sa 08:30-11:30',
+    { source_url: 'https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/Steinberg-am-See-Recyclinghof.php?object=tx,3300.1.1&ModID=9&FID=1901.38.1&NavID=1901.77',
+      alt_hours: [{ label: 'Mai bis Oktober', hours: H('mi 14:00-15:00; sa 08:30-11:30'), period: { from: '05-01', to: '10-31' } }],
+      notes: ['Grüngutcontainer getrennt vom Recyclinghof über den Festplatz erreichbar (Mo-Do 8-15 Uhr, Fr und Sa 8-12 Uhr).'] }),
+  R(0, 'Teublitz', 'am-eisenwerk', 'Am Eisenwerk 10, Gewerbegebiet Süd-Ost, 93158 Teublitz', 'mo 14:00-19:00; di,mi 13:00-19:00; fr 09:00-12:00; sa 08:00-12:00',
+    { name: 'Interkommunaler Recyclinghof Teublitz', operator: 'Zweckverband Städtedreieck',
+      source_url: 'https://www.landkreis-schwandorf.de/B%C3%BCrgerservice/Abfallwirtschaft/Teublitz-Interkommunaler-Recyclinghof.php?object=tx,3300.1.1&ModID=9&FID=3300.389.1&NavID=1901.77',
+      notes: ['Interkommunaler Recyclinghof der Städte Burglengenfeld, Teublitz und Maxhütte-Haidhof (Zweckverband Städtedreieck, https://www.zv-staedtedreieck.de/das-sind-wir/interkommunaler-recyclinghof).'] }),
+];

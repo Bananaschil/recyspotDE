@@ -1,0 +1,29 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../../config.mjs';
+---
+<InfoPage page="privacy" lang="fr" title="Confidentialité : pas de cookies, pas de formulaires" h1="Politique de confidentialité"
+  description="Recyspot ne dépose aucun cookie et n’a pas de formulaire. Découvrez quelles données techniques l’hébergement et les statistiques anonymes traitent."
+  updated="2026-11-18">
+  <p class="lede">En bref : Recyspot ne dépose aucun cookie, n’a ni compte ni formulaire et ne vous suit pas. Voici précisément quelles données sont traitées.</p>
+
+  <h2>Responsable</h2>
+  <p>Recyspot, joignable à l’adresse <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>Données traitées</h2>
+  <ul>
+    <li><strong>Hébergement.</strong> Le site est hébergé par Vercel Inc. (États-Unis). Pour afficher les pages et sécuriser le site, Vercel traite des données techniques comme votre adresse IP et votre type de navigateur dans ses journaux serveur.</li>
+    <li><strong>Statistiques de visite.</strong> Nous comptons les visites avec Vercel Web Analytics. Cet outil fonctionne sans cookies et ne crée pas de profils ; nous ne voyons que des totaux, comme le nombre de visites par page, pays et type d’appareil. Nous comptons de la même manière combien de fois certains boutons et liens sont cliqués (par exemple « itinéraire » ou un lien partenaire), sans savoir qui clique.</li>
+    <li><strong>Champ de recherche.</strong> Lors d’une recherche, votre navigateur charge une liste de communes depuis notre serveur. Ce que vous tapez reste dans votre navigateur et ne nous est pas envoyé.</li>
+    <li><strong>E-mail.</strong> Si vous nous écrivez, nous utilisons votre adresse et votre message uniquement pour répondre et traiter la correction. Nous supprimons ensuite l’e-mail dans un délai d’un an.</li>
+  </ul>
+
+  <h2>Liens vers d’autres services</h2>
+  <p>Si vous cliquez sur un lien vers une commune, une intercommunale, Google Maps ou un partenaire (par exemple pour un devis), vous quittez Recyspot et la politique de confidentialité de ce site s’applique. Si vous y remplissez un formulaire, c’est ce site qui est responsable de vos données, pas nous.</p>
+
+  <h2>Vos droits</h2>
+  <p>Vous pouvez nous demander quelles données nous avons sur vous, et les faire corriger ou supprimer. Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Si vous n’êtes pas satisfait de la manière dont nous traitons vos données, vous pouvez introduire une plainte auprès de l’Autorité de protection des données (Belgique).</p>
+
+  <h2>Modifications</h2>
+  <p>Si nous ajoutons plus tard de la publicité ou nos propres formulaires, nous adapterons cette politique à l’avance et demanderons votre consentement lorsque c’est nécessaire.</p>
+</InfoPage>

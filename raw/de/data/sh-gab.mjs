@@ -1,0 +1,87 @@
+import { H, X, L, R } from '../lib.mjs';
+// GAB Umweltservice (Gesellschaft für Abfallwirtschaft und Abfallbehandlung mbH) runs the Recyclinghöfe of Kreis Pinneberg and Kreis Steinburg.
+// Coordinates from the Google Maps "Navigieren" links on each official page.
+const base = 'https://www.gab-umweltservice.de/recyclinghoefe/';
+const hol = X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 });
+const op = 'GAB Umweltservice';
+
+// --- Kreis Pinneberg ---
+const piFeesUrl = 'https://www.gab-umweltservice.de/wp-content/uploads/2025/12/Preistabelle-Kreis-Pinneberg-0126.pdf';
+const pi = {
+  kreis: '01056', operator: op, appointment: 'none',
+  access: 'Für Privatpersonen aus dem Kreis Pinneberg (Fahrzeuge bis 3,5 t); private Mengen und gewerbliche Kleinmengen aus dem Kreis.',
+  phone: '04120 / 709-0', exceptions: hol, fees_source_url: piFeesUrl,
+  hours_note: 'An allen Feiertagen sowie Karsamstag, Heiligabend und Silvester geschlossen.',
+};
+const piFree = { item: 'Sperrmüll, Elektroaltgeräte, Papier/Pappe, Glas, CDs/DVDs', price: 'kostenlos' };
+const piRest = { item: 'Restmüll', price: '€ 4,50 bis 100 l; € 9,00 bis 300 l; € 18,00 bis 600 l; € 27,00 bis 900 l' };
+const piBau = { item: 'Bauabfälle', price: '€ 12,70 bis 100 l; € 38,10 bis 300 l; € 76,20 bis 600 l; € 114,30 bis 900 l' };
+const piSchutt = { item: 'Bauschutt (mineralisch)', price: '€ 45,00 pro 0,5 m³; € 90,00 pro m³' };
+const piReifen = { item: 'Pkw-Reifen', price: '€ 12,50 Pauschale bis 4 Stück' };
+const piGruen = { item: 'Grünabfälle ohne Erdanhaftung', price: '€ 2,00 bis 100 l; € 6,00 bis 300 l; € 9,00 bis 600 l; € 12,00 bis 900 l' };
+
+// --- Kreis Steinburg ---
+const stFeesUrl = 'https://www.gab-umweltservice.de/wp-content/uploads/2025/04/Preistabelle_Kreis-Steinburg_0425.pdf';
+const st = {
+  kreis: '01061', operator: op, appointment: 'none', exceptions: hol, fees_source_url: stFeesUrl,
+  hours_note: 'An allen Feiertagen sowie Heiligabend und Silvester geschlossen.',
+  fees: [
+    { item: 'Sperrmüll bis 1 m³', price: 'kostenlos (bei mehr als 1 m³: € 48,00 pro m³ ab dem ersten m³)' },
+    { item: 'Elektroschrott, Metalle, Papier/Pappe, Altkleider, Batterien, Leuchtstoffröhren', price: 'kostenlos' },
+    { item: 'Gemischte Abfälle', price: '€ 5,00 bis 100 l; € 60,00 pro m³' },
+    { item: 'Bauschutt mit Fremdstoffanteil', price: '€ 15,00 bis 100 l; € 160,00 pro m³' },
+    { item: 'Bauschutt unbelastet', price: '€ 10,00 bis 100 l; € 80,00 pro m³' },
+    { item: 'Grünabfall', price: '€ 2,00 bis 100 l; € 14,00 pro m³' },
+    { item: 'Altholz A3', price: '€ 5,00 bis 100 l; € 40,00 pro m³' },
+    { item: 'Autoreifen', price: '€ 7,00 pro Stück' },
+  ],
+};
+const maex = 'Digitaler Self-Service: mit der MAEX-App außerhalb der Öffnungszeiten (gebuchte 10-Minuten-Zeitfenster, 6:00-22:00 Uhr) Sperrmüll, Metall, Glas, Papier, Textilien und Kleinelektro abgeben.';
+const satAlt = (sat) => [
+  { label: 'April (jeden Samstag)', hours: sat, period: { from: '04-01', to: '04-30' } },
+  { label: 'Oktober (jeden Samstag)', hours: sat, period: { from: '10-01', to: '10-31' } },
+];
+// Outside April/October: Saturday only in even or odd calendar weeks.
+const satWeeks = (weeks) => [
+  R('sa 08:00-14:00', { weeks, period: { from: '11-01', to: '03-31' } }),
+  R('sa 08:00-14:00', { weeks, period: { from: '05-01', to: '09-30' } }),
+];
+
+export default [
+  L({ ...pi, city: 'Tornesch', district: 'Ahrenlohe', site: 'ahrenlohe', name: 'Recyclinghof Tornesch-Ahrenlohe',
+    address: 'Hasenkamp 15, 25436 Tornesch-Ahrenlohe', hours: H('mo-mi,fr 07:30-16:30; do 07:30-18:00; sa 08:00-13:00'),
+    fees: [piFree, { item: 'Schadstoffe (Lacke, Farben, Spraydosen; max. 30 kg)', price: 'kostenlos' }, piRest, piBau, piSchutt, piGruen, piReifen,
+      { item: 'Asbestzement', price: '€ 16,50 pro 100 l; € 165,00 pro m³' }],
+    limits: 'Sperrmüll max. 5 m³ pro Anlieferung und max. 4x pro Jahr.', hazardous: true,
+    notes: ['Einziger GAB-Hof im Kreis Pinneberg für Schadstoffe, Asbestzement, Dämmmaterial, Teerpappe und Altöl.'],
+    lat: 53.7058987, lng: 9.7747756, source_url: base + 'recyclinghof-tornesch/' }),
+  L({ ...pi, city: 'Quickborn', site: 'guettloh', name: 'Wertstoffannahme Quickborn',
+    address: 'Güttloh 1-5, 25451 Quickborn', hours: H('mo,mi,fr 14:00-18:00; di,do 09:00-13:00; sa 09:00-12:00'),
+    fees: [piFree], limits: 'Sperrmüll nur Kleinstmengen unter 1 m³; Elektrogeräte nur Kleinstgeräte (keine Bildschirme); Grünabfälle nur Kleinstmengen.',
+    notes: ['Kein Restmüll, kein Bauschutt, keine Bauabfälle.', 'Am Wochenende und bei gutem Wetter Wartezeit einplanen.'],
+    lat: 53.7214073, lng: 9.9010671, source_url: base + 'wertstoffannahme-quickborn/' }),
+  L({ ...pi, city: 'Wedel', site: 'kronskamp', name: 'Recyclinghof Wedel',
+    address: 'Kronskamp 107, 22880 Wedel', hours: H('mo-fr 08:00-16:30; sa 08:00-13:00'),
+    fees: [piFree, piRest, { ...piBau, item: 'Bauabfälle (nur Steine, Fliesen/Keramik, Rigips, Altholz)' }, piSchutt, piReifen],
+    limits: 'Sperrmüll max. 5 m³ pro Anlieferung und max. 4x pro Jahr.',
+    notes: ['Keine Grünabfälle.'],
+    lat: 53.5823163, lng: 9.7281668, source_url: base + 'recyclinghof-wedel/', checked_at: '2026-12-18' }),
+
+  L({ ...st, city: 'Hohenlockstedt', site: 'hungriger-wolf', name: 'Recyclinghof Hohenlockstedt',
+    address: 'Hungriger Wolf 100, 25551 Hohenlockstedt', phone: '04826 / 86 86 814', hours: H('mo-fr 08:00-17:00; sa 08:00-14:00'),
+    lat: 53.9802759, lng: 9.570819, source_url: base + 'recyclinghof-hohenlockstedt/' }),
+  L({ ...st, city: 'Itzehoe', site: 'carl-zeiss-strasse', name: 'Recyclinghof Itzehoe',
+    address: 'Carl-Zeiss-Straße 6, 25524 Itzehoe', phone: '04821 / 40 84 350', hours: H('mo-fr 08:00-17:00; sa 08:00-14:00'),
+    lat: 53.9222453, lng: 9.5050352, source_url: base + 'recyclinghof-itzehoe/' }),
+  L({ ...st, city: 'Glückstadt', site: 'schmiedestrasse', name: 'Recyclinghof Glückstadt',
+    address: 'Schmiedestraße 8, 25348 Glückstadt', phone: '04124 / 60 43 85', hours: H('do,fr 08:00-17:00'),
+    alt_hours: satAlt(H('do,fr 08:00-17:00; sa 08:00-14:00')), rules: satWeeks('even'),
+    hours_note: 'Samstags 8:00-14:00 Uhr nur in geraden Kalenderwochen (April und Oktober jeden Samstag). An allen Feiertagen sowie Heiligabend und Silvester geschlossen.',
+    notes: [maex], lat: 53.77448, lng: 9.43998, source_url: base + 'recyclinghof-glueckstadt/' }),
+  L({ ...st, city: 'Kellinghusen', site: 'kleiner-kamp', name: 'Recyclinghof Kellinghusen',
+    address: 'Kleiner Kamp 2, 25548 Kellinghusen', phone: '04822 / 36 07 22', hours: H('di,mi 08:00-17:00'),
+    alt_hours: satAlt(H('di,mi 08:00-17:00; sa 08:00-14:00')), rules: satWeeks('odd'),
+    hours_note: 'Samstags 8:00-14:00 Uhr nur in ungeraden Kalenderwochen (April und Oktober jeden Samstag). An allen Feiertagen sowie Heiligabend und Silvester geschlossen.',
+    notes: [maex], source_url: base + 'recyclinghof-kellinghusen/',
+    checked_at: '2026-12-18' }),
+];

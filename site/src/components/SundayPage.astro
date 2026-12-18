@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { cities, cityName, cityUrl, provinceUrl, sundayParks, sundayUrl, isOpenLoc } from '../lib/data.mjs';
+import { T } from '../lib/i18n.mjs';
+const { lang = 'nl' } = Astro.props;
+const t = T[lang];
+const s = t.sunday;
+const rows = sundayParks();
+const count = (r) => rows.filter((x) => x.c.region === r).length;
+const vlTotal = cities('be').filter((c) => c.region === 'vl').flatMap((c) => c.locations).filter(isOpenLoc).length;
+const spans = rows.flatMap((x) => x.l.hours.sun.map((sp) => sp.split('-')));
+const first = spans.map((x) => x[0]).sort()[0];
+const last = spans.map((x) => x[1]).sort().pop();
+const lede = s.lede(rows.length, count('wa'), count('bxl'), count('vl'), vlTotal, first, last);
+const locale = lang === 'fr' ? 'fr-BE' : 'nl-BE';
+const dates = rows.map((x) => x.l.checked_at).filter(Boolean).sort();
+const fmtDate = (d) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Group by province, provinces in alphabetical order for the reader's language.
+const groups = [...rows.reduce((m, x) => {
+  if (!m.has(x.p.slug)) m.set(x.p.slug, { p: x.p, items: [] });
+  m.get(x.p.slug).items.push(x);
+  return m;
+}, new Map()).values()]
+  .sort((a, b) => a.p[lang].localeCompare(b.p[lang], lang))
+  .map((g) => ({ ...g, items: g.items.sort((a, b) => cityName(a.c.city, lang).localeCompare(cityName(b.c.city, lang), lang) || a.l.name.localeCompare(b.l.name)) }));
+
+const homeUrl = lang === 'fr' ? '/fr/' : '/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(homeUrl, Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: s.crumb },
+    ] },
+    { '@type': 'ItemList', name: s.h1, numberOfItems: rows.length, itemListElement: rows.map((x, i) => ({
+      '@type': 'ListItem', position: i + 1, name: x.l.name, url: new URL(`${cityUrl(x.c, lang)}#${x.l.id}`, Astro.site).href,
+    })) },
+  ],
+};
+const fmt = (spans) => spans.join(t.and).replaceAll('-', ' – ');
+---
+<Base title={s.title} description={s.desc(rows.length, count('wa'), count('bxl'))} lang={lang} schema={schema}
+  alternates={{ nl: sundayUrl('nl'), fr: sundayUrl('fr') }} current="sunday">
+  <div class="narrow">
+    <p class="crumbs"><a href={homeUrl}>{t.home}</a><span aria-hidden="true">›</span>{s.crumb}</p>
+    <h1>{s.h1.replace(' ?', ' ?')}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+
+  {groups.map((g) => (
+    <section class="region">
+      <h2><a class="h-link" href={provinceUrl(g.p, lang)}>{g.p[lang]}</a> <span class="count">{g.items.length}</span></h2>
+      <table class="list">
+        <thead><tr><th scope="col">{s.cols.city}</th><th scope="col">{s.cols.park}</th><th scope="col">{s.cols.sun}</th><th scope="col">{s.cols.appt}</th></tr></thead>
+        <tbody>
+          {g.items.map((x) => (
+            <tr>
+              <td data-label={s.cols.city}>{cityName(x.c.city, lang)}</td>
+              <th scope="row" data-label={s.cols.park}><a href={`${cityUrl(x.c, lang)}#${x.l.id}`}>{x.l.name}</a></th>
+              <td data-label={s.cols.sun} class="time">{fmt(x.l.hours.sun)}</td>
+              <td data-label={s.cols.appt}>{s.appt[x.l.appointment] || s.appt.unknown}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+
+  <section class="narrow">
+    <h2>{s.methodH}</h2>
+    <p class="muted">{s.method(fmtDate(dates[0]), fmtDate(dates[dates.length - 1]))}</p>
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+{
+  "03451": "done",
+  "03153": "done",
+  "03155": "done",
+  "03462": "partial: no Hof on the mainland part; residents use AWZ Wiefels (03455, record serves 03462). Island Müllumschlagstationen not recorded: Langeoog (Inselgemeinde, Mi 14-16, Fr 10:30-12:30, Tel. 04972 693-187, but no street address in https://www.landkreis-wittmund.de/media/custom/3105_4598_1.PDF or the Gemeinde calendars) and Spiekeroog (Wüppspoor 3, 26476 Spiekeroog, Tel. 04421/50049500, but no hours in https://www.landkreis-wittmund.de/media/custom/3105_4437_1.PDF). Not 'none', because both islands have a self-delivery station. blocked: https://abfallwirtschaft.wittmund.de/ (TLS certificate does not match host; may hold the island hours)",
+  "12062": "done",
+  "12052": "done",
+  "12070": "done",
+  "12051": "done",
+  "12053": "done"
+}

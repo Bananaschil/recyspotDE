@@ -1,0 +1,17 @@
+{
+  "08115": "done",
+  "08136": "done",
+  "08222": "done",
+  "08212": "done",
+  "08117": "done",
+  "08118": "partial: Wertstoffhof WASSERTURM Kornwestheim (Am Wasserturm 11) wegen Umbau seit 13.04.2026 geschlossen (laut Seite am 16.12.2026 weiterhin, Wiedereröffnung voraussichtlich Ende 2026), nicht aufgenommen; https://www.avl-ludwigsburg.de/annahmestellen/wertstoffhoefe/kornwestheim/",
+  "08317": "blocked: https://www.abfallwirtschaft-ortenaukreis.de/abfallannahmestellen (13 Deponien/Wertstoffhöfe nur im abfall.io-Widget; Standortliste ohne Öffnungszeiten im PDF https://www.abfallwirtschaft-ortenaukreis.de/fileadmin/user_upload/OEffnungszeiten_Weihnachten_Neujahr_2026und2027.pdf: Achern-Maiwald, Haslach Vulkan, Kehl-Kork, Lahr-Sulz, Neuried-Altenheim, Oberkirch-Meisenbühl, Offenburg-Rammersweier, Offenburg-Weier, Offenburg-Zunsweier, Ringsheim Kahlenberg, Schutterwald-Höfen, Schwanau-Ottenheim, Seelbach-Schönberg)",
+  "08125": "blocked: https://www.aw-landkreis-heilbronn.de/abfall-entsorgen/entsorgungseinrichtungen/lage-der-entsorgungseinrichtungen/ (2 Entsorgungszentren erfasst; die 51 Recyclinghöfe nur im abfall.io-Widget <abfallplus-places>, keine statische Liste)",
+  "08216": "done",
+  "08326": "done",
+  "08336": "blocked: https://www.abfallwirtschaft-loerrach-landkreis.de/einrichtungen (Steinen erfasst; Öffnungszeiten der übrigen 9 Recyclingzentren/-höfe weder im Standorte-Modul noch auf /recyclinghof-konzept; Adressen aus dem Modul: Kandern Papierweg 17/1; Lörrach-Haagen Querspange zw. B317 und Lörracherstraße; Rheinfelden-Herten Bundesstraße 34; Rheinfelden-Stadt Werderstrasse 39 a; Rümmingen Gewerbestrasse 2; Schönau Schönenbuchen 4-6; Schopfheim Lusring 10; Weil am Rhein Übergangshof Weidstraße 9; Zell im Wiesental Riedicherstraße 17. Schließtage-PDF ceasy id=14656/15792)",
+  "08436": "partial: 2 Entsorgungszentren + 13 Gemeinde-/gewerbliche Wertstoffhöfe aus dem Standorte-Modul der Abfall App RV (https://athos-onlinedienste.rv.de/WasteManagementRavensburgPrivat/WasteManagementServlet?SubmitAction=Standorte&InFrameMode=TRUE); fehlen: ohne Öffnungszeiten im Modul Aichstetten (Am Lauerbühl 17), Bad Waldsee (Bausch, Gaisbeuren), Bad Wurzach (Bausch, Truschwende 3), Kißlegg (Stark, Friedrich-List-Str. 18), Königseggwald (Kläranlage), Ravensburg (Bausch, Bleicherstr. 35), Wilhelmsdorf (Metzger), Wolfegg (Waldseer Str.); nur 14-tägig/terminbasiert und daher nicht abbildbar: Aitrach, Amtzell, Grünkraut, Isny-Beuren, Waldburg; Bergatreute nur Grüngut/Metall mit Winterpause",
+  "08335": "partial: Rickelshausen, 4 EBK-Höfe Konstanz, Singen (Stadtwerke), Radolfzell, Stockach und MZV Hegau (Rielasingen-Worblingen) erfasst; Wertstoffhöfe der übrigen Gemeinden (u. a. Engen, Allensbach, Gottmadingen, Hilzingen, Gailingen, Öhningen, Gaienhofen, Moos, Steißlingen, Bodman-Ludwigshafen, Eigeltingen, Tengen, Aach) nicht gefunden: Gemeinde-Seiten ohne Öffnungszeiten, keine Kreis-Liste (https://www.lrakn.de)",
+  "08315": "partial: 2 RAZ + 15 Recyclinghöfe done; monatliche mobile Recyclinghöfe Gundelfingen (1. Freitag) und Münstertal (1. Samstag) nicht abbildbar; https://www.breisgau-hochschwarzwald.de/Start/Service+_+Verwaltung/Recyclinghoefe.html",
+  "08226": "partial: 4 AVR-Anlagen + Schnittgut- und Recyclingplatz Walldorf erfasst; Gemeinde-Plätze sonst meist reine Grüngut-/Häckselplätze (geprüft: Schwetzingen, Eberbach = nur Grüngut); übrige der 54 Gemeinden nicht einzeln geprüft (keine Liste bei AVR, https://www.avr-kommunal.de)"
+}

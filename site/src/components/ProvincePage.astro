@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { cityUrl, cityName, provinceUrl } from '../lib/data.mjs';
+import { T } from '../lib/i18n.mjs';
+const { p, lang = 'nl' } = Astro.props;
+const t = T[lang];
+const name = p[lang];
+const parks = p.cities.flatMap((c) => c.locations);
+const sunday = parks.filter((l) => !String(l.status || '').startsWith('closed') && (l.hours.sun || []).length);
+const fullTitle = lang === 'fr' ? `Recyparcs en ${name} : horaires, tarifs et rendez-vous` : `Recyclageparken in ${name}: openingsuren, tarieven en afspraak`;
+const title = fullTitle.length <= 65 ? fullTitle : fullTitle.replace(', tarifs et rendez-vous', ' et tarifs').replace(', tarieven en afspraak', ' en tarieven');
+const lede = lang === 'fr'
+  ? `${parks.length} recyparcs (parcs à conteneurs) dans ${p.cities.length} communes. ${sunday.length ? `Ouverts le dimanche : ${sunday.map((l) => l.name).join(', ')}.` : 'Aucun parc n’est ouvert le dimanche.'}`
+  : `${parks.length} recyclageparken (containerparken) in ${p.cities.length} gemeenten. ${sunday.length ? `Open op zondag: ${sunday.map((l) => l.name).join(', ')}.` : 'Geen enkel park is open op zondag.'}`;
+// Meta description: counts only, never a list of park names (the visible lede keeps the names).
+const description = lang === 'fr'
+  ? `${parks.length} recyparcs dans ${p.cities.length} communes en ${name} : horaires, tarifs et rendez-vous par parc. ${sunday.length ? `${sunday.length} ouvert${sunday.length > 1 ? 's' : ''} le dimanche.` : 'Aucun parc ouvert le dimanche.'}`
+  : `${parks.length} recyclageparken in ${p.cities.length} gemeenten in ${name}: openingsuren, tarieven en afspraak per park. ${sunday.length ? `${sunday.length} open op zondag.` : 'Geen enkel park open op zondag.'}`;
+const sorted = [...p.cities].sort((a, b) => cityName(a.city, lang).localeCompare(cityName(b.city, lang), lang));
+---
+<Base title={title} description={description} lang={lang} alternates={{ nl: provinceUrl(p, 'nl'), fr: provinceUrl(p, 'fr') }} current="provinces">
+  <div class="narrow">
+    <p class="crumbs"><a href={lang === 'fr' ? '/fr/' : '/'}>{t.home}</a><span aria-hidden="true">›</span>{name}</p>
+    <h1>{title.replace(' :', ' :')}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  <section class="region">
+    <h2>{t.municipalities} <span class="count">{p.cities.length}</span></h2>
+    <ul class="cities">
+      {sorted.map((c) => <li><a href={cityUrl(c, lang)}>{cityName(c.city, lang)} <span class="muted">{c.locations.length}</span></a></li>)}
+    </ul>
+  </section>
+</Base>

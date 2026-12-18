@@ -1,0 +1,8 @@
+{
+  "09571": "partial: all 56 Höfe have hours and official coordinates (Landkreis AWIDO map layer https://portal.awido.de/Customer/ansbach/Sammelstellen.txt); Wolframs-Eschenbach added. Street (or street-level location) for the other 38, mostly from Gemeinde sites; none on any official page for Adelshofen (Gickelhausen), Bechhofen, Bruckberg, Burgoberbach, Diebach, Ehingen, Geslau, Insingen, Langfurth (Stöckau), Lehrberg (map JS-only), Leutershausen, Mitteleschenbach, Neusitz, Ohrenbach, Steinsfeld, Windelsbach, Wittelshofen (Obermichelbach); Aurach and Mönchsroth have no Hof of their own",
+  "09189": "blocked: https://www.altenmarkt.de (HTTP 420 for automated reading) – only Wertstoffhof Altenmarkt (Trostberger Str. 13) still lacks hours; all other Höfe of the Landkreis list done",
+  "09184": "blocked: https://www.taufkirchen-mucl.de/rathaus-buergerservice/umwelt-abfallwirtschaft/wertstoffhof (TLS error) – Taufkirchen is the only missing Hof; Kirchheim and Schäftlarn added",
+  "09577": "partial: Markt Berolzheim added; Absberg appears only as a Giftmobil stop 'Wertstoffhof' in the Abfallbroschüre 2027, absberg.de and the Landkreis list have no Hof page, no address/hours on any official page",
+  "09180": "done: Markt Garmisch-Partenkirchen has its own Recyclinghof (Gemeindewerke, Loisachauen 9), added",
+  "09773": "done: Bächingen and Haunsheim added from the AWV map layer; both currently temporarily closed (verify set)"
+}

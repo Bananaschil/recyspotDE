@@ -1,0 +1,105 @@
+---
+import { DAYS } from '../lib/data.mjs';
+import { T, appointmentText } from '../lib/i18n.mjs';
+import { CONTACT_EMAIL } from '../config.mjs';
+import Linked from './Linked.astro';
+const { l, c = null, lang = 'nl' } = Astro.props;
+const t = T[lang];
+const appt = appointmentText(l, lang);
+const locale = lang === 'fr' ? 'fr-BE' : 'nl-NL';
+const checked = new Date(l.checked_at).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Correctie: ' + l.name)}`;
+const fmt = (spans) => (spans || []).length ? spans.join(t.and).replaceAll('-', ' – ') : t.closed;
+const closed = l.status === 'closed_temporarily' || l.status === 'closed_permanently';
+const route = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}`;
+const tel = l.phone ? `tel:${l.phone.replace(/[^\d+]/g, '')}` : null;
+// Main schedule first, then seasonal alternatives. The page script shows "geldt nu" on the one whose period
+// covers today (Brussels time) and uses it for the open/closed badge; the main schedule is the fallback.
+const schedules = closed ? [] : [
+  { label: l.country === 'nl' ? 'Openingstijden' : t.hoursHeading, hours: l.hours, period: null },
+  ...(l.alt_hours || []).map((a) => ({ label: a.label, hours: a.hours, period: a.period || null })),
+];
+// Holiday closures and early closing ({date, closed} / {date, closes}); only dates from a week ago onwards are shown.
+const fromDate = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+const upcoming = (l.exceptions || []).filter((e) => e.date >= fromDate);
+const exDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const exText = (e) => (e.closed ? t.closed.toLowerCase() : e.closes ? t.closesAt(e.closes) : (e.hours || ''));
+---
+<article class="loc" id={l.id} data-exceptions={upcoming.length ? JSON.stringify(upcoming) : undefined}>
+  <header class="loc-head">
+    <h2>{l.name} {!closed && <span class="status" hidden data-open={t.openNow} data-closed={t.closedNow}></span>}</h2>
+    <ul class="loc-meta">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        {l.address}
+      </li>
+      <li>{t.managedBy} {l.operator}</li>
+      {l.phone && <li><a href={tel} data-track="Phone click" data-track-park={l.id} data-track-lang={lang}>{l.phone}</a></li>}
+    </ul>
+    {closed && <p class="banner">{l.status === 'closed_permanently' ? t.permClosed : t.tempClosed}</p>}
+  </header>
+
+  <div class={closed && !l.hours_note ? 'loc-body single' : 'loc-body'}>
+    {!closed ? (
+      <div>
+        {schedules.map((s, i) => (
+          <div class="sched" data-period={s.period ? JSON.stringify(s.period) : ''} data-hours={JSON.stringify(s.hours)}>
+            <h3>{s.label}{schedules.length > 1 && <span class="now-tag" hidden>{' '}{t.validNow}</span>}</h3>
+            <div class="board">
+              <table>
+                {DAYS.map((d) => <tr data-day={d}><th data-today={t.today}>{t.days[d]}</th><td class={(s.hours[d] || []).length ? '' : 'shut'}>{fmt(s.hours[d])}</td></tr>)}
+              </table>
+              {i === 0 && l.seasonal && <p class="board-caption">{l.seasonal}</p>}
+            </div>
+          </div>
+        ))}
+        {l.hours_note && <p class="muted"><Linked text={l.hours_note} c={c} lang={lang} /></p>}
+        {upcoming.length > 0 && (
+          <div class="exceptions">
+            <h3>{t.exceptions}</h3>
+            <ul>{upcoming.map((e) => <li data-date={e.date}><span>{exDay(e.date)}</span><strong>{exText(e)}</strong></li>)}</ul>
+            {l.exceptions_source_url && <p class="muted"><a href={l.exceptions_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="holidays">{t.source}</a></p>}
+          </div>
+        )}
+      </div>
+    ) : l.hours_note && <div><p class="muted"><Linked text={l.hours_note} c={c} lang={lang} /></p></div>}
+
+    <div>
+      <h3>{t.practical}</h3>
+      <dl class="facts">
+        {appt && <div><dt>{t.apptQ}</dt><dd class={l.appointment === 'required' ? 'appt-yes' : ''}>{appt}</dd></div>}
+        {l.access && <div><dt>{t.bring}</dt><dd><Linked text={l.access} c={c} lang={lang} /></dd></div>}
+        {l.payment && <div><dt>{t.pay}</dt><dd>{l.payment}</dd></div>}
+        {l.limits && <div><dt>{t.limits}</dt><dd><Linked text={l.limits} c={c} lang={lang} /></dd></div>}
+      </dl>
+      {l.status !== 'closed_permanently' && (
+        <div class="actions">
+          {!closed && l.appointment_url && <a class="btn" href={l.appointment_url} rel="nofollow" target="_blank" data-track="Appointment click" data-track-park={l.id} data-track-lang={lang}>{t.apptButton} →</a>}
+          <a class="btn ghost" href={route} rel="nofollow" target="_blank" data-track="Route click" data-track-park={l.id} data-track-lang={lang}>{t.route}</a>
+        </div>
+      )}
+
+      {l.fees.length > 0 && (
+        <>
+          <h3>{t.costs}</h3>
+          <table class="fees">{l.fees.map((f) => <tr><th>{f.item}</th><td>{f.price}</td></tr>)}</table>
+        </>
+      )}
+
+      {l.notes && l.notes.length > 0 && <ul class="notes">{l.notes.map((n) => <li><Linked text={n} c={c} lang={lang} /></li>)}</ul>}
+    </div>
+  </div>
+
+  <footer class="loc-foot">
+    <span class="verified">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>
+        {t.source}: <a href={l.source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="official">{t.officialPage}</a>
+        {l.hours_source_url && <>, <a href={l.hours_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="hours">{lang === 'fr' ? 'horaires' : 'uren'}</a></>}
+        {l.fees_source_url && <>, <a href={l.fees_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="fees">{t.fees}</a></>}
+        {' · '}{t.checkedOn} {checked}
+      </span>
+    </span>
+    <a href={mail} data-track="Error report click" data-track-park={l.id} data-track-lang={lang}>{t.reportError}</a>
+  </footer>
+</article>

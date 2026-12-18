@@ -1,0 +1,78 @@
+import { H, X, L, R } from '../lib.mjs';
+// Lahn-Dill-Kreis (06532). Abfallwirtschaft Lahn-Dill (AWLD, Eigenbetrieb des Kreises) runs the AWZ Aßlar and the Wertstoffhöfe
+// in the Gemeinden; all hours from the AWLD Wertstoffhof list.
+const src = 'https://www.awld.de/de/Unsere-Standorte/Wertstoffhoefe/';
+const op = 'Abfallwirtschaft Lahn-Dill (Eigenbetrieb des Lahn-Dill-Kreises)';
+const hol = X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 });
+const common = {
+  kreis: '06532', operator: op, appointment: 'none', source_url: src, exceptions: hol, exceptions_source_url: src,
+  access: 'Nur Wertstoffe aus privaten Haushalten; Anlieferung nur mit Pkw.',
+  limits: 'Max. 2 m³ pro Tag und Anlieferer; Alttextilien max. 1 m³ pro Tag.',
+  hours_note: 'An gesetzlichen Feiertagen geschlossen.',
+  notes: ['Angenommen: Grünschnitt, Altholz, Bauschutt, Altmetall, Druckerpatronen/Toner, CDs/DVDs, Papier/Pappe, Leichtverpackungen (in transparenten Säcken), Alttextilien. Keine Elektrokleingeräte.'],
+};
+const sum = (hours, label = 'April bis Oktober') => ({ label, hours: H(hours), period: { from: '04-01', to: '10-31' } });
+const W = (r) => L({ ...common, ...r });
+export default [
+  L({
+    kreis: '06532', city: 'Aßlar', district: 'Bechlingen', site: 'awz', name: 'Abfallwirtschaftszentrum Aßlar', operator: op,
+    address: 'Am Grauen Stein 6, 35614 Aßlar', phone: '06441 407-1818', appointment: 'none',
+    hours: H('mo-fr 07:30-16:00; sa 08:00-12:00'), alt_hours: [sum('mo-fr 07:30-16:00; sa 08:00-13:00')],
+    hours_note: 'An gesetzlichen Feiertagen sowie Karsamstag, Heiligabend und Silvester geschlossen.',
+    exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0 }),
+    exceptions_source_url: 'https://www.awld.de/de/Unsere-Standorte/AWZ-Asslar/',
+    fees_source_url: 'https://www.awld.de/de/Gebuehren-Preise/Preisliste-AWZ-Asslar/',
+    notes: ['Auch größere Wertstoffmengen und Elektrogeräte werden angenommen (kostenpflichtig laut Preisliste).', 'Deponie, Wertstoffhof, Asbestmonolager.'],
+    source_url: 'https://www.awld.de/de/Unsere-Standorte/AWZ-Asslar/',
+  }),
+  W({ city: 'Bischoffen', site: 'bauschuttdeponie', name: 'Wertstoffhof Bischoffen', address: 'Ehemalige Bauschuttdeponie (an der alten Bahnlinie), Bischoffen',
+    hours: H('sa 09:00-13:00'), alt_hours: [{ label: 'Dezember bis Februar', hours: H('sa 09:00-12:00'), period: { from: '12-01', to: '02-28' } }] }),
+  W({ city: 'Breitscheid', site: 'siegweg', name: 'Wertstoffhof Breitscheid', address: 'Siegweg (ehemalige Bauschuttdeponie), Breitscheid',
+    hours: H('fr 14:00-16:30; sa 09:00-14:00'), checked_at: '2026-12-18',
+    verify: '[saison] AWLD-Liste nennt die Zeiten nur unter „März-Oktober“; Gemeindeseite (wieder geöffnet seit 13.03.2026) nennt keine Winterregel. Ob im Winter 2026/27 geschlossen ist, ist offen.' }),
+  W({ city: 'Dietzhölztal', district: 'Ewersbach', site: 'ewersbach', name: 'Wertstoffhof Dietzhölztal', address: 'Bauhof, Dietzhölztal-Ewersbach',
+    hours: H('sa 08:00-13:00') }),
+  W({ city: 'Dillenburg', site: 'sportzentrum', name: 'Wertstoffhof Dillenburg', address: 'Am Sportzentrum (Schwimmbad), Dillenburg',
+    hours: H('sa 09:00-14:00'), alt_hours: [sum('mi 17:30-19:00; sa 09:00-14:00')] }),
+  W({ city: 'Driedorf', district: 'Seilhofen', site: 'seilhofen', name: 'Wertstoffhof Driedorf', address: 'Zum Sportplatz 19, Driedorf-Seilhofen',
+    hours: H('sa 08:00-13:00') }),
+  W({ city: 'Ehringshausen', site: 'bauhof', name: 'Wertstoffhof Ehringshausen', address: 'Industriestraße 3 (Bauhof), Ehringshausen',
+    hours: H('sa 09:00-12:00'), alt_hours: [sum('di 16:00-18:00; sa 09:00-14:00')] }),
+  W({ city: 'Eschenburg', district: 'Eibelshausen', site: 'eibelshausen', name: 'Wertstoffhof Eschenburg', address: 'Eiershäuser Straße 59 (Gewerbegebiet Heerfeld), Eschenburg-Eibelshausen',
+    hours: H('sa 09:00-11:30'), alt_hours: [sum('mi 17:00-19:00; sa 09:00-14:00')] }),
+  W({ city: 'Greifenstein', district: 'Beilstein', site: 'beilstein', name: 'Wertstoffhof Greifenstein', address: 'Bauhof, Schloßstraße 23, Greifenstein-Beilstein',
+    hours: H('sa 08:00-13:00'), alt_hours: [sum('mi 16:00-18:00; sa 08:00-13:00'), { label: 'Januar und Februar (nur am 1. Samstag des Monats)', hours: H(''), period: { from: '01-01', to: '02-29' } },
+      { label: 'Dezember (nur am 1. Samstag)', hours: H(''), period: { from: '12-01', to: '12-31' } }],
+    rules: [R('sa 10:00-12:00', { nth: [1], period: { from: '01-01', to: '02-29' }, label: 'Januar und Februar' }),
+      R('sa 08:00-13:00', { nth: [1], period: { from: '12-01', to: '12-31' }, label: 'Dezember' })],
+    hours_note: 'Samstags vom 1. Samstag im März bis zum 1. Samstag im Dezember 8-13 Uhr, April bis Oktober zusätzlich mittwochs 16-18 Uhr; danach bis Jahresende geschlossen. Im Januar und Februar nur am 1. Samstag des Monats 10-12 Uhr. An gesetzlichen Feiertagen geschlossen.',
+    notes: ['Angenommen: Grünschnitt, Metallschrott, Bauschutt, unbehandeltes Holz, Papier/Pappe/Kartonagen, CDs/DVDs. Keine weiße und braune Ware.'],
+    limits: 'Max. 2 m³ pro Tag und Anlieferer; laut Gemeinde nur Pkw und Pkw-Kombi.',
+    source_url: 'https://greifenstein.de/rathaus-politik/betriebe/abfallentsorgung-von-a-z', checked_at: '2026-12-18' }),
+  W({ city: 'Haiger', site: 'huettenstrasse', name: 'Wertstoffhof Haiger', address: 'Hüttenstraße 18 (Bauhof), Haiger', hours: H('sa 09:00-14:00') }),
+  W({ city: 'Herborn', site: 'rehberg', name: 'Wertstoffhof Herborn', address: 'Rehberg (Stadion), Herborn', hours: H('sa 08:00-13:00') }),
+  W({ city: 'Hohenahr', district: 'Erda', site: 'erda', name: 'Wertstoffhof Hohenahr', address: 'Frankenbacher Straße 6 (Bauhof), Hohenahr-Erda',
+    hours: H('sa 09:00-12:00'), alt_hours: [sum('di 16:00-18:00; sa 08:00-13:00')] }),
+  W({ city: 'Hüttenberg', district: 'Rechtenbach', site: 'rechtenbach', name: 'Wertstoffhof Hüttenberg', address: 'Ehemalige Kläranlage, Hüttenberg-Rechtenbach',
+    hours: H('sa 09:00-12:00'), alt_hours: [sum('mi 17:00-19:00; sa 09:00-12:00')] }),
+  W({ city: 'Lahnau', district: 'Dorlar', site: 'dorlar', name: 'Wertstoffhof Lahnau', address: 'Am Steinsköppel, Lahnau-Dorlar',
+    hours: H('sa 08:30-12:30'), alt_hours: [sum('mi 16:30-18:30; sa 08:30-12:30')] }),
+  W({ city: 'Leun', district: 'Stockhausen', site: 'stockhausen', name: 'Wertstoffhof Leun', address: 'Bahnhofstraße (ehem. Dreschplatz), Leun-Stockhausen',
+    hours: H('sa 09:00-14:00'),
+    alt_hours: [{ label: 'Juni bis August', hours: H('sa 07:00-12:00'), period: { from: '06-01', to: '08-31' } }, { label: 'Dezember bis Februar', hours: H('sa 09:00-12:00'), period: { from: '12-01', to: '02-28' } }] }),
+  W({ city: 'Mittenaar', district: 'Bicken', site: 'bicken', name: 'Wertstoffhof Mittenaar', address: 'Aarstraße 5 (Bauhof), Mittenaar-Bicken', hours: H('sa 08:00-13:00') }),
+  W({ city: 'Schöffengrund', district: 'Schwalbach', site: 'schwalbach', name: 'Wertstoffhof Schöffengrund', address: 'Neukirchener Straße 5 (Bauhof), Schöffengrund-Schwalbach',
+    hours: H('sa 09:00-12:00'),
+    alt_hours: [{ label: 'April bis September', hours: H('mi 17:00-20:00; sa 09:00-12:00'), period: { from: '04-01', to: '09-30' } }, { label: 'Oktober', hours: H('mi 17:00-19:00; sa 09:00-12:00'), period: { from: '10-01', to: '10-31' } }] }),
+  W({ city: 'Siegbach', district: 'Eisemroth', site: 'eisemroth', name: 'Wertstoffhof Siegbach', address: 'Deuterbachstraße (Bauhof), Siegbach-Eisemroth', hours: H('sa 09:00-14:00') }),
+  W({ city: 'Sinn', site: 'wetzlarer-strasse', name: 'Wertstoffhof Sinn', address: 'Wetzlarer Straße 49 (Bauhof), Sinn',
+    hours: H('sa 08:00-13:00'), alt_hours: [{ label: '18. März bis 14. Oktober', hours: H('di 16:00-19:00; sa 08:00-13:00'), period: { from: '03-18', to: '10-14' } }] }),
+  W({ city: 'Solms', district: 'Oberndorf', site: 'galgenberg', name: 'Wertstoffhof Solms', address: 'Ehemalige Bauschuttdeponie "Am Galgenberg", Solms-Oberndorf',
+    hours: H('sa 09:00-14:00'),
+    alt_hours: [
+      { label: 'Anfang Mai bis Ende Oktober', hours: H('mi 14:00-18:00; sa 09:00-14:00'), period: { from: '05-01', to: '10-31' } },
+      { label: 'Mitte März bis Ende April', hours: H('mi 14:00-17:00; sa 09:00-14:00'), period: { from: '03-15', to: '04-30' } },
+      { label: 'Anfang bis Mitte November', hours: H('mi 14:00-17:00; sa 09:00-14:00'), period: { from: '11-01', to: '11-15' } },
+    ] }),
+  W({ city: 'Waldsolms', district: 'Brandoberndorf', site: 'brandoberndorf', name: 'Wertstoffhof Waldsolms', address: 'Ziegelhüttenweg 2 (Bauhof), Waldsolms-Brandoberndorf', hours: H('sa 08:00-13:00') }),
+];

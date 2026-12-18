@@ -1,0 +1,7 @@
+{
+  "08317": "blocked: https://www.abfallwirtschaft-ortenaukreis.de/abfallannahmestellen (Deponien & Wertstoffhöfe only in abfall.io JS widget <abfallplus-places>; no static list or PDF found)",
+  "08335": "partial: Singen-Rickelshausen (Kreis) + 4 EBK-Höfe Konstanz done; Gemeinde-Wertstoffhöfe of the other Städte/Gemeinden (Singen city, Radolfzell, Stockach, Engen etc.) missing; Kreis has no central list (Einsammeln delegated to Gemeinden, https://www.lrakn.de/service-und-verwaltung/aemter/abfallwirtschaftsbetrieb)",
+  "08436": "partial: 2 Kreis-Entsorgungszentren done; Gemeinde-Wertstoffhöfe are only listed in the Abfall App RV (Standorte), not on the website (https://www.rv.de/ihr+anliegen/abfall/unsere+abfallentsorgung/entsorgungszentren_+wertstoffhoefe)",
+  "08315": "partial: 2 RAZ + 15 Recyclinghöfe done; monthly mobile Recyclinghöfe Gundelfingen (1. Freitag) and Münstertal (1. Samstag) left out (schedule not expressible); list at https://www.breisgau-hochschwarzwald.de/Start/Service+_+Verwaltung/Recyclinghoefe.html",
+  "08336": "blocked: https://www.abfallwirtschaft-loerrach-landkreis.de/einrichtungen (10 Recyclingzentren/-höfe listed only via JS; https://www.abfallwirtschaft-loerrach-landkreis.de/recyclinghof-konzept gives hours for Rheinfelden-Stadt, Zell, Steinen, Rümmingen but no addresses; closures 2026/27 in Sonderschließtage PDF ceasy id=14656)"
+}

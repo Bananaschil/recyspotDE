@@ -1,0 +1,27 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../../config.mjs';
+---
+<InfoPage page="disclaimer" lang="fr" title="Avertissement : vérifiez toujours la source officielle" h1="Avertissement"
+  description="Les données de Recyspot viennent de la source officielle, avec date de vérification. Les horaires peuvent changer : vérifiez auprès du gestionnaire."
+  updated="2026-11-17">
+  <p class="lede">Nous faisons de notre mieux pour que chaque information soit exacte et à jour, mais les parcs changent parfois vite d’horaires ou de règles. En cas de doute, vérifiez auprès du gestionnaire avant de partir.</p>
+
+  <h2>Fraîcheur des données</h2>
+  <ul>
+    <li>Toutes les données proviennent du site ou du dépliant officiel de la commune ou de l’intercommunale. Pour chaque parc, nous indiquons la source et la date de vérification.</li>
+    <li>Les horaires peuvent changer temporairement : jours fériés, horaires d’été ou d’hiver, canicule, tempête, travaux ou grève. Ces changements ne sont pas toujours repris à temps chez nous.</li>
+    <li>Les tarifs changent le plus souvent au 1er janvier, parfois à une autre date.</li>
+  </ul>
+
+  <h2>Responsabilité</h2>
+  <p>Recyspot est un service d’information gratuit. Nous ne sommes pas responsables des dommages ou des frais causés par une information incomplète, dépassée ou incorrecte sur ce site, comme un trajet inutile vers un parc fermé. La source officielle du gestionnaire prime toujours.</p>
+
+  <h2>Liens vers d’autres sites</h2>
+  <p>Nous renvoyons vers les sites des communes, des intercommunales, de Google Maps et de partenaires. Nous n’avons aucun contrôle sur leur contenu ni sur leur politique de confidentialité.</p>
+
+  <h2>Pas un service officiel</h2>
+  <p>Recyspot n’a aucun lien avec une autorité, une commune ou une intercommunale. Les noms des parcs et des gestionnaires servent uniquement à indiquer de quel parc il s’agit.</p>
+
+  <p>Une erreur ? Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</InfoPage>

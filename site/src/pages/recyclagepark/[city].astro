@@ -1,0 +1,9 @@
+---
+import CityPage from '../../components/CityPage.astro';
+import { cities } from '../../lib/data.mjs';
+export function getStaticPaths() {
+  return cities('be').map((c) => ({ params: { city: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<CityPage c={c} lang="nl" />

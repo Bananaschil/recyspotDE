@@ -1,0 +1,56 @@
+import { H, X, L, R } from '../lib.mjs';
+// Rems-Murr-Kreis (08119): AWRM Wertstoffhöfe + Entsorgungszentren from the AWIDO module embedded on awrm.de.
+const src = 'https://www.awrm.de/muell-entsorgen/entsorgungseinrichtungen';
+const common = { kreis: '08119', operator: 'Abfallwirtschaft Rems-Murr AöR (AWRM)', appointment: 'none', phone: '07151 7072-536', source_url: src };
+const wsh = {
+  ...common,
+  fees: [{ item: 'Wertstoffe in haushaltsüblichen Mengen', price: 'kostenlos' }], fees_source_url: src,
+  notes: ['Kleiner Wertstoffhof: Metallschrott, Kartonagen/Papier, Verpackungen (Gelbe Tonne), Glasflaschen, Energiesparlampen, Haushaltsbatterien, Korken, CDs/DVDs, kleine Elektrogeräte.',
+    'Nicht angenommen u. a. Kühlgeräte, Elektrogroßgeräte, Röhrenbildschirme, Haus-/Biomüll, Sperrmüll, Kunststoffe, Bauschutt, Holz, Autobatterien, Problemabfälle.'],
+};
+const ez = {
+  ...common,
+  fees: [{ item: 'Wertstoffe (u. a. Metall, Papier, Glas, Elektrogeräte inkl. Kühlgeräte, Batterien, hochwertige Kunststoffe), Grüngut bis 2 m³', price: 'kostenlos' },
+    { item: 'Altholz, Bauschutt, Baustellenabfälle, Erdaushub, Reifen ohne Felgen, Rest- und Sperrmüll, Grüngut über 2 m³', price: 'gebührenpflichtig' }],
+  fees_source_url: 'https://www.awrm.de/unsere-awrm/gebuehren-preise',
+  limits: 'Anlieferungen über 1 Tonne vorher bei der AWRM anmelden.',
+  hours: H('mo-fr 08:00-12:00,13:00-16:30; sa 09:00-14:00'),
+  notes: ['Kein Bio- und Problemmüll.', 'Es gilt die Hausordnung der AWRM.'],
+};
+export default [
+  L({ ...wsh, city: 'Backnang', site: 'theodor-koerner-strasse', name: 'Wertstoffhof Backnang', address: 'Theodor-Körner-Str., Richtung Viadukt, Backnang',
+    hours: H('di 09:00-12:00; fr 14:00-17:00; sa 09:00-12:00'), lat: 48.941825, lng: 9.4168061 }),
+  L({ ...wsh, city: 'Kernen im Remstal', district: 'Rommelshausen', site: 'seestrasse', name: 'Wertstoffhof Kernen-Rommelshausen', address: 'Seestr. 48, Bauhofgelände, Kernen-Rommelshausen',
+    hours: H('mi 14:00-18:00; sa 09:00-15:00'), lat: 48.803028, lng: 9.3155101 }),
+  L({ ...wsh, city: 'Korb', site: 'brucknerstrasse', name: 'Wertstoffhof Korb', address: 'Brucknerstraße, beim Festplatzgelände, Korb',
+    hours: H(''), rules: [R('sa 08:00-12:00', { nth: [1, 3] })], hours_note: 'Jeden 1. und 3. Samstag im Monat 08:00-12:00 Uhr (Abweichungen an Feiertagen laut AWRM-Terminliste).', lat: 48.8480817, lng: 9.3559283 }),
+  L({ ...wsh, city: 'Leutenbach', site: 'im-grund', name: 'Wertstoffhof Leutenbach', address: 'Im Grund 3, Bauhofgelände, Leutenbach',
+    hours: H('sa 09:00-11:00'), lat: 48.8854254, lng: 9.3850971 }),
+  L({ ...wsh, city: 'Murrhardt', site: 'weimarer-strasse', name: 'Wertstoffhof Murrhardt', address: 'Weimarer Str. 1, Fa. Schäf, Murrhardt',
+    hours: H('fr 12:00-17:00'), alt_hours: [{ label: 'März bis Oktober', hours: H('fr 13:00-18:00'), period: { from: '03-01', to: '10-31' } }],
+    hours_note: 'Zeiten November bis Februar.', lat: 48.9806195, lng: 9.5587454 }),
+  L({ ...wsh, city: 'Plüderhausen', site: 'kantstrasse', name: 'Wertstoffhof Plüderhausen', address: 'Kantstraße 12, Bauhofgelände, Plüderhausen',
+    hours: H('fr 14:00-16:00; sa 09:00-13:00'), lat: 48.7905689, lng: 9.6068846 }),
+  L({ ...wsh, city: 'Remshalden', district: 'Grunbach', site: 'grunbach', name: 'Wertstoffhof Remshalden-Grunbach', address: 'Beim Bauhof, Waiblinger Str. 10, Remshalden-Grunbach',
+    hours: H('sa 08:30-11:30'), lat: 48.8157784, lng: 9.4120853 }),
+  L({ ...wsh, city: 'Urbach', site: 'austrasse', name: 'Wertstoffhof Urbach', address: 'Austraße 54, Bauhofgelände, Urbach',
+    hours: H(''),
+    rules: [R('fr 15:00-18:00', { nth: [2, 4] }), R('sa 09:00-12:00', { nth: [2, 4], period: { from: '06-01', to: '04-30' } }), R('09:00-12:00', { dates: ['2027-05-15', '2027-05-29'], label: 'Mai 2027 (Samstag nach dem 2./4. Freitag)' })],
+    hours_note: 'An jedem 2. und 4. zusammenhängenden Freitag (15:00-18:00 Uhr) und Samstag (09:00-12:00 Uhr) im Monat, d. h. Freitag und der folgende Samstag.', lat: 48.8058224, lng: 9.5823244 }),
+  L({ ...wsh, city: 'Waiblingen', site: 'duesseldorfer-strasse', name: 'Wertstoffhof Waiblingen', address: 'Düsseldorfer Straße 10, Waiblingen',
+    hours: H('di-fr 14:00-19:00; sa 09:00-14:00'), lat: 48.8167504, lng: 9.2962029,
+    notes: [...wsh.notes, 'Nebenan (Düsseldorfer Straße 10/1) eine Problemmüll-Sammelstelle der AWRM mit eigenen Öffnungszeiten.'] }),
+  L({ ...wsh, city: 'Weinstadt', district: 'Endersbach', site: 'endersbach', name: 'Wertstoffhof Weinstadt-Endersbach', address: 'Schorndorfer Straße 25, neben Bauhof, Weinstadt-Endersbach',
+    hours: H('mi 16:30-18:30; fr 14:00-17:00; sa 09:00-13:00'), lat: 48.814302, lng: 9.3749813 }),
+  L({ ...wsh, city: 'Welzheim', site: 'paul-dannenmann-strasse', name: 'Wertstoffhof Welzheim', address: 'Paul-Dannenmann-Straße 5/3, Welzheim',
+    hours: H('di-fr 14:00-19:00; sa 09:00-14:00'), lat: 48.871491, lng: 9.624425 }),
+  L({ ...wsh, city: 'Winterbach', site: 'ostlandstrasse', name: 'Wertstoffhof Winterbach', address: 'Ostlandstr. 20, Winterbach',
+    hours: H('di-fr 14:00-19:00; sa 09:00-14:00'), lat: 48.806432, lng: 9.488026 }),
+  L({ ...ez, city: 'Backnang', district: 'Steinbach', site: 'entsorgungszentrum-steinbach', name: 'Entsorgungszentrum Backnang-Steinbach', address: 'Heiligenwald, an der K1897 zwischen Steinbach und Oppenweiler',
+    lat: 48.967589, lng: 9.4806435, notes: [...ez.notes, 'Abgabe von Biokompost.', 'Problemmüll-Sammelstelle der AWRM beim Entsorgungszentrum (eigene Öffnungszeiten).'] }),
+  L({ ...ez, city: 'Kaisersbach', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Kaisersbach', address: 'Winterhalde 2, Kaisersbach',
+    lat: 48.922403, lng: 9.6481283, notes: [...ez.notes, 'Abgabe von Biokompost.'] }),
+  L({ ...ez, city: 'Schorndorf', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Schorndorf', address: 'Göppinger Straße, Richtung Adelberg, Schorndorf', lat: 48.7971606, lng: 9.5495915 }),
+  L({ ...ez, city: 'Winnenden', site: 'entsorgungszentrum', name: 'Entsorgungszentrum Winnenden', address: 'Südumgehungsstraße L1140 zwischen Abzweig Breuningsweiler und Kreisel Burkhardshof, Winnenden',
+    lat: 48.861952, lng: 9.4076419, notes: [...ez.notes, 'Problemmüll-Sammelstelle der AWRM beim Entsorgungszentrum (eigene Öffnungszeiten).'] }),
+];

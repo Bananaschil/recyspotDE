@@ -1,0 +1,29 @@
+---
+import InfoPage from '../../components/InfoPage.astro';
+import { locations, cities } from '../../lib/data.mjs';
+import { CONTACT_EMAIL } from '../../config.mjs';
+const be = locations.filter((l) => l.country === 'be').length;
+const towns = cities('be').length;
+---
+<InfoPage page="about" lang="fr" title="À propos de Recyspot : d’où viennent les données" h1="À propos de Recyspot"
+  description={`Recyspot rassemble les horaires, les règles de rendez-vous et les tarifs de ${be} recyparcs en Belgique, repris directement de la source officielle.`}
+  updated="2026-11-17">
+  <p class="lede">Recyspot rassemble au même endroit les horaires, les règles de rendez-vous, les conditions d’accès et les tarifs des recyparcs (parcs à conteneurs) en Belgique. Le site couvre aujourd’hui {be} parcs dans {towns} communes.</p>
+
+  <h2>D’où viennent les données</h2>
+  <p>Chaque information provient directement de la commune, de la ville ou de l’intercommunale qui gère le parc. Nous ne reprenons jamais les données d’autres annuaires : elles sont souvent dépassées.</p>
+  <ul>
+    <li>Pour chaque parc, nous indiquons un lien vers la source officielle et la date de la dernière vérification.</li>
+    <li>Si deux sources officielles se contredisent, ou si une information n’est pas claire, nous la vérifions. En attendant, la commune n’apparaît pas dans les moteurs de recherche.</li>
+    <li>Ce que nous ne pouvons pas confirmer, nous ne le publions pas.</li>
+  </ul>
+
+  <h2>Qui est derrière Recyspot</h2>
+  <p>Recyspot est un projet indépendant. Nous n’avons aucun lien avec une commune, une intercommunale ou un gestionnaire de déchets, ni avec les Recyparks de Bruxelles-Propreté. Pour un rendez-vous, une question sur votre carte d’accès ou une plainte au sujet d’un parc, contactez directement le gestionnaire ; il est indiqué pour chaque parc.</p>
+
+  <h2>Comment le site est financé</h2>
+  <p>Les informations sont gratuites. Certaines pages contiennent des liens vers des partenaires, par exemple pour vider une maison ou louer un conteneur. Ces blocs sont signalés comme sponsorisés. Si vous faites une demande via un de ces liens, nous pouvons recevoir une rémunération. Cela n’a aucune influence sur les informations relatives aux parcs.</p>
+
+  <h2>Vous avez repéré une erreur ?</h2>
+  <p>Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, de préférence avec un lien vers la page officielle qui donne la bonne information. Nous corrigeons dès que la source le confirme.</p>
+</InfoPage>

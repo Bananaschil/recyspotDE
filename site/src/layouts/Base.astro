@@ -1,0 +1,200 @@
+---
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import { WORDMARK } from '../config.mjs';
+import { T, INFO_PAGES } from '../lib/i18n.mjs';
+// Cookieless page-view counts; only active on Vercel once Web Analytics is switched on in the project.
+import Analytics from '@vercel/analytics/astro';
+import { provinces, provinceUrl, sundayUrl } from '../lib/data.mjs';
+const { title, description, noindex = false, schema = null, lang = 'nl', alternates = null, current = '', market = 'be', headerSearch = true } = Astro.props;
+// current: 'sunday' | 'provinces' marks the active menu item. market 'nl' (Dutch milieustraat pages) hides the Belgian-only items.
+// alternates: { nl: '/recyclagepark/gent/', fr: '/fr/recyparc/gent/' } when the page exists in both languages
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const t = T[lang];
+const other = lang === 'nl' ? 'fr' : 'nl';
+const home = lang === 'fr' ? '/fr/' : '/';
+const provs = provinces().sort((a, b) => a[lang].localeCompare(b[lang], lang));
+const [w1, w2] = WORDMARK;
+---
+<!doctype html>
+<html lang={lang === 'fr' ? 'fr-BE' : alternates ? 'nl-BE' : 'nl'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates && <link rel="alternate" hreflang="nl-BE" href={new URL(alternates.nl, Astro.site)} />}
+    {alternates && <link rel="alternate" hreflang="fr-BE" href={new URL(alternates.fr, Astro.site)} />}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(alternates.x || alternates.nl, Astro.site)} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#14211b" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#inhoud">{t.skip}</a>
+    <header class="topbar" data-header>
+      <div class="wrap bar">
+        <a class="brand" href={home}><Logo size={30} /><span>{w1}<b>{w2}</b></span></a>
+
+        {headerSearch && (
+          <div class="hsearch" role="search" data-lang={lang} data-empty={t.searchEmpty} data-province={t.province}>
+            <label class="sr" for="hq">{t.searchLabel}</label>
+            <input id="hq" type="search" placeholder={t.searchShort} autocomplete="off" spellcheck="false"
+              role="combobox" aria-expanded="false" aria-controls="hq-list" aria-autocomplete="list" />
+            <ul id="hq-list" class="hresults" role="listbox" aria-label={t.searchLabel} hidden></ul>
+          </div>
+        )}
+
+        <nav class="mainnav" aria-label={t.menuLabel}>
+          <details class="dd" data-dd>
+            <summary class={`navlink${current === 'provinces' ? ' is-current' : ''}`}>
+              {t.provincesMenu}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <div class="dd-panel">
+              <ul>{provs.map((p) => (
+                <li><a href={provinceUrl(p, lang)} aria-current={Astro.url.pathname === provinceUrl(p, lang) ? 'page' : undefined}>
+                  {p[lang]}<small>{p.cities.reduce((n, c) => n + c.locations.length, 0)}</small>
+                </a></li>
+              ))}</ul>
+            </div>
+          </details>
+          {market === 'be' && (
+            <a class={`navlink${current === 'sunday' ? ' is-current' : ''}`} href={sundayUrl(lang)} aria-current={current === 'sunday' ? 'page' : undefined}>
+              <span class="dot" aria-hidden="true"></span>{t.sundayMenu}
+            </a>
+          )}
+        </nav>
+
+        <div class="tools">
+          {headerSearch && (
+            <button class="iconbtn" type="button" data-search-toggle aria-controls="hq" aria-expanded="false">
+              <span class="sr">{t.searchLabel}</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="m13 13 5 5" /></svg>
+            </button>
+          )}
+          {alternates && <a class="pill" href={alternates[other]} hreflang={other === 'fr' ? 'fr-BE' : 'nl-BE'} lang={other}>{t.otherLangShort}<span class="sr">{' '}{t.otherLang}</span></a>}
+        </div>
+      </div>
+    </header>
+    <script>
+      import { track } from '@vercel/analytics';
+      // Click events (Vercel Web Analytics, cookieless). Any element with data-track="Event name" is counted on click;
+      // its data-track-* attributes become the event properties (max 2 on the Pro plan). See docs/analytics-events.md.
+      document.addEventListener('click', (e) => {
+        const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const props: Record<string, string> = {};
+        for (const [k, v] of Object.entries(el.dataset)) if (k.startsWith('track') && k !== 'track' && v) props[k.slice(5).toLowerCase()] = v;
+        track(el.dataset.track!, props);
+      }, { capture: true });
+
+      // Header: province dropdown, mobile search toggle and city autocomplete. Everything works without it except the suggestions.
+      const header = document.querySelector('[data-header]');
+      const dd = header?.querySelector('details[data-dd]') as HTMLDetailsElement | null;
+      document.addEventListener('click', (e) => { if (dd?.open && !dd.contains(e.target as Node)) dd.open = false; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd?.open) { dd.open = false; dd.querySelector('summary')?.focus(); } });
+
+      const box = header?.querySelector('.hsearch') as HTMLElement | null;
+      const input = document.getElementById('hq') as HTMLInputElement | null;
+      const list = document.getElementById('hq-list') as HTMLUListElement | null;
+      const toggle = header?.querySelector('[data-search-toggle]') as HTMLButtonElement | null;
+      toggle?.addEventListener('click', () => {
+        const open = header!.classList.toggle('search-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) input?.focus();
+      });
+
+      if (box && input && list) {
+        const lang = box.dataset.lang === 'fr' ? 'fr' : 'nl';
+        const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+        type Row = { name: string; sub: string; url: string; keys: string; n: number };
+        let rows: Row[] | null = null;
+        let loading: Promise<void> | null = null;
+        let active = -1;
+        let noResultSent = false;
+        const load = () => loading ||= fetch('/zoekindex.json').then((r) => r.json()).then((data: any[]) => {
+          rows = data
+            .filter((r) => lang === 'nl' || r[6] === 'be')
+            .map(([nl, fr, pnl, pfr, n, slug, country]) => ({
+              name: lang === 'fr' ? fr : nl,
+              sub: `${lang === 'fr' ? pfr : pnl} · ${n} ${lang === 'fr' ? (n > 1 ? 'parcs' : 'parc') : (n > 1 ? 'parken' : 'park')}`,
+              url: country === 'nl' ? `/milieustraat/${slug}/` : lang === 'fr' ? `/fr/recyparc/${slug}/` : `/recyclagepark/${slug}/`,
+              keys: ' ' + norm(`${nl} ${fr}`), n,
+            }));
+        }).catch(() => { loading = null; });
+        const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+        const setActive = (i: number) => {
+          const opts = [...list.querySelectorAll<HTMLElement>('[role=option]')];
+          if (!opts.length) return;
+          active = (i + opts.length) % opts.length;
+          opts.forEach((o, j) => o.classList.toggle('active', j === active));
+          input.setAttribute('aria-activedescendant', opts[active].id);
+        };
+        const render = () => {
+          const q = norm(input.value);
+          if (!q || !rows) return close();
+          const hits = rows
+            .map((r) => ({ r, s: r.keys.startsWith(' ' + q) ? 0 : r.keys.includes(' ' + q) ? 1 : q.length > 2 && r.keys.includes(q) ? 2 : 9 }))
+            .filter((x) => x.s < 9)
+            .sort((a, b) => a.s - b.s || a.r.name.localeCompare(b.r.name, lang))
+            .slice(0, 8);
+          list.innerHTML = hits.length
+            ? hits.map(({ r }, i) => `<li role="option" id="hq-o${i}" aria-selected="false"><a href="${r.url}" tabindex="-1" data-track="Search select" data-track-from="header" data-track-position="${i + 1}"><strong>${esc(r.name)}</strong><span>${esc(r.sub)}</span></a></li>`).join('')
+            : `<li class="empty">${esc(box.dataset.empty || '')}</li>`;
+          // Count searches that find nothing (once per page view). The typed text is never sent: see the privacy page.
+          if (!hits.length && !noResultSent && q.length > 2) { noResultSent = true; track('Search no result', { from: 'header' }); }
+          list.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+          active = -1;
+          if (hits.length) setActive(0);
+        };
+        input.addEventListener('focus', () => { load(); });
+        input.addEventListener('input', async () => { await load(); render(); });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+          else if (e.key === 'Escape') { close(); }
+          else if (e.key === 'Enter') {
+            const a = list.querySelectorAll<HTMLAnchorElement>('[role=option] a')[Math.max(active, 0)];
+            if (a && !list.hidden) { e.preventDefault(); track('Search select', { from: 'header', position: String(Math.max(active, 0) + 1) }); location.href = a.href; }
+          }
+        });
+        list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus so the click lands
+        document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) close(); });
+      }
+    </script>
+    <div class="tape" aria-hidden="true"></div>
+    <main id="inhoud" class="wrap"><slot /></main>
+    <footer class="site">
+      <div class="wrap">
+        <div>
+          <a class="brand" href={home}><Logo size={26} /><span>{w1}<b>{w2}</b></span></a>
+          <p class="tagline">{t.tagline}</p>
+          <p>{t.footer}</p>
+        </div>
+        <div class="foot-cols">
+          <div>
+            <h2>{t.byProvince}</h2>
+            <ul>{provs.map((p) => <li><a href={provinceUrl(p, lang)}>{p[lang]}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2>{t.siteInfo}</h2>
+            <ul class="stack">{Object.values(INFO_PAGES).map((pg) => <li><a href={pg[lang][0]}>{pg[lang][1]}</a></li>)}</ul>
+          </div>
+        </div>
+        <p class="fineprint">© {new Date().getFullYear()} Recyspot · {t.rights}</p>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>
+<style is:global>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

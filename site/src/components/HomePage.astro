@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadBlock from './LeadBlock.astro';
+import { cities, cityUrl, cityName, provinces, provinceUrl, locations, holidayUrl } from '../lib/data.mjs';
+// Seasonal link to the Christmas page, shown from 1 November until 3 January (build date).
+const md = new Date().toISOString().slice(5, 10);
+const showHoliday = md >= '11-01' || md <= '01-03';
+import { T } from '../lib/i18n.mjs';
+import { SITE_NAME } from '../config.mjs';
+const { lang = 'nl' } = Astro.props;
+const t = T[lang];
+const byName = (a, b) => cityName(a.city, lang).localeCompare(cityName(b.city, lang), lang);
+const nl = lang === 'nl' ? cities('nl') : [];
+const be = cities('be').sort(byName);
+const vl = be.filter((c) => c.region === 'vl');
+const wa = be.filter((c) => c.region === 'wa');
+const bx = be.filter((c) => c.region === 'bxl');
+const provs = provinces().sort((a, b) => a[lang].localeCompare(b[lang], lang));
+const nCities = nl.length + be.length;
+const nLocs = locations.filter((l) => lang === 'nl' || l.country === 'be').length;
+
+// Region order follows the reader: Flanders first in Dutch, Wallonia first in French.
+const regions = (lang === 'nl'
+  ? [{ id: 'nl', h: t.nlHeading, list: nl, label: (c) => `Milieustraat ${c.city}` }, { id: 'vl', h: t.vlHeading, list: vl }, { id: 'wa', h: t.waHeading, list: wa }, { id: 'bxl', h: t.bxlHeading, list: bx }]
+  : [{ id: 'wa', h: t.waHeading, list: wa }, { id: 'vl', h: t.vlHeading, list: vl }, { id: 'bxl', h: t.bxlHeading, list: bx }]
+).filter((r) => r.list.length);
+// Search matches both language versions of a name (Luik/Liège, Gent/Gand).
+const keys = (c) => [c.city, cityName(c.city, 'nl'), cityName(c.city, 'fr')].join(' ');
+// WebSite + Organization only on the home pages (seo-geo skill, 4: structured data).
+const site = new URL('/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${site}#org`, name: SITE_NAME, url: site, logo: new URL('/icon-512.png', Astro.site).href },
+    { '@type': 'WebSite', '@id': `${site}#website`, name: SITE_NAME, url: site, inLanguage: ['nl-BE', 'fr-BE', 'nl-NL'], publisher: { '@id': `${site}#org` } },
+  ],
+};
+---
+<Base title={t.homeTitle} description={t.homeLede} lang={lang} alternates={{ nl: '/', fr: '/fr/' }} headerSearch={false} schema={schema}>
+  <section class="hero">
+    <span class="eyebrow">{t.homeEyebrow}</span>
+    <h1>{t.homeH1}</h1>
+    <p class="lede">{t.homeLede}</p>
+    <form class="search" role="search" action="#" onsubmit="return false">
+      <label for="q">{t.searchLabel}</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder={t.searchPlaceholder} />
+    </form>
+    <ul class="stats">{t.stats(nLocs, nCities).map((s) => <li>{s}</li>)}</ul>
+    {showHoliday && <a class="hero-note" href={holidayUrl(lang)}>{lang === 'fr' ? 'Fêtes de fin d’année : quels recyparcs sont fermés ? →' : 'Kerstvakantie: welke recyclageparken zijn dicht? →'}</a>}
+  </section>
+
+  <section id="provinces">
+    <h2>{t.byProvince}</h2>
+    <ul class="tiles">
+      {provs.map((p) => <li><a href={provinceUrl(p, lang)}>{p[lang]} <small>{p.cities.reduce((n, c) => n + c.locations.length, 0)}</small></a></li>)}
+    </ul>
+  </section>
+
+  <p class="noresult" id="noresult" hidden>{t.noResults}</p>
+  {regions.map((r, i) => (
+    <>
+      <section class="region" data-region>
+        <h2>{r.h} <span class="count">{r.list.length}</span></h2>
+        <ul class="cities">
+          {r.list.map((c) => <li data-k={keys(c)}><a href={cityUrl(c, lang)}>{r.label ? r.label(c) : cityName(c.city, lang)}{c.locations.length > 1 && <span class="muted">{c.locations.length}</span>}</a></li>)}
+        </ul>
+      </section>
+      {lang === 'nl' && i === regions.length - 2 && <LeadBlock lang={lang} />}
+    </>
+  ))}
+  {lang === 'fr' && <LeadBlock lang={lang} />}
+
+  <script>
+    import { track } from '@vercel/analytics';
+    let noResultSent = false;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const input = document.getElementById('q') as HTMLInputElement | null;
+    const items = [...document.querySelectorAll<HTMLLIElement>('li[data-k]')].map((li) => ({ li, k: ' ' + norm(li.dataset.k || '') }));
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-region]')];
+    const provinces = document.getElementById('provinces');
+    const none = document.getElementById('noresult');
+    const run = () => {
+      const q = norm(input?.value || '');
+      for (const { li, k } of items) li.hidden = !!q && !k.includes(' ' + q) && !(q.length > 2 && k.includes(q));
+      let any = false;
+      for (const s of sections) { const vis = [...s.querySelectorAll('li[data-k]')].some((li) => !(li as HTMLElement).hidden); s.hidden = !vis; any ||= vis; }
+      if (provinces) provinces.hidden = !!q;
+      if (none) none.hidden = any;
+      // Count searches that find nothing (once per page view); the typed text is never sent.
+      if (!any && q.length > 2 && !noResultSent) { noResultSent = true; track('Search no result', { from: 'home' }); }
+    };
+    input?.addEventListener('input', run);
+    input?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const first = items.find(({ li }) => !li.hidden)?.li.querySelector('a');
+      if (first && input.value.trim()) { track('Search select', { from: 'home', position: '1' }); location.href = first.href; }
+    });
+    // A town picked from the filtered list counts as a search selection too.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest('li[data-k] a');
+      if (a && input?.value.trim()) track('Search select', { from: 'home', position: 'list' });
+    });
+    if (input?.value) run();
+  </script>
+</Base>

@@ -1,0 +1,43 @@
+import { H, X, L } from '../lib.mjs';
+// Landkreis Friesland: AWZ Wiefels (Zweckverband Abfallwirtschaftszentrum Friesland/Wittmund, also for Landkreis Wittmund),
+// Wertstoffhof Varel (Landkreis) and the Abfallumschlagstation Wangerooge. Grünabfallannahmestelle Roffhausen (Grüngut only) not listed.
+const awz = 'https://www.awz-wiefels.de/index.php/anlieferung/oeffnungszeiten';
+const varel = 'https://www.friesland.de/portal/seiten/wertstoffhof-varel-901000214-20800.html?rubrik=901000012';
+export default [
+  L({ kreis: '03455', city: 'Wangerland', district: 'Wiefels', site: 'awz-wiefels', name: 'Wertstoffhof Abfallwirtschaftszentrum Wiefels',
+    operator: 'Zweckverband Abfallwirtschaftszentrum Friesland/Wittmund', address: 'Fuhlrieger Allee 3, 26434 Wangerland', phone: '04461 9319-0',
+    hours: H('mo-fr 08:00-17:00; sa 08:00-12:00'),
+    appointment: 'required', appointment_url: 'https://www.terminland.de/awz-wiefels/',
+    appointment_note: 'Anlieferung am Wertstoffhof nur nach vorheriger Terminbuchung; telefonische Terminvergabe 04461 9319-22 (nicht samstags).',
+    serves: ['03462'],
+    fees: [
+      { item: 'Gemischte Materialien (z. B. Restmüll, Holz, Bauschutt) bis 0,5 / 1 / 2 m³', price: '€ 8,00 / € 16,00 / € 32,00' },
+      { item: 'Kompostierbare Abfälle (Gras, Hecken-/Strauchschnitt, Laub) bis 0,5 / 1 / 2 m³', price: '€ 6,00 / € 12,00 / € 24,00' },
+    ],
+    fees_source_url: 'https://www.awz-wiefels.de/index.php/anlieferung/gebuehren',
+    payment: 'Bar oder mit Karte.',
+    limits: 'Kleinmengen bis 2 m³ zum Pauschalpreis je Anlieferung.',
+    exceptions: X({ '2026-12-24': 0, '2026-12-31': 0 }), exceptions_source_url: awz,
+    notes: ['Keine Problemstoffe am Wertstoffhof; Schadstoffsammlung der Fa. Nehlsen direkt vor dem Eingangstor samstags 8:00-12:00 Uhr ohne Termin.', 'Für die Landkreise Friesland und Wittmund.'],
+    source_url: awz }),
+  L({ kreis: '03455', city: 'Varel', district: 'Hohenberge', site: 'neuwangerooger-strasse', name: 'Wertstoffhof Varel',
+    operator: 'Landkreis Friesland', address: 'Neuwangerooger Straße, 26316 Varel', phone: '04461/919-8686',
+    hours: H('mo 13:00-18:00; mi 13:00-18:00; fr 08:00-12:00,12:30-17:00; sa 08:00-12:00'),
+    appointment: 'required', appointment_url: 'https://www.terminland.de/wertstoffhof-varel/',
+    appointment_note: 'Anlieferung nur nach vorheriger Online-Anmeldung zum angegebenen Termin; Terminvergabe auch unter 04461/919-8686.',
+    access: 'Nur Privathaushalte des Landkreises Friesland; keine Gewerbeabfälle.',
+    fees: [{ item: 'Bioabfall (Gras, Laub, Heckenschnitt, Moos) im Bioabfallsack', price: '€ 0,70 pro Sack' }, { item: 'Bioabfall pauschal', price: '€ 6,00 pro angefangene 0,5 m³' }],
+    fees_source_url: varel,
+    limits: 'Max. 2 m³ pro Anlieferungstag; Restabfall nur in Kleinmengen.',
+    payment: 'Nur Barzahlung.',
+    hours_note: 'Jeden 1. Samstag im Monat mit Problemstoffsammlung.',
+    notes: ['Bei vollen Behältern keine weitere Annahme.', 'Bioabfall über 2 m³ nur im AWZ Wiefels.'],
+    source_url: varel }),
+  L({ kreis: '03455', city: 'Wangerooge', site: 'am-wattenmeer', name: 'Abfallumschlagstation Wangerooge',
+    operator: 'Landkreis Friesland', address: 'Am Wattenmeer, 26486 Wangerooge', phone: '04469/686',
+    hours: H('mo-fr 15:00-16:30'), appointment: 'none',
+    fees: [{ item: 'Ein Handkarren Abfall (Restabfall, Bauabfall, Renovierungsabfälle usw.)', price: '€ 8,00' }, { item: 'Ein Handkarren Bioabfall', price: '€ 6,00' }, { item: 'Gewerbliche Abfälle', price: 'immer kostenpflichtig' }],
+    fees_source_url: 'https://www.friesland.de/portal/seiten/abfallentsorgung-und-umschlagstation-wangerooge-901000216-20800.html?rubrik=901000012',
+    limits: 'Selbstanlieferung nur bis ein Handkarren (max. 0,5 m³); keine Waage.',
+    source_url: 'https://www.friesland.de/portal/seiten/abfallentsorgung-und-umschlagstation-wangerooge-901000216-20800.html?rubrik=901000012' }),
+];

@@ -1,0 +1,17 @@
+{
+  "16069": "done",
+  "08336": "done",
+  "09778": "done",
+  "09672": "done",
+  "09186": "done",
+  "09376": "done",
+  "08317": "done",
+  "09181": "blocked: https://www.abfallberatung-landsberg.de/unsichtbar/oeffnungszeiten-standorte/ (Wertstoffhof-Liste erscheint nur nach Zustimmung zur optionalen Cookie-Kategorie \"Abfallplus (Öffnungszeiten)\"; im Browser nicht akzeptiert)",
+  "08125": "done",
+  "07133": "todo: Höfe exist but are appointment-only (no fixed hours); add with appointment required once the lead decides how to show Höfe without fixed hours. Wertstoffhöfe ohne feste Öffnungszeiten; App https://abfall-app-bad-kreuznach.de/ (Standorte) nennt bei allen Höfen \"Öffnungszeiten: Termine nach Vereinbarung über Terminland\" (https://www.terminland.de/awb-kreis-badkreuznach/). Höfe: Bad Kreuznach (Gelände Kompostwerk, gegenüber Michelin, An der Sandmühle), Bad Sobernheim (ehem. Bundeswehr-Kaserne Dörndich), Meisenheim (zwischen Callbach und Meisenheim), Waldlaubersheim (Gewerbegebiet; z. Z. Modernisierung, nur Sa 8:30-12:30 Grünschnitt ohne Termin), Kirn (mobiler Hof, nur Möbel/E-Schrott/Metall); Tel. 0671 803 1954",
+  "05770": "partial: blocked: https://www.emil-hille.de/ (Browser: Privacy error / abgelaufenes TLS-Zertifikat; auch PDFs dort und kavg-ml.de Zertifikat ungültig). Pohlsche Heide (Hille) und Wertstoffhof Lübbecke (Benzstraße 3, schließt Ende 2026) daher weiter offen; übrige Höfe wie bisher",
+  "05766": "partial: blocked: https://www.abg-lippe.de/ (auch im Browser keine Verbindung, TLS/HTTP); AWV-Lippe-Höfe wie bisher",
+  "05754": "partial: Wertstoffhof Verl (Ewersweg 5, Sa 8-13) ergänzt aus https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=198; blocked: https://www.geg-gt.de/ (Browser: Privacy error, Zertifikat); Steinhagen, Werther nicht geprüft",
+  "03462": "partial: blocked: https://abfallwirtschaft.wittmund.de/ (Browser: Privacy error, Zertifikat passt nicht); Inselstationen Langeoog/Spiekeroog weiter ohne vollständige Daten (Langeoog ohne Adresse, Spiekeroog ohne Zeiten)",
+  "05158": "partial: Heiligenhaus Grünabfallannahmestelle (Bertha-Benz-Allee 39, Sommer/Winter) ergänzt aus https://heiligenhaus.de/stadt-rathaus/buergerservice?ansicht=dienstleistung&eintrag=78; blocked: https://www.wuelfrath.de/ (Browser: keine Verbindung/TLS-Fehler)"
+}

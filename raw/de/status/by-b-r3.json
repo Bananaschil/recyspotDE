@@ -1,0 +1,16 @@
+{
+  "09677": "done",
+  "09277": "done",
+  "09171": "done",
+  "09181": "blocked: https://www.abfallberatung-landsberg.de/unsichtbar/oeffnungszeiten-standorte/ (Liste der Wertstoffhöfe als Abfallplus-Widget, lädt erst nach Cookie-Zustimmung; Gemeinde-Abfuhrkalender nennen nur örtliche Höfe)",
+  "09183": "done",
+  "09678": "done",
+  "09371": "done",
+  "09672": "partial: nur AWZ Wirmsthal; 22 gemeindliche Wertstoffhöfe fehlen – Liste mit Öffnungszeiten nur im abfall.io-Widget (Abfallkompass) auf https://abfall-scout.de/standorte (blocked für automatisches Lesen); Gemeinde-Abfuhrkalender (z. B. Bad Bocklet) nennen nur Zeiten ohne Adressen",
+  "09472": "done",
+  "09278": "done",
+  "09182": "done",
+  "09374": "none: Landkreis Neustadt a.d.Waldnaab hat keinen Wertstoffhof (Bringsystem über Containerstationen und Grüngutcontainer; Elektrogeräte bei 4 Sammelstellen privater Firmen; Kleinmengen Bauabfälle zur Deponie Kalkhäusl; Sperrmüll nur Abholung). Infobroschüre 2026: https://www.neustadt.de/landratsamt/abteilungen-und-sachgebiete/kommunale-abfallwirtschaft/abfallkalender/abfallkalender-final.pdf?cid=59a ; Elektroschrott: https://www.neustadt.de/landratsamt/abteilungen-und-sachgebiete/kommunale-abfallwirtschaft/abfallarten/elektroschrott/",
+  "09773": "partial: Recyclinghof Bächingen (Seehofstraße 10) laut https://baechingen.de/recyclinghof/ ab 21.11.2026 vorübergehend (ca. 3 Monate) geschlossen, keine Öffnungszeiten genannt; Recyclinghof Haunsheim (Juraweg 3A) ohne Öffnungszeiten im AWV-Portal (https://portal.awido.de/Customer/awv-nordschwaben/v3/Recycling.aspx) und auf haunsheim.de",
+  "09186": "partial: 13 von 20 Wertstoffhöfen über Gemeindeseiten; AWP-Liste blocked: https://www.awp-paf.de/abfall/entsorgungseinrichtungen/ (lädt nur nach Cookie-Zustimmung). Fehlen: Geisenfeld, Ernsgaden, Hohenwart, Reichertshausen (keine Hof-Seite gefunden), Gerolsbach (Zeiten Mo/Fr 16-18, Sa 9-12 ab 1.2.2026, aber keine Adresse), Münchsmünster (nur Zeiten aus AWP-Meldung 2025, keine Adresse), Schweitenkirchen (Zeiten auf Gemeindeseite, aber keine Adresse)"
+}

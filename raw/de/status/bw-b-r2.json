@@ -1,0 +1,10 @@
+{
+  "08221": "done",
+  "08421": "done",
+  "08121": "done",
+  "08231": "done",
+  "08211": "done",
+  "08127": "partial: 2 Entsorgungszentren (Hasenbühl, Blaufelden) done; 18 Wertstoffhöfe missing: hours only in PDF tables whose text extraction is ambiguous (https://www.lrasha.de/fileadmin/Website/Dateien/03_Abfall/Bildungsangebote/Wertstoffhof_Stand_11-2025_-WEB.pdf, addresses in https://www.lrasha.de/fileadmin/Website/Dateien/03_Abfall/Standorte_Einrichtungen/Standorte_Wertstoffhof_Haeckselpl%C3%A4tze10_2025.pdf); www.abfall-sha.de has an invalid TLS certificate",
+  "08236": "partial: Maulbronn (Deponie Hamberg) done; the other 10 Recyclinghöfe (Birkenfeld, Friolzheim, Ispringen, Keltern, Mühlacker, Neulingen, Niefern-Öschelbronn, Königsbach-Stein, Straubenhardt, Wurmberg) open on a rotating 4-week schedule (different days/half-days each week) that cannot be expressed as weekly hours; per-date lists at https://www.abfallwirtschaft-enzkreis.de/entsorgung/recyclinghoefe-details-zeiten-jahr.html?id=4..15, addresses at https://www.abfallwirtschaft-enzkreis.de/entsorgung/recyclinghoefe-details/rec-001.html..rec-011.html",
+  "08235": "done"
+}

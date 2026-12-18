@@ -1,0 +1,22 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { CONTACT_EMAIL } from '../config.mjs';
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Recyspot: correctie')}`;
+---
+<InfoPage page="contact" lang="nl" title="Contact: een fout melden bij Recyspot" h1="Contact"
+  description="Klopt een openingsuur, tarief of afspraakregel niet? Meld het aan Recyspot per mail. Voor afspraken en vragen over een park contacteer je de beheerder."
+  updated="2026-11-17">
+  <p class="lede">Zie je een openingsuur, tarief of afspraakregel die niet (meer) klopt? Laat het ons weten. Correcties gaan voor alles.</p>
+  <p><a class="mailbox" href={mail}>✉ {CONTACT_EMAIL}</a></p>
+
+  <h2>Wat helpt bij een correctie</h2>
+  <ul>
+    <li>De naam van het park of de gemeente.</li>
+    <li>Wat er niet klopt, en wat het juiste antwoord is.</li>
+    <li>Een link naar de officiële pagina van de gemeente of de afvalbeheerder die het bevestigt. Zonder officiële bron kunnen we niets aanpassen.</li>
+  </ul>
+  <p>Op elke parkpagina staat onderaan ook een link "fout gezien?", die het juiste park al in het onderwerp zet.</p>
+
+  <h2>Waarvoor je ons niet kunt mailen</h2>
+  <p>We zijn geen gemeente of afvalbeheerder. Voor een afspraak, je toegangskaart, je afvalfactuur of een klacht over een park neem je contact op met de beheerder die bij het park vermeld staat.</p>
+</InfoPage>

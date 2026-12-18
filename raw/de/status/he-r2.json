@@ -1,0 +1,7 @@
+{
+  "06433": "partial: AWS-/Städteservice-Höfe und Kelsterbach erfasst; fehlen Recyclinghof Ginsheim-Gustavsburg (Adresse nicht auf https://www.gigu.de/service-rathaus/standorte-oeffnungszeiten/recyclinghof/), Recyclinghof Nauheim (Alte Mainzer Straße, keine Zeiten auf nauheim.de), Biebesheim (biebesheim.de TLS-Fehler); Wertstoffhof Stockstadt wegen Neubau seit 01.05.2026 geschlossen",
+  "06534": "partial: Entsorgungszentrum Wehrda (ALF), Servicehof Marburg (DBM) und Wertstoffhof Stadtallendorf erfasst; Wertstoffhöfe/Sammelstellen der übrigen Städte und Gemeinden nicht gefunden",
+  "06634": "partial: Entsorgungszentrum Wabern und MUS Schwalmstadt (ALF) erfasst; kommunale Wertstoffhöfe/Sammelplätze der Städte nicht recherchiert",
+  "06434": "partial: Wertstoffhof Brandholz (RMD), Bad Homburg und Friedrichsdorf erfasst; Wertstoffhöfe der übrigen Kommunen fehlen (Königstein-Seite lädt Inhalt per JS: https://www.koenigstein.de/buergerbuero-services/abfallwirtschaft/entsorgungsstandorte/; Oberursel/BSO nicht gefunden)",
+  "06436": "partial: Wertstoffhof Flörsheim-Wicker (RMD), Hofheim und Hattersheim erfasst; übrige Kommunen fehlen (Eschborn: nur Mobiler Wertstoffhof mit Ticket an Einzelterminen, https://wertstoffhof.eschborn.de/)"
+}
