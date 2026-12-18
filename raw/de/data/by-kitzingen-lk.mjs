@@ -1,4 +1,4 @@
-import { H, L, X, R } from '../lib.mjs';
+import { H, L, X, R, A } from '../lib.mjs';
 // Landkreis Kitzingen: the Landkreis's Wertstoffhof Kitzingen (conneKT) plus the gemeindliche Wertstoffsammelstellen,
 // which the Gemeinden run on behalf of the Landkreis (staffed, fixed hours; paper, small e-devices, batteries, scrap metal).
 // Sammelstellen data from the Landkreis's Abfuhrkalender 2027 per Gemeinde (abfallwelt.de); Albertshofen, Biebelried,
@@ -7,7 +7,20 @@ const wsh = 'https://www.abfallwelt.de/entsorgungsstellen/der-wertstoffhof/';
 const wss = 'https://www.abfallwelt.de/entsorgungsstellen/wertstoffsammelstellen/';
 const cal = (g) => `https://www.abfallwelt.de/fileadmin/Abfallwelt/Dokumente/Abfuhrkalender/2027_Abfuhrkalender_${g}.pdf`;
 const SUMMER = (label, hours) => [{ label, hours: H(hours), period: { from: '04-01', to: '10-31' } }];
+// Sammelstelle accepts: the standard set, plus what the Gemeinde notes (extra) name for that place.
+const accS = (extra = []) => {
+  const t = extra.join(' ');
+  return A({
+    papier: 'Papier, Kartonagen (max. 1 m³ pro Monat)', elektrisch: 'Elektrokleingeräte, keine Bildschirmgeräte', batterijen: 'unter 500 g', metaal: 'Kleinmengen', cartridges: 'Rote Tonne', cd: 'Rote Tonne',
+    ...(/Bauschutt/.test(t) ? { puin: 'Kleinmengen (Gemeinde)' } : {}), ...(/Grüngut/.test(t) ? { tuinafval: 'aus Hausgärten (Gemeinde)' } : {}),
+    ...(/Altkleider/.test(t) ? { textiel: '' } : {}), ...(/Energiesparlampen/.test(t) ? { lampen: 'Energiesparlampen' } : {}),
+    ...(/Glas/.test(t) ? { glas: '' } : {}), ...(/Naturkorken/.test(t) ? { kurk: 'Naturkorken' } : {}),
+  });
+};
 const s = (g, o) => L({
+  accepts: accS(o.extra), accepts_source_url: wss, phone: '09321 928-1234',
+  limits: 'Papier und Kartonagen max. 1 m³ pro Monat; Batterien unter 500 g; Metallschrott nur in Kleinmengen.',
+  none: ['payment', 'exceptions', 'holidays'],
   kreis: '09675', site: 'wertstoffsammelstelle', appointment: 'none',
   operator: `${o.gemeinde} (im Auftrag des Landkreises Kitzingen)`,
   name: `Wertstoffsammelstelle ${o.city}`,
@@ -15,7 +28,7 @@ const s = (g, o) => L({
   fees: [{ item: 'Papier/Kartonagen (max. 1 m³ pro Monat), Elektrokleingeräte, Batterien, Metallschrott, Druckerpatronen, CDs/DVDs', price: 'kostenlos' }],
   fees_source_url: wss,
   notes: ['Kleine gemeindliche Sammelstelle: Papier und Kartonagen, Elektrokleingeräte (keine Bildschirmgeräte), Batterien unter 500 g, Metallschrott in Kleinmengen, Rote Tonne für Druckerpatronen und CDs/DVDs. Alles andere zum Wertstoffhof Kitzingen.', ...(o.extra || [])],
-  source_url: cal(g), checked_at: '2026-12-16',
+  source_url: cal(g), checked_at: '2026-12-18',
   ...Object.fromEntries(Object.entries(o).filter(([k]) => !['gemeinde', 'extra'].includes(k))),
 });
 export default [
@@ -43,7 +56,16 @@ export default [
     notes: ['Keine Grün- und Gartenabfälle (dafür Kompostwerk Klosterforst).', 'Nachtspeicherheizgeräte nur nach Terminabsprache (Tel. 09321 928-1206).', 'Gebrauchtwarengarage für gut erhaltene Gegenstände.', 'Zufahrt über die Panzerstraße, Abzweigung "conneKT West".'],
     exceptions: X({ '2026-12-24': 0, '2026-12-25': 0, '2026-12-26': 0, '2026-12-31': 0, '2027-01-01': 0, '2027-01-02': 0, '2027-01-06': 0 }),
     exceptions_source_url: wsh,
-    lat: 49.740064, lng: 10.191133, source_url: wsh, checked_at: '2026-12-16',
+    holidays: 'closed', holidays_source_url: wsh, none: ['payment'], accepts_source_url: wsh, not_accepted: ['tuinafval'],
+    accepts: A({
+      papier: 'max. 5 m³ pro Monat', metaal: 'auch Aluminium, Edelstahl, Kupfer, Messing', 'grof-restafval': 'Sperrabfall: 3 m³ pro Jahr frei, darüber gebührenpflichtig bis 10 m³', elektrisch: '', 'koel-vries': '',
+      'harde-kunststof': 'Eimer, Kisten, Gartenmöbel, Spielzeug', glas: 'Glasverpackungen', pmd: 'Kunststoff-, Verbund- und Metallverpackungen, Gelbe Säcke', textiel: 'in Plastiksäcken, Schuhe paarweise',
+      frituurvet: 'Speisefett und Speiseöl', kca: 'Farben, Lacke, Reiniger u. a.', batterijen: 'auch Autobatterien', lampen: 'Energiesparlampen, LED, Leuchtstoffröhren', zonnepanelen: 'max. 10 Paneele',
+      cd: 'CD, DVD, Blu-ray', cartridges: 'Druckerpatronen, Toner, Trommeleinheiten', kurk: 'Naturkorken ohne Beschichtung',
+      hout: 'Innenbereich, € 2,50 je 70 l', 'c-hout': 'Außenbereich, € 6,00 je 70 l', restafval: '€ 5,00 je 70 l, max. 2 m³', puin: 'nur DK 0, € 7,20 je 70 l, max. 1 m³', grond: 'nur DK 0, max. 1 m³',
+      banden: 'ohne Felge, max. 25 Stück', altolie: 'Motorenöl max. 10 l, € 3,20 pro Liter',
+    }),
+    lat: 49.740064, lng: 10.191133, source_url: wsh, checked_at: '2026-12-18',
   }),
   s('Abtswind', { city: 'Abtswind', gemeinde: 'Markt Abtswind', address: 'Bauhof (Maschinenhalle), Stämmbauersweg 27, Abtswind', hours: H('sa 10:00-12:00') }),
   s('Buchbrunn', { city: 'Buchbrunn', gemeinde: 'Gemeinde Buchbrunn', address: 'Bauhof, Ringstraße 9, Buchbrunn', hours: H('sa 11:00-12:00') }),
@@ -75,6 +97,7 @@ export default [
     alt_hours: [{ label: 'Dezember und Januar (samstags nur 1. und 3. Samstag im Monat)', hours: H('fr 11:00-12:00'), period: { from: '12-01', to: '01-31' } }],
     rules: [R('sa 13:00-15:00', { nth: [1, 3], period: { from: '12-01', to: '01-31' }, label: 'Dezember und Januar' })],
     hours_note: 'Samstags von Dezember bis Januar nur am 1. und 3. Samstag im Monat; an Feiertagen geschlossen.',
+    holidays: 'closed', exceptions: X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 }), exceptions_source_url: cal('Prichsenstadt'), none: ['payment'],
     extra: ['Bauschutt bis max. 1 m³ kostenpflichtig (Stadt).'] }),
   s('Roedelsee', { city: 'Rödelsee', gemeinde: 'Gemeinde Rödelsee', address: 'Bauhof, Fröhstockheimer Weg, Rödelsee', hours: H('fr 14:00-16:00; sa 10:00-12:00'),
     extra: ['Bauschutt in Kleinmengen kostenlos (Gemeinde).'] }),

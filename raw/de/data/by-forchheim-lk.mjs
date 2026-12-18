@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A, X } from '../lib.mjs';
 // Landkreis Forchheim (incl. Stadt Forchheim): 29 Wertstoffhöfe of the Landkreis (run by Veolia), Entsorgungszentrum Deponie Gosberg,
 // and two private Fritsche Wertstoffhöfe listed on the same Landkreis page.
 const src = 'https://lra-fo.de/Aufgabenbereiche/Abfallwirtschaft/Wertstoffh%C3%B6fe-Glascontainer/';
@@ -7,11 +7,19 @@ const GARDEN = ['Ebermannstadt', 'Effeltrich', 'Egloffstein', 'Eggolsheim', 'For
 const ELEKTRO = ['Egloffstein', 'Eggolsheim', 'Forchheim-Nord', 'Gräfenberg', 'Gößweinstein', 'Heroldsbach', 'Igensdorf', 'Kunreuth', 'Langensendelbach', 'Neunkirchen am Brand', 'Pretzfeld', 'Streitberg', 'Willersdorf'];
 const common = {
   kreis: '09474', operator: 'Landkreis Forchheim (Betrieb: Veolia)', appointment: 'none',
-  access: 'Nur haushaltsübliche Mengen; keine Entsorgungsmöglichkeit für Gewerbe und Landwirtschaft.',
+  access: 'Für Haushalte aus Stadt und Landkreis Forchheim, die an die Abfallentsorgung des Landkreises angeschlossen sind; nur haushaltsübliche Mengen; keine Entsorgungsmöglichkeit für Gewerbe und Landwirtschaft.',
+  limits: 'Nur haushaltsübliche Mengen; Gartenabfälle max. 0,5 m³ pro Öffnungstag (etwa eine Pkw-Kofferraumladung), Äste max. armdick.',
   fees: [{ item: 'Wertstoffe (Metall, Altglas, Papier, Speiseöl, CDs, Lampen, Druckerpatronen)', price: 'kostenlos' }, { item: 'Gartenabfälle bis 0,5 m³ pro Öffnungstag (wo angenommen)', price: 'kostenlos' }],
   fees_source_url: src,
+  phone: '09502 94940',
+  not_accepted: ['boomstronken', 'grond', 'gft'],
+  none: ['payment', 'exceptions', 'holidays'],
   hours_note: 'Sommer- bzw. Winterzeiten gelten jeweils ab der Zeitumstellung.',
-  source_url: src,
+  source_url: src, checked_at: '2026-12-18',
+};
+const accBase = {
+  glas: 'nach Farben sortiert', papier: '', frituurvet: 'Speiseöl und -fett, getrennt mit und ohne Verpackung', cd: 'CDs, DVDs', lampen: 'Energiesparlampen, LED-Lampen',
+  cartridges: 'Toner-, Tinten- und Druckerpatronen', pmd: 'nur im Ausnahmefall (z. B. Krankenhausaufenthalt); sonst Gelbe Tonne',
 };
 const WT = { label: 'Winterzeit', period: { wintertime: true, offset_days: 0 } };
 const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -21,7 +29,12 @@ const W = (key, city, lage, summer, winter, o = {}) => {
   notes.push(GARDEN.includes(key) ? 'Gartenabfälle: kostenlose Kleinmengen bis 0,5 m³ pro Öffnungstag (Äste max. armdick).' : 'Keine Gartenabfälle.');
   if (ELEKTRO.includes(key)) notes.push('Nimmt Akkus, Batterien und Elektro-Kleingeräte (bis 50 cm, keine Bildschirme) getrennt an.');
   if (o.noMetal) notes.push('Kein Metallschrott.');
+  const acc = { ...accBase, ...(o.noMetal ? {} : { metaal: 'Metallschrott in haushaltsüblichen Mengen' }),
+    ...(GARDEN.includes(key) ? { tuinafval: 'kostenlos bis 0,5 m³ pro Öffnungstag, Äste max. armdick' } : {}),
+    ...(ELEKTRO.includes(key) ? { batterijen: 'Akkus und Batterien getrennt, Kontakte abkleben', elektrisch: 'nur Kleingeräte bis 50 cm Kantenlänge, keine Bildschirme' } : {}) };
+  const na = [...common.not_accepted, ...(o.noMetal ? ['metaal'] : [])];
   return L({ ...common, city, site: o.site || slug(lage.split(',')[0]), name: `Wertstoffhof ${key}`, address: `${lage}, ${city}`, hours: H(summer),
+    accepts: A(acc), not_accepted: na,
     ...(winter ? { alt_hours: [{ ...WT, hours: H(winter) }] } : {}), notes, ...(o.district ? { district: o.district } : {}) });
 };
 export default [
@@ -66,12 +79,40 @@ export default [
       { item: 'Problemabfälle', price: '€ 1.500,00 pro Tonne' },
       { item: 'Metall, Elektrogeräte', price: 'kostenlos' },
       { item: 'Altreifen (Pkw)', price: '€ 2,50 ohne Felge, € 7,00 mit Felge je Stück' },
+      { item: 'Altreifen bis Lkw-Größe', price: '€ 30,00 je Stück' },
+      { item: 'Deponierbare Abfälle DK II (z. B. Gipskartonplatten ohne Dämmung, Leichtbauplatten)', price: '€ 129,00 pro Tonne; pauschal € 10,00 bis 100 kg' },
+      { item: 'Dämmmaterial (KMF) verpresst in Ballen, in Big Bags', price: '€ 148,00 pro Tonne; pauschal € 10,00 bis 100 kg' },
+      { item: 'Dämmmaterial (KMF) unverpresst, max. 5 m³ oder 5 Big Bags pro Monat', price: '€ 383,00 pro Tonne; pauschal € 30,00 bis 100 kg' },
+      { item: 'Sonstige Wertstoffe', price: '€ 60,00 pro Tonne; pauschal € 10,00 bis 100 kg' },
+      { item: 'Sonderwiegung', price: '€ 7,50 pauschal' },
+      { item: 'Asbest-Big-Bag 90 x 90 x 100 cm', price: '€ 9,00 je Stück' },
     ],
+    accepts: A({
+      restafval: '€ 203,00 pro Tonne; pauschal € 10,00 bis 100 kg', 'grof-restafval': '€ 203,00 pro Tonne; pauschal € 10,00 bis 100 kg',
+      'bouw-sloopafval': 'Baustellenabfälle € 203,00 pro Tonne; pauschal € 10,00 bis 100 kg', dakleer: 'als Baustellenabfall € 203,00 pro Tonne',
+      hout: '€ 107,00 pro Tonne; pauschal € 10,00 bis 100 kg (getrennt nach Holz ohne/mit Holzschutzmittel)', 'c-hout': '€ 107,00 pro Tonne; pauschal € 10,00 bis 100 kg',
+      tuinafval: '€ 74,50 pro Tonne; pauschal € 5,00 bis 150 kg', gft: '€ 74,50 pro Tonne; pauschal € 5,00 bis 150 kg',
+      puin: 'mit Störstoffen (DK I) € 105,00 pro Tonne; pauschal € 8,00 bis 100 kg; reiner Bauschutt auf Anfrage', vlakglas: 'als DK I € 105,00 pro Tonne',
+      gips: 'Gipskartonplatten ohne Dämmung (DK II) € 129,00 pro Tonne; pauschal € 10,00 bis 100 kg',
+      asbest: 'nur Asbestzement in Asbest-Big-Bags, Mo–Fr bis 15:30 Uhr; € 148,00 pro Tonne; pauschal € 10,00 bis 100 kg',
+      mineralwolle: 'in KMF-Big-Bags; verpresst € 148,00 pro Tonne, unverpresst € 383,00 pro Tonne (max. 5 m³ bzw. 5 Big Bags pro Monat)',
+      kca: '€ 1.500,00 pro Tonne; gebührenfreie Haushaltsmengen nur vordeklariert', metaal: 'kostenlos', elektrisch: 'kostenlos',
+      zonnepanelen: 'mehr als 5 Module oder über 1,40 m Kantenlänge nur nach Anmeldung (deponie@lra-fo.de)',
+      banden: 'Pkw ohne Felge € 2,50, mit Felge € 7,00, Lkw € 30,00 je Stück',
+    }),
+    limits: 'Dämmmaterial unverpresst max. 5 m³ oder 5 Big Bags pro Monat; Asbestzement nur Mo–Fr bis 15:30 Uhr und nur mit Fahrzeugen, aus denen die Big Bags per Kran oder Stapler abgeladen werden können. Beimischungen werden zum Preis der teuersten Fraktion berechnet.',
+    access: 'Private und gewerbliche Anlieferer; private Anlieferungen mit Firmenfahrzeugen gelten als gewerblich (Nachweisverordnung).',
+    phone: '09191 86-3710',
+    exceptions: X({ '2026-12-24': 0, '2026-12-31': 0, '2027-02-09': '12:00', '2027-03-27': 0, '2027-05-12': '13:30', '2027-07-07': 0, '2027-07-28': '12:00', '2027-11-10': '13:30', '2027-12-24': 0, '2027-12-31': 0 }),
+    exceptions_source_url: gos,
+    none: ['payment', 'holidays'], checked_at: '2026-12-18',
     fees_source_url: gos, source_url: gos }),
   L({ kreis: '09474', city: 'Forchheim', site: 'fritsche-steinbuehlstrasse', name: 'Fritsche Wertstoffhof Forchheim', operator: 'Rudolf Fritsche GmbH',
     address: 'Steinbühlstraße 5 (Firmengelände), 91301 Forchheim', phone: '09191 / 7231-0', appointment: 'none', hours: H('mo-fr 07:30-16:30; sa 08:00-14:00'),
-    notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.', 'Keine Leichtverpackungen.'], source_url: src }),
+    notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.', 'Keine Leichtverpackungen.'], source_url: src,
+    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).' }),
   L({ kreis: '09474', city: 'Ebermannstadt', site: 'fritsche-grasiger-weg', name: 'Fritsche Wertstoffhof Ebermannstadt', operator: 'Rudolf Fritsche GmbH',
     address: 'Grasiger Weg, Ebermannstadt', phone: '09191 / 7231-0', appointment: 'none', hours: H('do 09:00-11:30; fr 15:30-18:00; sa 09:00-12:00'),
-    notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.'], source_url: src }),
+    notes: ['Privatwirtschaftlich betrieben; die Benutzungsordnung des Landkreises gilt hier nicht.'], source_url: src,
+    verify: '[blocked] Annahmeliste, Preise und Feiertage nur beim Betreiber: https://www.rudolf-fritsche.de/ (403).' }),
 ];

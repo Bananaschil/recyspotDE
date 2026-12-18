@@ -1,12 +1,22 @@
-import { H, X, L } from '../lib.mjs';
+import { H, X, L, A } from '../lib.mjs';
 const src = 'https://www.landkreis-aschaffenburg.de/Entsorgungseinrichtungen';
 
 const AWIDO = 'https://awido.cubefour.de/Customer/lra-ab/v3/Recycling.aspx?map=show&category=ab5d9fd4-eced-49fe-991c-8d8c9274586d,e8a6d824-b0eb-442f-af4b-5602c48bc46c,66ae9fd5-e0fc-4d36-8b67-1f827b68e7a3,eb80aebd-e99d-44c9-b8ba-e74e4d41dbe8,c7e5cd6f-46b8-455c-a351-109625bea412,52ae7a48-63a8-46e0-bbdc-324015e8806f';
+const preise = 'https://www.landkreis-aschaffenburg.de/loadDocument.phtml?FID=3984.2693.1&Ext=PDF';
+const wegweiser = 'https://www.landkreis-aschaffenburg.de/loadDocument.phtml?FID=3984.2946.1&Ext=PDF';
+// Wegweiser Entsorgung (Landkreis): what the gemeindliche Recyclinghöfe take, free of charge.
+const accG = A({
+  papier: '', metaal: 'Metall und Dosen', hout: '', elektrisch: 'nur Elektrokleingeräte', cartridges: 'Toner', cd: 'CDs, DVDs', kurk: '', puin: 'Steine, Fliesen, Beton in haushaltsüblichen Mengen',
+  piepschuim: 'weißes Verpackungsstyropor', glas: '',
+});
 // Gemeindliche Recyclinghöfe: names/addresses from the Landkreis table "Gemeindliche Entsorgungseinrichtungen" on the
 // Entsorgungseinrichtungen page; hours from the AWIDO widget embedded on the same page.
 const G = (city, site, address, hours, o = {}) => L({
   kreis: '09671', city, site, name: `Recyclinghof ${o.nameCity || city}`, operator: o.operator || `Gemeinde ${o.nameCity || city}`,
-  address, hours: H(hours), appointment: 'none', checked_at: '2026-12-16', source_url: AWIDO,
+  address, hours: H(hours), appointment: 'none', checked_at: '2026-12-18', source_url: AWIDO,
+  accepts: accG, accepts_source_url: wegweiser, fees: [{ item: 'Wertstoffe in haushaltsüblichen Mengen', price: 'kostenlos' }], fees_source_url: wegweiser,
+  limits: 'Nur haushaltsübliche Mengen.', phone: '06021 394-7422', not_accepted: ['restafval', 'grof-restafval'],
+  none: ['payment', 'access', 'exceptions', 'holidays'],
   ...Object.fromEntries(Object.entries(o).filter(([k]) => !['nameCity', 'operator'].includes(k))),
 });
 const P = (label, hours, from, to) => ({ label, hours: H(hours), period: { from, to } });
@@ -79,9 +89,18 @@ export default [
       { item: 'Restmüll, Sperrmüll (über 200 kg)', price: '€ 260,00 pro Tonne' },
       { item: 'Asbesthaltige Abfälle', price: '€ 6,80 pro m² bzw. € 335,90 pro Tonne' },
     ],
-    fees_source_url: src,
+    fees_source_url: preise,
+    accepts: A({
+      hout: 'A I–A III: 1 m³ frei, dann € 27,00 /m³ (max. 2 m³)', 'c-hout': 'A IV: 1 m³ frei, dann € 80,00 /m³ (max. 2 m³)', metaal: 'kostenlos, auch Kabelreste', papier: 'kostenlos', glas: 'kostenlos',
+      altolie: '€ 2,00 pro Liter, max. 20 Liter', banden: 'max. 8 Stück', textiel: 'kostenlos', puin: '0,5 m³ frei, dann € 60,00 /m³ (max. 1 m³)', cd: '', elektrisch: 'kostenlos', lampen: 'Energiesparlampen, Leuchtstoffröhren',
+      grond: 'unbelastet, € 35,00 /m³ (max. 5 m³)', vlakglas: 'Fenster/Flachglas 2 m² bzw. 2 Stück frei, dann € 10,00 /m²', tuinafval: '2 m³ frei, dann € 15,00 /m³', cartridges: '', batterijen: 'auch Kfz-Batterien',
+      kurk: 'unbehandelt', kca: '0,25 m³ frei, dann € 2,00 pro Liter', frituurvet: 'Speisefett', piepschuim: 'Verpackungsstyropor kostenlos; Baustyropor € 3,50 pro 100 Liter', pmd: 'Gelber Sack',
+      restafval: 'Pkw-Kofferraum € 19,50, Kombi € 39,00 oder € 52,00 /m³', 'grof-restafval': 'wie Restmüll', 'bouw-sloopafval': '€ 260,00 /t', gips: 'Rigips € 8,00 pro 100 Liter',
+      asbest: 'nur verpackte Kleinmengen mit Anlieferschein; € 6,80 /m² bzw. € 335,90 /t', mineralwolle: '€ 8,70 (leicht) bzw. € 17,50 (schwer) pro 100 Liter',
+    }),
+    accepts_source_url: preise, checked_at: '2026-12-18',
     limits: 'Freimengen gelten pro angeschlossenem Haushalt und jeweils für ein halbes Jahr; nur haushaltsübliche Mengen.',
-    exceptions: X({ '2026-12-08': 0 }), exceptions_source_url: src,
+    exceptions: X({ '2026-12-08': 0 }), exceptions_source_url: src, none: ['payment', 'holidays', 'exceptions'],
     source_url: src,
   }),
   ...gemeinde,

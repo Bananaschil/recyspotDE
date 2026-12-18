@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A, X } from '../lib.mjs';
 // Landkreis Wunsiedel i.Fichtelgebirge: 12 Wertstoffhöfe des Kommunalunternehmens Umweltschutz Fichtelgebirge (KUFi).
 // Hours from https://ku-fichtelgebirge.de/standorte/ ; items/limits from the per-Hof Infoblatt PDFs (2026/02).
 // Eight Höfe alternate weekly between a "kurze Woche" and a "lange Woche"; the 2026 calendars assign them to odd/even
@@ -13,14 +13,28 @@ const calA27 = up + '2026/12/Kalender-Wertstoffhoefe-2027-Arzberg_Roeslau_Kirche
 const calB27 = up + '2026/12/Kalender-Wertstoffhoefe-2027-Bad-Weissenstadt_Schirnding_Marktleuthen_Thiersheim.pdf';
 const common = {
   kreis: '09479', operator: 'Kommunalunternehmen Umweltschutz Fichtelgebirge (KUFi)', appointment: 'none',
-  fees: [{ item: 'Gartenabfallkarte (für Gartenabfälle nötig)', price: '€ 20,00' }],
+  fees: [{ item: 'Gartenabfallkarte (für Gartenabfälle nötig)', price: '€ 20,00' }, { item: 'Papier und Kartons (laut KUFi-Mitteilung Dezember 2026)', price: 'kostenlos' }],
+  fees_source_url: up + '2026/02/Infoblatt-Wertstoffhof-Arzberg.pdf',
   limits: 'Bauschutt sowie Keramik/Porzellan/Flachglas max. 100 l pro Anlieferung und Tag; Gartenabfälle bis 1 m³.',
   notes: [
     'Angenommen u. a. Altmetall, Elektrogeräte, Holz aus dem Innenbereich, Papier/Kartonagen, Glas, Mischkunststoffe, Teppiche, Leuchtmittel, Batterien.',
     'Gartenabfälle nur mit gültiger Gartenabfallkarte.',
     'Nicht angenommen: Kühlgeräte, Altreifen, Asbest, Medikamente.',
+    'Vom 23.12.2026 bis Jahresende kein Verkauf (z. B. Gartenabfallkarten, Säcke) in den Wertstoffhöfen; Abgabe von Wertstoffen weiter möglich.',
+    'Die Abfallgebühren steigen zum 1. Mai 2027; neue Gebührensatzung noch nicht veröffentlicht.',
   ],
-  checked_at: '2026-12-08',
+  accepts: A({
+    metaal: 'Eisen, Aluminium, Blei, Bronze, Kupfer, Messing, Zinn, Zink', textiel: 'tragbare Textilien', batterijen: 'Trockenbatterien und Akkus',
+    puin: 'Mauerwerk und Steine, max. 100 l pro Anlieferung und Tag', cd: '', elektrisch: 'Groß- und Kleingeräte, Fernseher, Monitore (keine Kühlgeräte)',
+    tuinafval: 'bis 1 m³, nur mit gültiger Gartenabfallkarte (€ 20,00)', glas: 'nach Farben getrennt', hout: 'nur aus dem Innenbereich (Möbelholz, Spanplatten, Leisten)',
+    cartridges: '', vlakglas: 'mit Keramik/Porzellan max. 100 l pro Anlieferung und Tag', 'harde-kunststof': 'Mischkunststoffe (keine Verpackungen), kleine Mengen',
+    lampen: 'Leuchtstofflampen, LED- und Energiesparlampen', papier: 'Papier und Kartonagen, kostenlos', frituurvet: 'kleine Mengen', piepschuim: 'Styroporflocken', tapijt: 'Teppiche und Teppichböden',
+  }),
+  accepts_source_url: up + '2026/02/Infoblatt-Wertstoffhof-Arzberg.pdf',
+  not_accepted: ['koel-vries', 'banden', 'asbest', 'c-hout'],
+  exceptions: X({ '2027-01-02': 0 }), exceptions_source_url: 'https://ku-fichtelgebirge.de/kein-verkauf-in-den-wertstoffhoefen-2/',
+  none: ['payment', 'access', 'holidays'],
+  checked_at: '2026-12-18',
 };
 const altNote = (kurzeOdd) => `Öffnungstage wechseln wöchentlich (laut Kalender 2026 und 2027): kurze Woche (${kurzeOdd ? 'ungerade' : 'gerade'} Kalenderwochen) nur Mittwoch und Freitag 12:00–17:30 Uhr; lange Woche (${kurzeOdd ? 'gerade' : 'ungerade'} Kalenderwochen) Dienstag und Donnerstag 12:00–17:30 Uhr, Samstag 09:00–12:00 Uhr.`;
 const alternating = (kurzeOdd) => {

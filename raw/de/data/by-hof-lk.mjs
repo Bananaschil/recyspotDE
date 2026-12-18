@@ -1,18 +1,30 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A, X } from '../lib.mjs';
 // Landkreis Hof: Wertstoffhöfe of the Abfallzweckverband Stadt und Landkreis Hof (AZV Hof).
 // The Wertstoffhof Hof / ASZ Silberberg (Stadt Hof, 09464) is in by-hof-stadt.mjs.
 // Coordinates from the map data on the AZV page.
 const src = 'https://www.azv-hof.de/privat/sammeleinrichtungen/wertstoffhoefe.html';
 const common = {
   kreis: '09475', operator: 'Abfallzweckverband Stadt und Landkreis Hof (AZV Hof)', appointment: 'none',
-  hours_note: 'Letzter Einlass 10 Minuten vor Betriebsende.',
   fees: [{ item: 'Wertstoffe aus Privathaushalten in haushaltsüblichen Mengen', price: 'kostenlos' }],
   fees_source_url: src,
   notes: [
     'Bauschutt nur in haushaltsüblichen Kleinmengen.',
     'Restmüll, Altreifen, Akten/Datenträger und E-Bike-Akkus nur am Wertstoffhof Hof (Silberberg); Problemabfälle am Wertstoffhof Hof oder beim Problemstoffmobil.',
   ],
-  source_url: src, checked_at: '2026-12-16',
+  accepts: A({
+    hout: 'keine kompletten Fenster, Möbel zerlegt', textiel: 'Altkleider, Schuhe, Federbetten', batterijen: 'Trockenbatterien bis 500 g, Pole abkleben', puin: 'haushaltsübliche Kleinmengen, auch Porzellan',
+    cd: '', elektrisch: 'Kleingeräte, Bildschirme, Haushaltsgroßgeräte', 'koel-vries': '', lampen: 'Energiesparlampen, LED, Leuchtstoffröhren unter 60 cm', vlakglas: 'ohne Rahmen',
+    tuinafval: 'ohne Steine, Erde, Altholz', glas: '', 'harde-kunststof': 'kein PVC, keine Verpackungen', metaal: 'Schrott, NE-Metalle, Kabel', papier: 'Papier und Kartonagen',
+    kurk: 'keine schwarzen Dämmkorkplatten', piepschuim: 'nur Verpackungen, Chips separat', cartridges: '', pmd: '', frituurvet: '',
+  }),
+  not_accepted: ['restafval', 'banden', 'kca', 'grond', 'boomstronken'],
+  limits: 'Nur Wertstoffe aus Privathaushalten in haushaltsüblichen Mengen; Bauschutt nur Kleinmengen.',
+  access: 'Wertstoffe aus Privathaushalten im Verbandsgebiet des AZV Hof (Stadt und Landkreis Hof).',
+  phone: '09281 7259-95',
+  exceptions: X({ '2027-12-24': 0, '2027-12-31': 0 }), exceptions_source_url: src,
+  hours_note: 'Letzter Einlass 10 Minuten vor Betriebsende. Ostersamstag (27.03.2027) geöffnet.',
+  none: ['payment', 'holidays'],
+  source_url: src, checked_at: '2026-12-18',
 };
 const SMALL = 'fr 09:00-12:30,13:30-17:00; sa 08:00-12:00';
 const w = (city, site, name, address, lat, lng, extra = {}) => L({ ...common, city, site, name, address, hours: H(SMALL), lat, lng, ...extra });

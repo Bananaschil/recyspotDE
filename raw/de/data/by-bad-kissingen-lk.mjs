@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Bad Kissingen: Kommunalunternehmen des Landkreises (abfall-scout.de).
 // Central Wertstoffhof at the AWZ Wirmsthal + 22 gemeindliche Wertstoffhöfe. The 22 Höfe come from the abfall.io
 // "Abfallkompass" on abfall-scout.de/standorte (category Wertstoffhöfe, read in a browser 2026-12-16): the opening-hours text
@@ -8,11 +8,26 @@ const src = 'https://abfall-scout.de/oeffnungszeiten';
 const kompass = 'https://abfall-scout.de/standorte';
 const KU = 'Kommunalunternehmen des Landkreises Bad Kissingen';
 const xmas = X({ '2026-12-25': 0, '2026-12-26': 0, '2027-01-01': 0 });
+const gem = 'https://abfall-scout.de/privat-gemeindliche-wertstoffhoefe';
+const preise = 'https://abfall-scout.de/download/Artikelpreisliste_07_2026.pdf';
+const ACCESS = 'Für Haushalte und Betriebe, die an die öffentliche Müllabfuhr im Landkreis Bad Kissingen angeschlossen sind (ausgenommen Stadt Bad Kissingen).';
+const NOPAP = ['Aura a.d.Saale', 'Elfershausen', 'Fuchsstadt', 'Geroda', 'Oberleichtersbach', 'Riedenberg', 'Schondra', 'Thundorf i.UFr.', 'Wartmannsroth'];
+const NOMET = ['Aura a.d.Saale', 'Elfershausen', 'Riedenberg'];
+// "Das können Sie am Wertstoffhof abgeben" (gemeindliche Wertstoffhöfe), with the per-Hof exceptions named there.
+const accG = (city) => A({
+  ...(NOPAP.includes(city) ? {} : { papier: 'Altpapier, Kartonagen' }), ...(NOMET.includes(city) ? {} : { metaal: 'Metallschrott, leere Metallfarbdosen' }),
+  ...(city === 'Hammelburg' ? { banden: '€ 5,00 ohne, € 7,50 mit Felge' } : {}),
+  pmd: 'Alu-Verpackungen', batterijen: 'Autobatterien, Knopfzellen, Trockenbatterien', cd: 'CDs, DVDs', elektrisch: '', 'koel-vries': '', lampen: 'Leuchtstoffröhren, Energiesparlampen',
+  altolie: 'Motoren- und Getriebeöl, Ölfilter', frituurvet: 'pflanzliches Altfett', piepschuim: 'Styroporverpackungen', folie: 'Verpackungsfolie', cartridges: 'Toner, Tintenpatronen',
+});
+const gFees = [{ item: 'Wertstoffe in haushaltsüblichen Mengen', price: 'kostenlos' }, { item: 'Reifen (nur Hammelburg und Wirmsthal)', price: '€ 5,00 ohne, € 7,50 mit Felge; über 1 m € 28,65 / € 43,40' }];
 const n = (spec, ...nth) => R(spec, { nth });
 const G = (city, site, address, hours, note, extra = {}) => L({
-  checked_at: '2026-12-16', kreis: '09672', city, site, name: `Wertstoffhof ${extra.district || city}`, operator: KU,
+  checked_at: '2026-12-18', kreis: '09672', city, site, name: `Wertstoffhof ${extra.district || city}`, operator: KU,
   address, hours: H(hours), ...(extra.rules ? { rules: extra.rules } : {}), appointment: 'none', ...(note ? { hours_note: note } : {}),
-  exceptions: xmas, exceptions_source_url: kompass, phone: '0971 801 6000', source_url: kompass, ...extra,
+  exceptions: xmas, exceptions_source_url: kompass, phone: '0971 801 6000', source_url: kompass,
+  accepts: accG(city), accepts_source_url: gem, not_accepted: ['asbest', 'kca', 'restafval', ...(city === 'Hammelburg' ? [] : ['banden'])],
+  fees: gFees, fees_source_url: gem, limits: 'Nur haushaltsübliche Mengen.', access: ACCESS, none: ['payment', 'holidays'], ...extra,
 });
 export default [
   L({
@@ -24,7 +39,24 @@ export default [
     access: 'Für Haushalte und Betriebe, die an die öffentliche Müllabfuhr im Landkreis Bad Kissingen angeschlossen sind (ausgenommen Stadt Bad Kissingen).',
     hazardous: true,
     exceptions: xmas, exceptions_source_url: kompass,
-    fees_source_url: 'https://abfall-scout.de/download/Artikelpreisliste_07_2026.pdf',
+    fees_source_url: preise, accepts_source_url: preise, checked_at: '2026-12-18', limits: 'Wertstoffe und Problemstoffe kostenlos in haushaltsüblichen Mengen; Mindestgebühr € 10,00 je Abfallart.',
+    none: ['payment', 'holidays'],
+    fees: [
+      { item: 'Wertstoffe, Metalle, Papier, Elektrogeräte, Kühlgeräte, Problemstoffe (haushaltsübliche Mengen)', price: 'kostenlos' },
+      { item: 'Rest-, Sperrmüll, Baustellenabfall (brennbar)', price: '€ 213,20 /t (Mindestgebühr € 10,00); Restmüllsack € 4,00' },
+      { item: 'Altholz unbehandelt / behandelt', price: '€ 84,70 /t / € 213,20 /t' },
+      { item: 'Flachglas (Fenster, Duschkabinen, Glasbausteine)', price: '€ 40,00 /t' },
+      { item: 'Bauschutt, mineralisch/gemischt / Gips (Kleinmengen)', price: '€ 66,90 /t / € 139,30 /t' },
+      { item: 'Asbestzement (im Big-Bag) / KMF (im Big-Bag) / teerhaltige Dachpappe', price: '€ 115,80 /t / € 207,60 /t / € 305,30 /t' },
+      { item: 'Reifen ohne/mit Felge unter 1 m', price: '€ 5,00 / € 7,50' },
+      { item: 'Big-Bag', price: '€ 13,60' },
+    ],
+    accepts: A({
+      restafval: '€ 213,20 /t', 'grof-restafval': '€ 213,20 /t', 'bouw-sloopafval': '€ 213,20 /t', hout: 'unbehandelt € 84,70 /t', 'c-hout': 'behandelt € 213,20 /t', vlakglas: '€ 40,00 /t',
+      puin: '€ 66,90 /t', gips: 'Kleinmengen € 139,30 /t', asbest: 'im Big-Bag, € 115,80 /t', mineralwolle: 'im Big-Bag, € 207,60 /t', dakleer: '€ 305,30 /t', banden: '€ 5,00 / € 7,50',
+      metaal: '', papier: '', elektrisch: '', 'koel-vries': '', batterijen: 'auch Autobatterien', lampen: '', cd: '', altolie: '', frituurvet: 'pflanzliches Altfett', piepschuim: '',
+      cartridges: '', kca: 'Problemstoffe kostenlos (Mi und 1. Sa im Monat)', pmd: 'Alu-Verpackungen',
+    }),
     notes: [
       'Zentraler Wertstoffhof mit Problemmüllsammelstelle; zusätzlich Deponie (Selbstanlieferung gegen Gebühr).',
       'Angenommen u. a.: Altreifen (gegen Gebühr), Alu-Verpackungen, Autobatterien, CDs/DVDs, Elektrogeräte, Kühlgeräte, Leuchtstoffröhren, Metallschrott, Motoren- und Getriebeöl, PU-Schaumdosen, Styropor, Tonerkartuschen, pflanzliches Altfett.',

@@ -1,4 +1,4 @@
-import { H, X, L, R } from '../lib.mjs';
+import { H, X, L, R, A } from '../lib.mjs';
 // Landkreis Ansbach: kommunale Wertstoffhöfe. Hours from the Abfallratgeber 2026 (pp. 16-17) and the
 // Landkreis Abfall-Portal (AWIDO, live data incl. season dates), checked against the Gemeinde pages where
 // they exist (Gemeinde page = source_url when it gives hours and address). lat/lng from the Landkreis portal
@@ -8,7 +8,8 @@ const src = 'https://www.landkreis-ansbach.de/PDF/Abfallratgeber_2026.PDF?ObjSvr
 const portal = 'https://portal.awido.de/Customer/ansbach/v3/Recycling.aspx';
 const faq = 'https://www.landkreis-ansbach.de/Themen/Abfallentsorgung/H%C3%A4ufig-gestellte-Fragen/';
 const common = {
-  kreis: '09571', appointment: 'none', checked_at: '2026-12-16',
+  kreis: '09571', appointment: 'none', checked_at: '2026-12-18', phone: '0981 468-2345',
+  accepts_source_url: src, none: ['payment', 'exceptions', 'holidays'],
   access: 'Für alle, die im Landkreis Ansbach Abfallgebühren zahlen; Anlieferung an jedem Wertstoffhof des Landkreises möglich. Letzten Abfallgebührenbescheid mitnehmen. Nur Abfälle aus privaten Haushalten.',
   fees: [{ item: 'Wertstoffe in haushaltsüblichen Mengen', price: 'kostenlos' }],
   fees_source_url: faq,
@@ -75,29 +76,44 @@ const LL = {
   "Wolframs-Eschenbach": [49.226513, 10.735479],
   "Wörnitz": [49.253397, 10.245335],
 };
+// Abfallratgeber 2026, table "Öffnungszeiten Wertstoffhöfe": Höfe that take Kartonagen and Altholz A IV.
+const KART = ['Bechhofen', 'Buch am Wald', 'Burgoberbach', 'Colmberg', 'Dietenhofen', 'Dinkelsbühl', 'Dombühl', 'Dürrwangen', 'Feuchtwangen', 'Flachslanden', 'Geslau', 'Heilsbronn', 'Herrieden', 'Insingen', 'Lehrberg', 'Leutershausen', 'Lichtenau', 'Merkendorf', 'Mitteleschenbach', 'Neuendettelsau', 'Neusitz', 'Oberdachstetten', 'Ohrenbach', 'Ornbau', 'Petersaurach', 'Rothenburg ob der Tauber', 'Sachsen bei Ansbach', 'Schillingsfürst', 'Schnelldorf', 'Schopfloch', 'Steinsfeld', 'Wassertrüdingen', 'Weidenbach', 'Weihenzell', 'Weiltingen', 'Wettringen', 'Wilburgstetten', 'Windelsbach', 'Windsbach', 'Wolframs-Eschenbach'];
+const AIV = ['Adelshofen', 'Arberg', 'Bechhofen', 'Buch am Wald', 'Burgoberbach', 'Diebach', 'Dietenhofen', 'Dinkelsbühl', 'Ehingen', 'Feuchtwangen', 'Flachslanden', 'Geslau', 'Heilsbronn', 'Herrieden', 'Insingen', 'Lehrberg', 'Lichtenau', 'Merkendorf', 'Neuendettelsau', 'Neusitz', 'Ornbau', 'Rothenburg ob der Tauber', 'Sachsen bei Ansbach', 'Schillingsfürst', 'Weihenzell', 'Weiltingen', 'Wettringen', 'Wieseth', 'Wilburgstetten', 'Windsbach', 'Wolframs-Eschenbach'];
+// Abfall-ABC of the Abfallratgeber 2026: items with "Wertstoffhof" as disposal route.
+const accFor = (city) => A({
+  metaal: 'Schrott, Alteisen, Aluminium, Kabel, Töpfe', elektrisch: 'Groß- und Kleingeräte, E-Bikes bis 25 km/h', 'koel-vries': '', lampen: 'Energiesparlampen, LED, Leuchtstoffröhren',
+  batterijen: 'Gerätebatterien; Lithiumbatterien unter 500 g', zonnepanelen: 'aus Privathaushalten, max. 5 Stück', hout: 'A I–A III aus dem Innenbereich, bis 2 m³',
+  'grof-restafval': 'Sperrmüll max. 2 m³, Möbel zerlegt', matrassen: '', tapijt: 'Teppiche und Bodenbeläge bis 20 m²', cd: 'CDs, DVDs, Blu-rays', cartridges: 'Druckerpatronen, Toner',
+  frituurvet: 'Speisefette und -öle', gasflessen: 'nur restentleerte Druckgasflaschen',
+  ...(KART.includes(city) ? { papier: 'Kartonagen' } : {}), ...(AIV.includes(city) ? { 'c-hout': 'Altholz A IV aus dem Außenbereich' } : {}),
+});
+const NA = ['restafval', 'bouw-sloopafval', 'asbest', 'mineralwolle', 'kca', 'banden'];
 const STADT = ['Rothenburg ob der Tauber', 'Dinkelsbühl', 'Feuchtwangen', 'Heilsbronn', 'Herrieden', 'Merkendorf', 'Schillingsfürst', 'Wassertrüdingen', 'Windsbach', 'Ornbau', 'Leutershausen', 'Wolframs-Eschenbach'];
 const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const W = (city, standort, hours, o = {}) => {
   const ll = LL[city];
   return L({
     ...common, city, site: slug(o.site || standort), name: `Wertstoffhof ${city}`, operator: o.operator || (STADT.includes(city) ? `Stadt ${city}` : `Gemeinde ${city}`),
-    address: `${standort}, ${city}`, hours: H(hours), ...(ll ? { lat: ll[0], lng: ll[1] } : {}), ...o,
+    address: `${standort}, ${city}`, hours: H(hours), ...(ll ? { lat: ll[0], lng: ll[1] } : {}),
+    accepts: accFor(city), not_accepted: AIV.includes(city) ? NA : [...NA, 'c-hout'], ...o,
   });
 };
 const SO = { label: 'Sommer (1. April bis 31. Oktober)', period: { from: '04-01', to: '10-31' } };
-const xmas = (url) => ({ exceptions: X({ '2026-12-26': 0 }), exceptions_source_url: url });
+const NOEX = ['payment', 'holidays'];
+const xmas = (url) => ({ exceptions: X({ '2026-12-26': 0 }), exceptions_source_url: url, none: NOEX });
+const jan2 = (url) => ({ exceptions: X({ '2027-01-02': 0 }), exceptions_source_url: url, none: NOEX });
 export default [
   W('Adelshofen', 'Gickelhausen', 'sa 08:30-10:00', { district: 'Gickelhausen', source_url: 'https://www.adelshofen.de/Rathaus-Buergerinfo/Wertstoffhof-Abfallentsorgung.html' }),
   W('Arberg', 'alte Kläranlage', 'sa 10:00-12:00', { operator: 'Markt Arberg', address: 'Industriestraße, Arberg',
     hours_note: 'An Feiertagen geschlossen. Abladen muss innerhalb der Öffnungszeiten beendet sein.',
-    ...xmas('https://www.arberg.de/leben-wohnen/ver-entsorgung/abfallentsorgung'),
+    ...xmas('https://www.arberg.de/leben-wohnen/ver-entsorgung/abfallentsorgung'), holidays: 'closed', none: ['payment'],
     source_url: 'https://www.arberg.de/leben-wohnen/ver-entsorgung/abfallentsorgung' }),
-  W('Bechhofen', 'Bauhof', 'sa 08:00-12:30', { operator: 'Markt Bechhofen', source_url: 'https://www.markt-bechhofen.de/rathaus-service/entsorgung/wertstoffhof' }),
+  W('Bechhofen', 'Bauhof', 'sa 08:00-12:30', { operator: 'Markt Bechhofen', ...jan2('https://www.markt-bechhofen.de/rathaus-service/entsorgung/wertstoffhof'), source_url: 'https://www.markt-bechhofen.de/rathaus-service/entsorgung/wertstoffhof' }),
   W('Bruckberg', 'Bauhof', 'sa 10:00-12:00'),
   W('Buch am Wald', 'Raiffeisenhalle', 'sa 09:30-11:30', { address: 'Ende Lauterbacher Straße, 91592 Buch am Wald', source_url: 'https://www.buch-am-wald.de/leben-freizeit/entsorgung' }),
   W('Burgoberbach', 'Kläranlage', 'sa 09:00-12:00'),
   W('Burk', 'Bauhof', 'sa 09:30-11:30', { address: 'Kreuzung Schulbrücke/Baumgartenstraße, Burk',
-    exceptions: X({ '2027-01-02': 0 }), exceptions_source_url: 'https://www.gemeinde-burk.de/leben-wohnen/ver-entsorgung/wertstoffhof',
+    none: NOEX, exceptions: X({ '2027-01-02': 0 }), exceptions_source_url: 'https://www.gemeinde-burk.de/leben-wohnen/ver-entsorgung/wertstoffhof',
     source_url: 'https://www.gemeinde-burk.de/leben-wohnen/ver-entsorgung/wertstoffhof' }),
   W('Colmberg', 'Gemeindehalle', 'sa 09:00-11:00', { operator: 'Markt Colmberg', address: 'Am Neugraben 3, 91598 Colmberg', source_url: 'https://www.colmberg.de/wertstoffhof-abfall/' }),
   W('Dentlein am Forst', 'Kläranlage', 'sa 09:30-11:30', { operator: 'Markt Dentlein am Forst', district: 'Erlmühle', address: 'Hauptstrasse 2, Erlmühle, 91599 Dentlein am Forst', phone: '09855 374',
@@ -105,7 +121,7 @@ export default [
   W('Diebach', 'Bauhof', 'sa 09:30-11:30', { source_url: 'https://www.diebach.de/leben-wohnen/ver-und-entsorgung/in-diebach' }),
   W('Dietenhofen', 'Bauhof', 'di 10:00-12:00; do 15:00-17:00; sa 10:00-12:00', { operator: 'Markt Dietenhofen',
     address: 'Industriestr. 27 (Bauhofgelände), Dietenhofen',
-    exceptions: X({ '2026-12-24': 0, '2026-12-26': 0, '2026-12-29': 0, '2026-12-31': 0, '2027-01-02': 0, '2027-01-05': 0 }),
+    none: NOEX, exceptions: X({ '2026-12-24': 0, '2026-12-26': 0, '2026-12-29': 0, '2026-12-31': 0, '2027-01-02': 0, '2027-01-05': 0 }),
     exceptions_source_url: 'https://www.dietenhofen.de/bauen-wirtschaft-umwelt/entsorgung-umwelt/wertstoffhof-muelldeponien',
     notes: ['Adresse und Weihnachtsschließung (23.12.2026–07.01.2027) laut Seite des Marktes Dietenhofen.'] }),
   W('Dinkelsbühl', 'Am Kesselwald', 'do 13:00-17:30; sa 08:30-13:00', { operator: 'Große Kreisstadt Dinkelsbühl', address: 'Kesselhof 3, 91550 Dinkelsbühl', phone: '09851 902-242',
@@ -115,7 +131,7 @@ export default [
     rules: [R('fr 14:00-16:30', { nth: [2, 3, 4, 5] }), R('sa 09:30-12:00', { nth: [1] })],
     hours_note: 'Freitags geöffnet, am 1. Samstag im Monat stattdessen samstags (dann Freitag geschlossen). Fällt der Tag auf einen Feiertag, entfällt die Öffnung ohne Ausweichtermin.',
     notes: ['Laut Abfall-Portal des Landkreises: jeden 1. Freitag im Monat geschlossen, jeden 1. Samstag im Monat 9:30–12:00 Uhr geöffnet.'],
-    checked_at: '2026-12-18', source_url: 'https://www.duerrwangen.de/leben-wohnen/ver-entsorgung' }),
+    holidays: 'closed', none: ['payment', 'exceptions'], source_url: 'https://www.duerrwangen.de/leben-wohnen/ver-entsorgung' }),
   W('Ehingen', 'Bauhof', 'sa 10:00-12:00', { hours_note: 'Direkt neben dem gemeindlichen Bauhof.' }),
   W('Feuchtwangen', 'an der Bauschuttdeponie', 'mi 13:30-17:00; fr 13:30-16:00; sa 08:30-12:30', { address: 'Einmündung Ansbacher Straße / Staatsstraße 1066, Feuchtwangen',
     appointment: 'required_except', appointment_note: 'Freitags nur mit Ticket (Zeitfenster online über die Website des Landratsamts oder die Abfall-App buchen, nicht telefonisch); mittwochs und samstags ohne Termin.',
@@ -128,17 +144,18 @@ export default [
   W('Heilsbronn', 'Bauhof, Bauhofstraße 11', 'di,mi,fr 10:00-18:00; sa 09:00-16:00', { site: 'bauhof' }),
   W('Herrieden', 'Mühlbruck', 'do 15:00-17:30; sa 09:00-12:00', { address: 'Mühlbruck 1, 91567 Herrieden', source_url: 'https://www.herrieden.de/leben-freizeit/ver-entsorgung/abfallwirtschaft' }),
   W('Insingen', 'Bauhof', 'sa 09:30-11:30'),
-  W('Langfurth', 'Stöckau', 'sa 09:30-11:30', { district: 'Stöckau', address: 'Stöckau 1, 91731 Langfurth', source_url: 'https://www.langfurth.de/Abfallentsorgungstermine.o504.html', checked_at: '2026-12-18', hours_note: 'An Feiertagen geschlossen.', ...xmas('https://www.langfurth.de/gemeindebrief-november-2026') }),
+  W('Langfurth', 'Stöckau', 'sa 09:30-11:30', { district: 'Stöckau', address: 'Stöckau 1, 91731 Langfurth', source_url: 'https://www.langfurth.de/Abfallentsorgungstermine.o504.html', checked_at: '2026-12-18', hours_note: 'An Feiertagen geschlossen.', ...xmas('https://www.langfurth.de/gemeindebrief-november-2026'), holidays: 'closed', none: ['payment'],
+    verify: '[2027] Abfallratgeber 2027 des Landkreises nennt zusätzlich donnerstags 13:30–16:30 Uhr; Gemeinde-Seite noch ohne diese Zeit. https://www.weiltingen.de/fileadmin/Dateien/Weiltingen/Dateien/Aktuelles/Ratgeber_Abfall_2027.PDF' }),
   W('Lehrberg', 'Bauhof', 'sa 08:30-12:15', { operator: 'Markt Lehrberg' }),
   W('Leutershausen', 'bei der Gemeinschaftsmaschinenhalle', 'mi 14:00-16:30; sa 08:30-12:00', { site: 'gemeinschaftsmaschinenhalle', checked_at: '2026-12-18',
     alt_hours: [{ ...SO, hours: H('mi 16:30-19:00; sa 08:30-12:00') }],
     hours_note: 'Ab 1. November Winterzeiten, ab 1. April Sommerzeiten; an Feiertagen geschlossen. Anlieferung und Entladung rechtzeitig vor Schließung; keine Zerlegung vor Ort.',
-    exceptions: X({ '2026-12-26': 0, '2027-01-06': 0 }),
+    holidays: 'closed', none: ['payment'], exceptions: X({ '2026-12-26': 0, '2027-01-06': 0 }),
     exceptions_source_url: 'https://www.leutershausen.de/rathaus/mitteilungsblatt/2026/leutershausen-44g-web.pdf?cid=3hy',
     verify: '[quelle] Samstagsbeginn: Mitteilungsblatt der Stadt Leutershausen (Nr. 5/2025, Nov. 2026) 8:30 Uhr, Abfall-Portal des Landkreises (AWIDO) 9:00 Uhr.',
     source_url: 'https://www.leutershausen.de/rathaus/mitteilungsblatt/2026/leutershausen-44g-web.pdf?cid=3hy' }),
   W('Lichtenau', 'an der Windsbacher Straße', 'mi 16:00-18:00; sa 13:00-15:00', { operator: 'Markt Lichtenau', site: 'windsbacher-strasse', address: 'Windsbacher Straße 4a, 91586 Lichtenau',
-    alt_hours: [{ ...SO, hours: H('mi 17:00-19:00; sa 13:00-15:00') }], source_url: 'https://www.markt-lichtenau.de/leben-wohnen/ver-entsorgung/muellabfuhr-wertstoffhof' }),
+    alt_hours: [{ ...SO, hours: H('mi 17:00-19:00; sa 13:00-15:00') }], ...jan2('https://www.markt-lichtenau.de/leben-wohnen/ver-entsorgung/muellabfuhr-wertstoffhof'), source_url: 'https://www.markt-lichtenau.de/leben-wohnen/ver-entsorgung/muellabfuhr-wertstoffhof' }),
   W('Merkendorf', 'an der Bammersdorfer Straße', 'sa 09:00-12:00', { site: 'bammersdorfer-strasse', source_url: 'https://www.merkendorf.de/Rathaus-Buergerinfo/Buergerinfo/Abfallbeseitigung.html' }),
   W('Mitteleschenbach', 'Bauschuttdeponie', 'sa 14:00-16:00'),
   W('Neuendettelsau', 'Bauhof', 'mi 14:00-17:00; sa 09:00-12:00', { address: 'Karlsbader Straße 20 (gegenüber Bauhof), Neuendettelsau',
@@ -148,7 +165,7 @@ export default [
     rules: [R('fr 14:00-16:00', { nth: [2, 3, 4, 5] }), R('sa 08:00-10:00', { nth: [1] })],
     hours_note: 'Freitags geöffnet außer am 1. Freitag im Monat; samstags nur am 1. Samstag im Monat.', source_url: 'https://www.oberdachstetten.de/rathaus/wertstoffhof-bauhof.html' }),
   W('Ohrenbach', 'Bauhof', 'sa 10:00-12:00', { ...xmas('https://www.ohrenbach.de/muellabfuhr-umweltschutz/') }),
-  W('Ornbau', 'Bauhof', 'sa 12:30-14:30', { address: 'Nikolaus-Eseler-Straße, 91737 Ornbau', source_url: 'https://www.ornbau.de/stadt-verwaltung/bauhof-klaeranlage-feuerwehr' }),
+  W('Ornbau', 'Bauhof', 'sa 12:30-14:30', { address: 'Nikolaus-Eseler-Straße, 91737 Ornbau', ...jan2('https://www.ornbau.de/stadt-verwaltung/bauhof-klaeranlage-feuerwehr'), source_url: 'https://www.ornbau.de/stadt-verwaltung/bauhof-klaeranlage-feuerwehr' }),
   W('Petersaurach', 'Bauhof', 'di 16:30-19:00; sa 08:30-12:00', { address: 'Aicher Weg, Petersaurach', source_url: 'https://www.petersaurach.de/gemeindeleben/entsorgung.html' }),
   W('Rothenburg ob der Tauber', 'An der Gothsteige 10', 'di 16:30-18:30; fr 14:00-18:00; sa 09:00-13:00', { site: 'gothsteige', operator: 'Große Kreisstadt Rothenburg ob der Tauber' }),
   W('Röckingen', 'Bauhof', 'sa 10:00-12:00', { address: 'Obere Dorfstraße, Röckingen', notes: ['Lage laut Abfall-Portal des Landkreises; Ratgeber nennt "Bauhof".'] }),
@@ -170,7 +187,7 @@ export default [
     alt_hours: [{ label: 'März bis November', hours: H('mi 15:30-17:30; sa 09:00-12:00'), period: { from: '03-01', to: '11-30' } }],
     source_url: 'https://www.wassertruedingen.de/wertstoffhof',
     checked_at: '2026-12-18', verify: '[quelle] Stadt Wassertrüdingen (wassertruedingen.de/wertstoffhof): Mi 15:30–17:30, Sa 9–12 Uhr; Abfall-Portal des Landkreises: Mi 15:30–18:00, Sa 9–12:30 Uhr.' }),
-  W('Weidenbach', 'Bauhof', 'sa 10:30-12:00', { operator: 'Markt Weidenbach', address: 'Bauhof a. d. Dorfstraße, 91746 Weidenbach', source_url: 'https://www.weidenbach-triesdorf.de/buergerservice/ver-und-entsorgung' }),
+  W('Weidenbach', 'Bauhof', 'sa 10:30-12:00', { operator: 'Markt Weidenbach', address: 'Bauhof a. d. Dorfstraße, 91746 Weidenbach', ...jan2('https://www.weidenbach-triesdorf.de/buergerservice/ver-und-entsorgung'), holidays: 'closed', none: ['payment'], source_url: 'https://www.weidenbach-triesdorf.de/buergerservice/ver-und-entsorgung' }),
   W('Weihenzell', 'Bauschuttdeponie', 'sa 09:30-12:15', { address: 'Gelände der Bauschuttdeponie, Weihenzell',
     alt_hours: [{ ...SO, hours: H('mi 18:00-18:45; sa 10:00-12:00') }], source_url: 'https://www.weihenzell.de/Rathaus-Service/Wertstoffhof-Abfall.html' }),
   W('Weiltingen', 'Kläranlage', 'sa 09:30-11:30', { operator: 'Markt Weiltingen', address: 'an der Straße zwischen Weiltingen und Ruffenhofen, Weiltingen',

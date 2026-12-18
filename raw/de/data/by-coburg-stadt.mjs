@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Stadt Coburg: CEB-Wertstoffhof of the Coburger Entsorgungs- und Baubetrieb (Kommunalunternehmen der Stadt Coburg).
 // "Sommerzeit"/"Winterzeit" = clock-change based. Fees from the Annahmeliste "Preise ab 13.04.2026" (raw PDF reading order).
 const src = 'https://ceb-coburg.de/entsorgungswege/wertstoffhof';
@@ -27,6 +27,16 @@ export default [
     fees_source_url: fees,
     limits: 'Sperrmüll, Kleinmüll und Altholz max. 2 m³ pro Tag; Erdaushub und Bauschutt max. 5 m³ pro Tag; Gips/Porenbeton max. 1 m³ pro Tag.',
     notes: ['Keine Annahme von belastetem Bauschutt (z. B. Asbest, Dämmmaterial), Nachtspeichergeräten, Gel- und Autobatterien, Ölöfen und Benzingeräten.', 'Das Personal hilft nicht beim Ausladen.'],
-    source_url: src, checked_at: '2026-12-16',
+    accepts: A({
+      pmd: '', 'harde-kunststof': '', papier: '', lampen: '', batterijen: 'nur Kleinbatterien', metaal: '', textiel: '', glas: '', frituurvet: '', gft: 'Speisereste nur aus Privathaushalten', cd: '', cartridges: '', kurk: '', elektrisch: '',
+      tuinafval: 'privat kostenlos; gewerblich € 8,00 pro m³', boomstronken: 'bis 20 cm Ø kostenlos; darüber € 17,00 pro Stück',
+      puin: 'privat bis 100 Liter kostenlos; sonst € 40,00 pro m³, max. 5 m³ pro Tag', vlakglas: 'privat bis 100 Liter kostenlos',
+      'grof-restafval': 'bis 0,5 m³ € 10,00, bis 1 m³ € 20,00, 2 m³ € 40,00 (pauschal); gewerblich € 50,00 pro m³', restafval: 'Kleinmüll wie Sperrmüll berechnet', hout: 'wie Sperrmüll berechnet',
+      grond: '€ 15,00 pro m³, max. 5 m³ pro Tag', gips: 'Gips und Porenbeton € 110,00 pro m³, max. 1 m³ pro Tag', banden: 'Pkw € 4,50, Lkw € 13,00 pro Stück',
+    }),
+    not_accepted: ['asbest', 'mineralwolle'],
+    accepts_source_url: fees, fees_year: 2026,
+    none: ['payment', 'exceptions', 'holidays'],
+    source_url: src, checked_at: '2026-12-18',
   }),
 ];

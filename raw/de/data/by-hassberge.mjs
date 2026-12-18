@@ -1,4 +1,4 @@
-import { H, L } from '../lib.mjs';
+import { H, L, A } from '../lib.mjs';
 // Landkreis Haßberge: Wertstoffhöfe of the Abfallwirtschaftsbetrieb des Landkreises Haßberge (awhas.de),
 // plus the Kreisabfallzentrum Wonfurt. "Sommerzeit"/"Winterzeit" on the page = clock-change based.
 const src = 'https://www.awhas.de/privathaushalte/wertstoffhoefe-umweltbewusst-handeln.html';
@@ -13,14 +13,27 @@ const FEES = [
   { item: 'Altholz aus dem Hausinnenbereich (max. ½ m³)', price: '€ 1,00 je angefangene 60 Liter' },
   { item: 'Weißglas/Flachglas, Gipskarton', price: '€ 0,50 je angefangene 10 Liter' },
 ];
+// Broschüre 2027 "Unser Wertstoffhofsystem"; Grüngut nicht in Burgpreppach, Ermershausen, Maroldsweisach, Pfarrweisach, Untermerzbach, Zeil a. Main.
+const NOGRUEN = ['Burgpreppach', 'Ermershausen', 'Maroldsweisach', 'Pfarrweisach', 'Untermerzbach', 'Zeil am Main'];
+const ACC = {
+  frituurvet: 'Speiseöl, Bratfett', hout: 'Sperrmüll-Altholz und Holz aus dem Hausinnenbereich (max. ½ m³)', textiel: 'Altkleider', metaal: 'Altmetall, Sperrmüllschrott, Aluminium, Kabelabfälle',
+  papier: '', banden: 'Pkw- und Motorradreifen', puin: 'max. ½ m³, € 1,50 je 10 Liter', gips: 'Gipskarton sortenrein; Gips als Bauschutt unverwertbar', cd: 'ohne Hüllen', cartridges: 'Druckerpatronen, Toner',
+  elektrisch: 'Akkus vorher entnehmen', 'koel-vries': '', batterijen: 'Haushaltsbatterien, Akkus', lampen: '', 'grof-restafval': 'Restsperrmüll (zusammen mit Altholz max. 1 m³)',
+  pmd: 'nur in transparenten Säcken', piepschuim: 'Styropor-Formteile', folie: 'Kunststofffolien (Verpackungen)', vlakglas: 'Weißglas/Flachglas, € 0,50 je 10 Liter',
+};
+const acc = (city) => A({ ...ACC, ...(NOGRUEN.includes(city) ? {} : { tuinafval: 'erster ½ m³ frei, max. 1 m³ je Öffnungstag' }) });
+const NA = ['restafval', 'asbest', 'mineralwolle', 'c-hout', 'bouw-sloopafval'];
 const WINTER = (spec) => [{ label: 'Winterzeit', hours: H(spec), period: { wintertime: true, offset_days: 0 } }];
 const w = (city, address, summer, winter, extra = {}) => L({
   kreis: '09674', city, site: 'wertstoffhof', name: `Wertstoffhof ${city}`, operator: OP, address,
   hours: H(summer), ...(winter ? { alt_hours: WINTER(winter) } : {}),
-  appointment: 'none', fees: FEES, fees_source_url: brosch,
-  limits: 'Nur haushaltsübliche Mengen.',
+  appointment: 'none', fees: FEES, fees_source_url: brosch, accepts: acc(city), accepts_source_url: brosch,
+  not_accepted: NOGRUEN.includes(city) ? [...NA, 'tuinafval'] : NA, phone: '09521 27-712',
+  access: 'Für Privathaushalte; Gewerbe nur Verpackungen, sonst nach Rücksprache mit der Abfallberatung.',
+  limits: 'Nur haushaltsübliche Mengen; Bauschutt, Gipskarton und Altholz je max. ½ m³; Restsperrmüll und Altholz zusammen max. 1 m³; Grüngut max. 1 m³ je Öffnungstag.',
+  none: ['payment', 'exceptions', 'holidays'],
   notes: ['Verpackungen nur in transparenten Säcken.', 'Entnehmbare Akkus vor der Abgabe aus Elektrogeräten entfernen und dem Personal geben.'],
-  source_url: src, checked_at: '2026-12-16', ...extra,
+  source_url: src, checked_at: '2026-12-18', ...extra,
 });
 export default [
   w('Aidhausen', 'Frankenstraße 2, 97491 Aidhausen', 'fr 15:30-16:30; sa 10:00-12:00'),
@@ -59,8 +72,13 @@ export default [
     alt_hours: WINTER('mo-fr 08:00-12:00,12:45-16:00; sa 09:00-12:00'),
     hours_note: 'Samstags nur der Wertstoffhof geöffnet, keine Annahme von Abfällen, die verwogen werden müssen. Problemmüll nur Donnerstag und Freitag (bis 16 Uhr).',
     hazardous: true,
-    fees: FEES, fees_source_url: brosch,
+    fees: [...FEES, { item: 'Grüngut am Kreisabfallzentrum', price: 'bis ½ m³ frei, bis 1 m³ € 3,00, darüber nach Gewicht € 60,00 /t (mind. € 5,00)' },
+      { item: 'Bau- und Sanierungsabfälle, Holz aus dem Außenbereich, Asbestzement, KMF, Restmüll', price: 'kostenpflichtig (Preise nicht in der Broschüre)' }],
+    fees_source_url: brosch, accepts_source_url: brosch, access: 'Privathaushalte und Gewerbe.',
+    accepts: A({ ...ACC, tuinafval: 'auch größere Mengen', 'c-hout': 'Holz aus dem Außenbereich, kostenpflichtig', 'bouw-sloopafval': 'Baustellenabfälle, kostenpflichtig', asbest: 'Asbestzement staubdicht verpackt', mineralwolle: 'staubdicht verpackt', restafval: 'kostenpflichtig', kca: 'Problemmüll Do und Fr', dakleer: 'Bitumenplatten als Baustellenabfall' }),
+    limits: 'Bau- und Sanierungsabfälle, Asbest und KMF ohne Mengengrenze; Bauschutt max. ½ m³. Samstags keine Abfälle, die verwogen werden müssen.',
+    none: ['payment', 'exceptions', 'holidays'],
     notes: ['Kreisabfallzentrum mit Wertstoffhof: hier auch Bau- und Sanierungsabfälle, Asbestzement, KMF, Altfenster und Holz in größeren Mengen gegen Gebühr.', 'Grüngut auch in größeren Mengen.'],
-    source_url: src, checked_at: '2026-12-16',
+    source_url: src, checked_at: '2026-12-18',
   }),
 ];

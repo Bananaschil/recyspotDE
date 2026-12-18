@@ -1,4 +1,4 @@
-import { H, L, R } from '../lib.mjs';
+import { H, L, R, A } from '../lib.mjs';
 // Landkreis Rhön-Grabfeld: Kommunalunternehmen des Landkreises Rhön-Grabfeld (AöR), abfallinfo-rhoen-grabfeld.de.
 // Wertstoffzentrum Bad Neustadt-Brendlorenzen, Umladestation Herbstadt and four Wertstoffhöfe that open only on listed dates
 // (13:30–16:30); those four have no weekly hours: their dates are a `dates` rule (only dates from the PDFs, from 16.12.2026).
@@ -11,6 +11,11 @@ const WSH_FEES = [
   { item: 'Altmetall/Schrott, Elektrogeräte jeder Größe, Kühlgeräte, Problemmüll, Kunststoffe PE/PP, Sperrmüll (Kleinmengen bis max. Pkw-Anhänger)', price: 'kostenlos' },
   { item: 'Altholz, Restmüll', price: 'kostenpflichtig' },
 ];
+const NONE = ['payment', 'exceptions', 'holidays'];
+const accHof = (ostheim) => A({
+  metaal: 'Altmetall, Schrott', elektrisch: 'jeder Größe, haushaltsübliche Mengen', 'koel-vries': '', kca: 'Problemmüll in haushaltsüblichen Mengen', 'harde-kunststof': 'Kunststoffe PE und PP',
+  'grof-restafval': 'Kleinmengen bis Pkw-Anhänger, kostenlos', hout: 'kostenpflichtig', restafval: 'kostenpflichtig', ...(ostheim ? { puin: 'mineralisch, bis 100 kg, kostenpflichtig' } : {}),
+});
 // D(2027, '07.01. 13.01.') -> ['2027-01-07', '2027-01-13']
 const D = (y, s) => s.trim().split(/\s+/).map((d) => `${y}-${d.slice(3, 5)}-${d.slice(0, 2)}`);
 const hof = (city, site, address, dates, extra = {}) => L({
@@ -18,9 +23,11 @@ const hof = (city, site, address, dates, extra = {}) => L({
   hours: H(''), rules: [R('13:30-16:30', { dates })], appointment: 'none',
   hours_note: 'Kein fester Wochenrhythmus: geöffnet nur an einzelnen Terminen (Terminliste des Kommunalunternehmens), jeweils 13:30–16:30 Uhr.',
   limits: 'Anlieferungen nur bis 100 kg; Problemabfälle und Elektrogeräte nur in haushaltsüblichen Mengen.',
-  fees: WSH_FEES, fees_source_url: wshPage, hazardous: true,
+  fees: WSH_FEES, fees_source_url: wshPage, hazardous: true, phone: '09771 63690-13',
+  accepts: accHof(false), accepts_source_url: wshPage, not_accepted: ['puin'], none: NONE,
+  access: 'Für Bürgerinnen und Bürger des Landkreises Rhön-Grabfeld; Gewerbe in größeren Mengen nur nach Voranmeldung.',
   notes: ['Gewerbliche Abfälle in größeren Mengen nur nach Voranmeldung (Kundenberatung 09771 63690-13).'],
-  source_url: dates27, checked_at: '2026-12-16', ...extra,
+  source_url: dates27, checked_at: '2026-12-18', ...extra,
 });
 export default [
   L({
@@ -35,8 +42,14 @@ export default [
       { item: 'Sperrmüll bis 6 m³', price: 'kostenlos' },
       { item: 'Altholz, Altöl, Bauschutt mineralisch, Fenster mit Glas, Flachglas, Folien, Mineralfaserabfälle, ölverschmierte Betriebsmittel, Restmüll', price: 'kostenpflichtig' },
     ],
-    fees_source_url: base + 'wertstoffzentrum/gebuehrenverwaltung',
-    source_url: base + 'wertstoffzentrum/gebuehrenverwaltung', checked_at: '2026-12-16',
+    fees_source_url: base + 'wertstoffzentrum/gebuehrenverwaltung', accepts_source_url: base + 'wertstoffzentrum/gebuehrenverwaltung', none: NONE,
+    limits: 'Sperrmüll bis 6 m³ kostenlos; ölverschmutzte Betriebsmittel nur in haushaltsüblicher Menge.', access: 'Für Bürgerinnen und Bürger sowie Betriebe des Landkreises Rhön-Grabfeld.',
+    accepts: A({
+      metaal: 'Altmetall, Schrott, Kabelabfälle', papier: '', batterijen: '', elektrisch: 'jeder Größe', 'koel-vries': '', pmd: 'Gelbe-Tonne-Verpackungen', tuinafval: 'Grüngut, auch astiges Material', glas: 'Hohlglas',
+      'harde-kunststof': 'Kunststoffe PE und PP', kca: 'Problemmüll, Altmedikamente', 'grof-restafval': 'bis 6 m³ kostenlos', hout: 'kostenpflichtig', altolie: 'kostenpflichtig; Ölfilter und Öllappen kostenlos',
+      puin: 'mineralisch, kostenpflichtig', vlakglas: 'Flachglas und Fenster mit Glas, kostenpflichtig', folie: 'kostenpflichtig', mineralwolle: 'kostenpflichtig', restafval: 'kostenpflichtig',
+    }),
+    source_url: base + 'wertstoffzentrum/gebuehrenverwaltung', checked_at: '2026-12-18',
   }),
   L({
     kreis: '09673', city: 'Herbstadt', site: 'umladestation', name: 'Umladestation Herbstadt', operator: OP,
@@ -45,6 +58,8 @@ export default [
     fees: [
       { item: 'Pkw-Kofferraum bis max. 100 kg (Restmüll, Bauschutt)', price: '€ 5,00' },
       { item: 'Gemischte Siedlungsabfälle (Restmüll) je 100 kg', price: '€ 20,50' },
+      { item: 'Bauschutt mineralisch / gipshaltig je 100 kg', price: '€ 9,00 / € 14,50' },
+      { item: 'Holzfenster / Kunststofffenster je 100 kg', price: '€ 13,00 / € 20,50' },
       { item: 'Altholz A1–A3 je 100 kg', price: '€ 10,00' },
       { item: 'Altholz A4 je 100 kg', price: '€ 13,00' },
       { item: 'Dämmwolle je 100 kg', price: '€ 21,00' },
@@ -52,7 +67,9 @@ export default [
     ],
     fees_source_url: base + 'umladestadion-herbstadt',
     notes: ['Annahme von Restmüll, Sperrmüll, Altholz, Bauschutt, Fenstern, Dämmwolle und Asbest gegen Gebühr.'],
-    source_url: base + 'umladestadion-herbstadt', checked_at: '2026-12-16',
+    accepts: A({ restafval: '€ 20,50 je 100 kg', 'grof-restafval': '', puin: '€ 9,00 je 100 kg', gips: 'gipshaltiger Bauschutt € 14,50 je 100 kg', hout: 'A1–A3 € 10,00 je 100 kg', 'c-hout': 'A4 € 13,00 je 100 kg', mineralwolle: 'Dämmwolle € 21,00 je 100 kg', asbest: 'nur im Big-Bag, € 15,00 je 100 kg', pmd: 'Gelber Sack' }),
+    accepts_source_url: base + 'umladestadion-herbstadt', none: [...NONE, 'access'], limits: 'Pkw-Kofferraum bis 100 kg pauschal € 5,00; darüber nach Gewicht.',
+    source_url: base + 'umladestadion-herbstadt', checked_at: '2026-12-18',
   }),
   hof('Bad Königshofen i. Gr.', 'industriestrasse', 'Industriestr. 27, 97631 Bad Königshofen i. Gr.',
     [...D(2026, '17.12. 23.12.'), ...D(2027, '07.01. 13.01. 21.01. 27.01. 04.02. 10.02. 18.02. 24.02. 04.03. 10.03. 18.03. 24.03. 01.04. 14.04. 15.04. 28.04. 12.05. 20.05. 26.05. 03.06. 09.06. 17.06. 23.06. 01.07. 14.07. 15.07. 28.07. 05.08. 11.08. 19.08. 25.08. 02.09. 08.09. 16.09. 22.09. 07.10. 13.10. 21.10. 27.10. 04.11. 10.11. 18.11. 24.11. 02.12. 08.12. 16.12. 22.12.')]),
@@ -62,5 +79,5 @@ export default [
     [...D(2026, '16.12.'), ...D(2027, '20.01. 03.02. 17.02. 03.03. 17.03. 07.04. 21.04. 05.05. 19.05. 02.06. 16.06. 07.07. 21.07. 04.08. 18.08. 01.09. 15.09. 06.10. 20.10. 03.11. 17.11. 01.12. 15.12.')]),
   hof('Ostheim v. d. Rhön', 'bauhof', 'Unter der Stadt (Bauhof), 97645 Ostheim v.d.Rhön',
     [...D(2026, '22.12.'), ...D(2027, '12.01. 26.01. 09.02. 23.02. 09.03. 23.03. 13.04. 27.04. 11.05. 25.05. 08.06. 22.06. 13.07. 27.07. 10.08. 24.08. 14.09. 28.09. 12.10. 26.10. 09.11. 23.11. 14.12. 28.12.')],
-    { fees: [...WSH_FEES, { item: 'Bauschutt mineralisch (nur hier, bis 100 kg)', price: 'kostenpflichtig' }] }),
+    { fees: [...WSH_FEES, { item: 'Bauschutt mineralisch (nur hier, bis 100 kg)', price: 'kostenpflichtig' }], accepts: accHof(true), not_accepted: undefined }),
 ];
