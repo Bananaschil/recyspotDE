@@ -2,7 +2,7 @@
 
 You collect data for **every Kreis and kreisfreie Stadt in your Land** (list: `raw/de/kreise.json`, filter on `land`; Destatis codes and names). Work from the biggest Kreis down. Goal: for each Kreis, records for all its Wertstoffhöfe / Recyclinghöfe / Wertstoffzentren, or a status line saying why not.
 
-Repo root: `D:\Afvalpuntwijzer repo` (run every command from there). Use the Bash tool (Git Bash).
+Repo root: `D:\recyspot DE` (run every command from there). Use the Bash tool (Git Bash).
 
 In Germany the Kreis or kreisfreie Stadt is the waste authority (öffentlich-rechtlicher Entsorgungsträger). It often runs the Höfe itself or through a company (AWB, AWG, AWM, KWB, ZAW, EAD, etc.). One Kreis page usually lists all its Höfe. In Bavaria and some other areas the Gemeinden run small Wertstoffhöfe themselves; the Landkreis website usually still has a list of them.
 
