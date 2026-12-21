@@ -7,8 +7,8 @@ import fs from 'node:fs';
 
 // "16 Uhr" = "16:00" and "2,00 €" = "€2.00" (trailing :00/.00/,00 dropped); separators are ignored.
 const nums = (s) => (s.replace(/(\d)[:.,]00(?!\d)/g, '$1').match(/\d+(?:[.,]\d+)*/g) || [])
-  .map((n) => n.replace(/[.,]/g, '')).sort();
-const money = (s) => /€|EUR|Euro/i.test(s);
+  .map((n) => n.replace(/[.,]/g, '').replace(/^0+(?=\d)/, '')).sort(); // "08:00" = "8 Uhr"
+const money = (s) => /€|\bEUR\b(?![-\s]?pal)|\bEuros?\b(?![-\s]?pal)/i.test(s); // word-bounded: "teurer", "Euro pallet" are not amounts
 
 export function problem(de, en) {
   if (typeof en !== 'string' || !en.trim()) return 'empty';
