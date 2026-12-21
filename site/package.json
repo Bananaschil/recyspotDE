@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "check-data": "node scripts/check-data.mjs",
     "check-seo": "node scripts/check-seo.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "en-todo": "node scripts/en-todo.mjs",
+    "check-en": "node scripts/check-en.mjs",
+    "merge-en": "node scripts/check-en.mjs --merge"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

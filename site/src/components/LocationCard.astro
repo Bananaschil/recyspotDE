@@ -2,11 +2,11 @@
 import { DAYS, wasteUrl, wasteLabel, kreisByCode, kreisUrl } from '../lib/data.mjs';
 import { T, appointmentText, ruleText, spansText, periodLabel } from '../lib/i18n.mjs';
 import { CONTACT_EMAIL } from '../config.mjs';
+import { tr, trText } from '../lib/tr.mjs';
 // l = Hof; note = optional line under the address (e.g. "liegt in X").
 // lang: on English pages the labels are English and free text (access, fees, notes) stays German with lang="de".
 const { l, note = '', lang = 'de' } = Astro.props;
 const t = T[lang];
-const de = lang === 'de' ? undefined : 'de';
 const appt = appointmentText(l, lang);
 const checked = new Date(l.checked_at).toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.correction}: ${l.name}`)}`;
@@ -18,13 +18,18 @@ const route = l.lat
 const tel = l.phone ? `tel:${l.phone.replace(/[^\d+]/g, '')}` : null;
 const schedules = closed ? [] : [
   { label: t.hours, hours: l.hours, period: null },
-  ...(l.alt_hours || []).map((a) => ({ label: periodLabel(a, lang), hours: a.hours, period: a.period || null })),
+  ...(l.alt_hours || []).map((a) => ({ label: trText(periodLabel(a, lang), lang), hours: a.hours, period: a.period || null })),
 ];
 const rules = closed ? [] : (l.rules || []);
 const noWeekly = !closed && DAYS.every((d) => !(l.hours[d] || []).length) && !(l.alt_hours || []).length;
 const fromDate = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
 const upcoming = (l.exceptions || []).filter((e) => e.date >= fromDate);
-const exDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+// Show the year when the list crosses into another year, otherwise "Friday 24 December" twice reads as a contradiction.
+const multiYear = new Set(upcoming.map((e) => e.date.slice(0, 4))).size > 1;
+const exDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long', ...(multiYear ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+// Translated free text: X(s) -> { text, lang, de }; anyTr shows the "German original" toggle.
+let anyTr = false;
+const X = (s) => { const r = tr(s, lang); if (r.de) anyTr = true; return r; };
 const exText = (e) => (e.closed ? t.exClosed : e.closes ? t.exCloses(e.closes) : (e.hours || ''));
 const servesK = (l.serves || []).map(kreisByCode).filter(Boolean);
 const accepts = [...(l.accepts || [])].map((a) => ({ ...a, label: wasteLabel(a.type, lang) || a.label })).sort((a, b) => a.label.localeCompare(b.label, lang));
@@ -42,7 +47,7 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
       <li>{t.operatedBy} {l.operator}</li>
       {l.phone && <li><a href={tel} data-track="Phone click" data-track-park={l.id}>{l.phone}</a></li>}
     </ul>
-    {l.location_hint && <p class="muted shared-note" lang={de}>{l.location_hint}</p>}
+    {l.location_hint && (() => { const x = X(l.location_hint); return <p class="muted shared-note" lang={x.lang} data-de={x.de}>{x.text}</p>; })()}
     {note && <p class="muted shared-note" set:html={note} />}
     {servesK.length > 0 && <p class="muted shared-note">{t.alsoFor} {servesK.map((k, i) => <>{i > 0 && (i === servesK.length - 1 ? t.and : ', ')}<a href={kreisUrl(k, lang)}>{k.label}</a></>)}.</p>}
     {closed && <p class="banner">{l.status === 'closed_permanently' ? t.permClosed : t.tempClosed}</p>}
@@ -58,7 +63,7 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
               <table>
                 {DAYS.map((d) => <tr data-day={d}><th data-today={t.today}>{t.days[d]}</th><td class={(s.hours[d] || []).length ? '' : 'shut'}>{fmt(s.hours[d])}</td></tr>)}
               </table>
-              {i === 0 && l.seasonal && <p class="board-caption" lang={de}>{l.seasonal}</p>}
+              {i === 0 && l.seasonal && (() => { const x = X(l.seasonal); return <p class="board-caption" lang={x.lang} data-de={x.de}>{x.text}</p>; })()}
             </div>
           </div>
         ))}
@@ -70,7 +75,7 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
             <p class="next-dates muted" hidden>{t.nextDates}: <span></span></p>
           </div>
         )}
-        {l.hours_note && <p class="muted" lang={de}>{l.hours_note}</p>}
+        {l.hours_note && (() => { const x = X(l.hours_note); return <p class="muted" lang={x.lang} data-de={x.de}>{x.text}</p>; })()}
         {upcoming.length > 0 ? (
           <div class="exceptions">
             <h3>{t.exceptions}</h3>
@@ -79,15 +84,15 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
           </div>
         ) : l.holidays === 'closed' && <p class="muted">{t.holidaysClosed}</p>}
       </div>
-    ) : l.hours_note && <div><p class="muted" lang={de}>{l.hours_note}</p></div>}
+    ) : l.hours_note && <div>{(() => { const x = X(l.hours_note); return <p class="muted" lang={x.lang} data-de={x.de}>{x.text}</p>; })()}</div>}
 
     <div>
       <h3>{t.practical}</h3>
       <dl class="facts">
         {appt && <div><dt>{t.apptQ}</dt><dd class={l.appointment === 'required' ? 'appt-yes' : ''}>{appt}</dd></div>}
-        {l.access && <div><dt>{t.access}</dt><dd lang={de}>{l.access}</dd></div>}
-        {l.payment && <div><dt>{t.pay}</dt><dd lang={de}>{l.payment}</dd></div>}
-        {l.limits && <div><dt>{t.limits}</dt><dd lang={de}>{l.limits}</dd></div>}
+        {l.access && <div><dt>{t.access}</dt>{(() => { const x = X(l.access); return <dd lang={x.lang} data-de={x.de}>{x.text}</dd>; })()}</div>}
+        {l.payment && <div><dt>{t.pay}</dt>{(() => { const x = X(l.payment); return <dd lang={x.lang} data-de={x.de}>{x.text}</dd>; })()}</div>}
+        {l.limits && <div><dt>{t.limits}</dt>{(() => { const x = X(l.limits); return <dd lang={x.lang} data-de={x.de}>{x.text}</dd>; })()}</div>}
         {l.hazardous && <div><dt>{t.hazardous}</dt><dd>{t.hazardousYes}</dd></div>}
       </dl>
       {l.status !== 'closed_permanently' && (
@@ -100,12 +105,12 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
       {l.fees.length > 0 && (
         <>
           <h3>{t.fees(l.fees_year)}</h3>
-          <table class="fees" lang={de}>{l.fees.map((f) => <tr><th>{f.item}</th><td>{f.price}</td></tr>)}</table>
+          <table class="fees">{l.fees.map((f) => { const a = X(f.item), b = X(f.price); return <tr><th lang={a.lang} data-de={a.de}>{a.text}</th><td lang={b.lang} data-de={b.de}>{b.text}</td></tr>; })}</table>
           {pending2027 && <p class="muted">{t.fees2027}</p>}
         </>
       )}
 
-      {l.notes && l.notes.length > 0 && <ul class="notes" lang={de}>{l.notes.map((n) => <li>{n}</li>)}</ul>}
+      {l.notes && l.notes.length > 0 && <ul class="notes">{l.notes.map((n) => { const x = X(n); return <li lang={x.lang} data-de={x.de}>{x.text}</li>; })}</ul>}
     </div>
   </div>
 
@@ -113,7 +118,7 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
     <div class="accepts">
       <h3>{t.acceptsH}</h3>
       <ul class="waste">
-        {accepts.map((a) => <li><a href={wasteUrl(a.type, lang)}>{a.label}</a>{a.price && <span lang={de}>{a.price}</span>}</li>)}
+        {accepts.map((a) => <li><a href={wasteUrl(a.type, lang)}>{a.label}</a>{a.price && (() => { const x = X(a.price); return <span lang={x.lang} data-de={x.de}>{x.text}</span>; })()}</li>)}
       </ul>
       {notAccepted.length > 0 && <p class="muted"><strong>{t.notAccepted}:</strong> {notAccepted.map((x) => wasteLabel(x, lang)).join(', ')}.</p>}
       {l.accepts_source_url && <p class="muted"><a href={l.accepts_source_url} rel="nofollow" target="_blank" data-track="Source click" data-track-park={l.id} data-track-kind="accepts">{t.sourceAccepts}</a></p>}
@@ -129,6 +134,21 @@ const pending2027 = l.verify?.startsWith('[2027]') && l.fees_year !== 2027;
         {' · '}{t.checkedOn} {checked}
       </span>
     </span>
+    {anyTr && <button type="button" class="orig-toggle" data-on="Show German original" data-off="Show English translation">Show German original</button>}
     <a href={mail} data-track="Error report click" data-track-park={l.id}>{t.reportError}</a>
   </footer>
+  {anyTr && <p class="muted tr-note">Fees, conditions and notes translated from the official German text.</p>}
 </article>
+
+<script>
+  // "Show German original": swap every translated text in this card with its German source and back.
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.orig-toggle'); if (!b) return;
+    const card = b.closest('.loc'); const toDe = !b.dataset.showing;
+    card.querySelectorAll('[data-de]').forEach((el) => {
+      if (toDe) { el.dataset.en = el.textContent; el.textContent = el.dataset.de; el.lang = 'de'; }
+      else { el.textContent = el.dataset.en; el.removeAttribute('lang'); }
+    });
+    b.dataset.showing = toDe ? '1' : ''; b.textContent = toDe ? b.dataset.off : b.dataset.on;
+  });
+</script>

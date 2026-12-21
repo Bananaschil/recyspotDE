@@ -1,5 +1,6 @@
 ---
 // "Wo kann ich X abgeben?" / "Where can I take X?": per Land, the Kreise whose Höfe accept one waste stream.
+import { trText } from '../lib/tr.mjs';
 import Base from '../layouts/Base.astro';
 import { laender, kreisUrl, locations, isOpenLoc, wasteIndexUrl, wasteUrl, wasteLabel, homeUrl } from '../lib/data.mjs';
 import { T } from '../lib/i18n.mjs';
@@ -65,7 +66,7 @@ const count = (n, of) => en ? (n === of ? (n === 1 ? '1 centre' : `all ${n}`) : 
             <tr>
               <th scope="row"><a href={kreisUrl(k, lang)}>{k.name}</a></th>
               <td>{count(n, of)}</td>
-              <td lang={en && price ? 'de' : undefined}>{price || <span class="muted">{price === null ? 'differs per centre' : en ? 'no details given' : 'keine Angaben'}</span>}</td>
+              <td lang={en && price && trText(price, lang) === price ? 'de' : undefined}>{(price && trText(price, lang)) || <span class="muted">{price === null ? 'differs per centre' : en ? 'no details given' : 'keine Angaben'}</span>}</td>
             </tr>
           ))}
         </tbody>

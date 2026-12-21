@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# English translation work files (product is site/src/data/translations-en.json)
+raw/en/
