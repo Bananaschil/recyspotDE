@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import LocationCard from './LocationCard.astro';
 import LeadBlock from './LeadBlock.astro';
+import OfferBlock from './OfferBlock.astro';
 import { DAYS, ortUrl, hasEn, needsVerification, kreisUrl, landOf, landUrl, orteInKreis, isOpenLoc, list, plural, inK, homeUrl, GUIDE_URL } from '../lib/data.mjs';
 import { T } from '../lib/i18n.mjs';
 import { periodActive } from '../lib/season.mjs';
@@ -28,6 +29,7 @@ const variants = en ? [
 ];
 // Last resort keeps the Kreis for ambiguous town names, so two Freudenbergs never share a title.
 const title = variants.find((v) => v.length <= 65) || (o.name === o.city ? variants[3] : `${term} ${o.city} (${k.name.replace(/,.*$/, '')})`);
+const acceptTypes = [...new Set(open.flatMap((l) => (l.accepts || []).map((a) => a.type)))];
 const names = (xs) => list(xs.map((l) => l.name), lang);
 const sat = open.filter((l) => (l.hours.sat || []).length || (l.rules || []).some((r) => r.day === 'sat'));
 const appts = open.map((l) => l.appointment);
@@ -102,7 +104,12 @@ const alternates = hasEn(o) ? { de: ortUrl(o, 'de'), en: ortUrl(o, 'en') } : nul
   <h2 class="list-h">{en ? (n === 1 ? `Recycling centre ${o.city}` : `${n} recycling centres in ${o.city}`) : n === 1 ? `${term} ${o.city}` : `${n} ${plural(term)} in ${o.city}`}</h2>
   {n > 1 && <ul class="jump" aria-label={en ? 'Locations on this page' : 'Höfe auf dieser Seite'}>{locs.map((l) => <li><a href={`#${l.id}`}>{l.name}</a></li>)}</ul>}
 
-  {locs.map((l) => <LocationCard l={l} lang={lang} />)}
+  {locs.map((l, i) => <>
+    <LocationCard l={l} lang={lang} />
+    {i === 0 && <OfferBlock types={acceptTypes} seed={o.slug} lang={lang} />}
+  </>)}
+
+  <OfferBlock types={acceptTypes} seed={o.slug} lang={lang} from={2} />
 
   <LeadBlock city={o.city} lang={lang} />
 

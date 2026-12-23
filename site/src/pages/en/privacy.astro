@@ -1,6 +1,7 @@
 ---
 import InfoPage from '../../components/InfoPage.astro';
 import { CONTACT_EMAIL, OPERATOR } from '../../config.mjs';
+import { LIVE_OFFERS } from '../../offers.mjs';
 ---
 <InfoPage page="privacy" lang="en" title="Privacy: no cookies, no forms" h1="Privacy statement"
   description="Recyspot sets no cookies and has no forms of its own. Read which technical data the hosting and the anonymous visitor statistics process."
@@ -17,6 +18,7 @@ import { CONTACT_EMAIL, OPERATOR } from '../../config.mjs';
   </ul>
   <h2>Links to other services</h2>
   <p>If you follow a link to a district, a waste company, Google Maps or a partner, you leave Recyspot and that site's privacy policy applies.</p>
+  {LIVE_OFFERS.length > 0 && <p>Some links to online shops and other providers are affiliate links through the Awin network (marked "advertisement"). If you click one, Awin and the provider may set cookies on their own sites to credit a purchase or request to Recyspot; their privacy policies apply to that. Recyspot itself sets no cookies and receives no personal data, only a commission per purchase or request.</p>}
   <h2>Your rights</h2>
   <p>You can ask us which data we hold about you and have it corrected or deleted: email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. You can also complain to a data protection supervisory authority.</p>
 </InfoPage>

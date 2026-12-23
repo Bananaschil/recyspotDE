@@ -1,0 +1,26 @@
+---
+// Labelled affiliate block. `types` = waste types this page is about. Matching offers are put in a fixed order per `seed`
+// (so pages differ and similar shops do not cluster), then `from`/`count` pick a slice: a page can show a first and a second block.
+import { LIVE_OFFERS, offerUrl } from '../offers.mjs';
+const { types = [], seed = '', lang = 'de', from = 0, count = 2 } = Astro.props;
+const en = lang === 'en';
+const match = LIVE_OFFERS.filter((o) => o.waste.some((w) => types.includes(w)));
+const hash = (x) => { let h = 2166136261; for (const c of x) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return (h ^ (h >>> 13)) >>> 0; };
+const mixed = match.map((o) => [hash(`${seed}|${o.key}`), o]).sort((x, y) => x[0] - y[0]).map(([, o]) => o);
+const pinned = (o) => types.length === 1 && (o.pin || []).includes(types[0]);
+const items = [...mixed.filter(pinned), ...mixed.filter((o) => !pinned(o))].slice(from, from + count);
+---
+{items.length > 0 && (
+  <aside class:list={['offer', { one: items.length === 1 }]} aria-label={en ? 'Advertisement' : 'Anzeige'}>
+    <p class="offer-tag">{en ? 'Tip · advertisement' : 'Tipp · Anzeige'}</p>
+    <div class="offer-grid">
+      {items.map((o) => (
+        <a href={offerUrl(o)} rel="sponsored nofollow" target="_blank" data-track="Offer click" data-track-offer={o.key} data-track-page={Astro.url.pathname} data-track-slot={from ? 'bottom' : 'top'}>
+          <strong>{o.label}{en && <small class="offer-lang"> (German site)</small>}</strong>
+          <span>{en ? o.blurb_en : o.blurb}</span>
+          <em>{en ? 'View offer →' : 'Angebot ansehen →'}</em>
+        </a>
+      ))}
+    </div>
+  </aside>
+)}

@@ -4,6 +4,7 @@ import { trText } from '../lib/tr.mjs';
 import Base from '../layouts/Base.astro';
 import { laender, kreisUrl, locations, isOpenLoc, wasteIndexUrl, wasteUrl, wasteLabel, homeUrl } from '../lib/data.mjs';
 import { T } from '../lib/i18n.mjs';
+import OfferBlock from './OfferBlock.astro';
 const { w, lang = 'de' } = Astro.props;
 const t = T[lang];
 const en = lang === 'en';
@@ -56,7 +57,7 @@ const count = (n, of) => en ? (n === of ? (n === 1 ? '1 centre' : `all ${n}`) : 
     <p class="lede">{lede}</p>
     <ul class="jump">{groups.map(({ L, items }) => <li><a href={`#${L.slug}`}>{L.name} <span class="muted">{items.reduce((s, x) => s + x.n, 0)}</span></a></li>)}</ul>
   </div>
-  {groups.map(({ L, items }) => (
+  {groups.map(({ L, items }, gi) => (<>
     <section id={L.slug}>
       <h2>{L.name}</h2>
       <table class="list waste-list">
@@ -72,5 +73,6 @@ const count = (n, of) => en ? (n === of ? (n === 1 ? '1 centre' : `all ${n}`) : 
         </tbody>
       </table>
     </section>
-  ))}
+    {gi === 0 && <OfferBlock types={[w.type]} seed={w.type} lang={lang} />}
+  </>))}
 </Base>
